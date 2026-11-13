@@ -1,3 +1,438 @@
+/* ==============================================================================
+ * FLEETBASE CONSOLE: UBER × VERCEL DESIGN SYSTEM
+ * ==============================================================================
+ * A balanced hybrid of Vercel Geist's engineering precision and Uber's mobility
+ * high-contrast clarity.
+ *
+ * Tokens:
+ *   - Font: Geist Sans (-0.015em tracking) + Geist Mono for metadata/eyebrows/IDs.
+ *   - Light: Canvas #fafafa, Surface #ffffff, Hairline #ebebeb, CTA #000000.
+ *   - Carbon Dark: Canvas #000000, Surface #0a0a0a, Hairline #262626, CTA #ffffff.
+ *   - Bimodal geometry: 9999px pills for primary CTAs/chips; 6px precision for inputs/tables.
+ * ============================================================================== */
+
+:root {
+    --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Light Theme (Vercel near-white sheet + Uber stark ink) */
+    --canvas-bg: #fafafa;
+    --canvas-elevated: #ffffff;
+    --surface-bg: #ffffff;
+    --surface-soft: #f4f4f5;
+    --surface-pressed: #e4e4e7;
+    --hairline: #ebebeb;
+    --hairline-soft: #f2f2f2;
+    --hairline-hover: #d4d4d8;
+    --ink: #171717;
+    --body-text: #52525b;
+    --mute-text: #71717a;
+    --faint-text: #a1a1aa;
+
+    /* Primary CTAs (Uber signature black pill) */
+    --cta-primary-bg: #000000;
+    --cta-primary-text: #ffffff;
+    --cta-primary-hover: #262626;
+    --cta-primary-border: #000000;
+
+    /* Accent & Interactive (Vercel Blue) */
+    --accent-blue: #0070f3;
+    --accent-blue-hover: #0761d1;
+    --accent-blue-wash: #dbeafe;
+
+    /* Elevation */
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --float-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 24px -4px rgba(0, 0, 0, 0.08);
+}
+
+body[data-theme='dark'] {
+    /* Carbon Dark Theme (Uber black-band depth + Vercel dark precision) */
+    --canvas-bg: #000000;
+    --canvas-elevated: #0a0a0a;
+    --surface-bg: #0a0a0a;
+    --surface-soft: #141414;
+    --surface-pressed: #222222;
+    --hairline: #262626;
+    --hairline-soft: #1a1a1a;
+    --hairline-hover: #3f3f46;
+    --ink: #ededed;
+    --body-text: #a1a1aa;
+    --mute-text: #71717a;
+    --faint-text: #52525b;
+
+    /* Primary CTAs (Uber inverted white pill) */
+    --cta-primary-bg: #ffffff;
+    --cta-primary-text: #000000;
+    --cta-primary-hover: #e5e5e5;
+    --cta-primary-border: #ffffff;
+
+    /* Accent & Interactive */
+    --accent-blue: #0070f3;
+    --accent-blue-hover: #3291ff;
+    --accent-blue-wash: rgba(0, 112, 243, 0.15);
+
+    /* Elevation */
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    --float-shadow: 0 4px 24px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--hairline);
+}
+
+/* Base Typography & Background Enforcement */
+html,
+body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas-bg);
+    color: var(--ink);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body[data-theme='dark'] {
+    background-color: var(--canvas-bg);
+    color: var(--ink);
+}
+
+/* Display & Section Headings */
+h1,
+h2,
+h3,
+.display-xl,
+.display-lg {
+    font-family: var(--font-sans);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+/* Technical Eyebrows, Code, Numbers, IDs */
+.font-mono,
+.mono-eyebrow,
+.portal-section-eyebrow,
+.portal-account-eyebrow,
+.portal-dashboard-eyebrow {
+    font-family: var(--font-mono) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: var(--mute-text) !important;
+}
+
+/* Subtle Vercel Mesh Background Utility */
+.bg-mesh-halo {
+    position: relative;
+    background-color: var(--canvas-bg);
+    background-image: radial-gradient(circle at 50% 0%, rgba(0, 112, 243, 0.07) 0%, transparent 60%);
+}
+
+body[data-theme='dark'] .bg-mesh-halo {
+    background-color: var(--canvas-bg);
+    background-image: radial-gradient(circle at 50% 0%, rgba(0, 112, 243, 0.14) 0%, transparent 65%);
+}
+
+/* ==============================================================================
+ * BUTTON PRIMITIVES (Uber Signature Pill + Vercel Precision App Buttons)
+ * ============================================================================== */
+
+.btn,
+a.btn,
+.fc-button,
+.ui-full-calendar .fc-button {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease;
+    outline: none !important;
+}
+
+/* Primary Action: Uber Pill CTA */
+.btn.btn-primary,
+a.btn.btn-primary,
+.btn.fb-button-primary,
+button.btn-primary {
+    background-color: var(--cta-primary-bg) !important;
+    color: var(--cta-primary-text) !important;
+    border: 1px solid var(--cta-primary-border) !important;
+    border-radius: 9999px !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+}
+
+.btn.btn-primary:hover:not(:disabled),
+a.btn.btn-primary:hover:not(:disabled),
+.btn.fb-button-primary:hover:not(:disabled),
+button.btn-primary:hover:not(:disabled) {
+    background-color: var(--cta-primary-hover) !important;
+    border-color: var(--cta-primary-hover) !important;
+    color: var(--cta-primary-text) !important;
+    opacity: 1 !important;
+}
+
+/* Secondary Action: Vercel Hairline Button */
+.btn.btn-default,
+a.btn.btn-default,
+.btn.btn-secondary,
+button.btn-default {
+    background-color: var(--surface-bg) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--hairline) !important;
+    border-radius: 6px;
+    box-shadow: var(--card-shadow);
+}
+
+.btn.btn-default:hover:not(:disabled),
+a.btn.btn-default:hover:not(:disabled),
+button.btn-default:hover:not(:disabled) {
+    background-color: var(--surface-soft) !important;
+    border-color: var(--hairline-hover) !important;
+    color: var(--ink) !important;
+}
+
+/* Pill utility variant */
+.btn.btn-pill,
+a.btn.btn-pill {
+    border-radius: 9999px !important;
+}
+
+/* Compact toolbar and table buttons (6px precision) */
+.btn.btn-xs,
+a.btn.btn-xs {
+    border-radius: 6px;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+}
+
+.btn.btn-sm,
+a.btn.btn-sm {
+    border-radius: 6px;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+}
+
+/* ==============================================================================
+ * FORM INPUTS & SELECTS (Vercel 1px Hairlines & Clean Focus Ring)
+ * ============================================================================== */
+
+.form-input,
+.form-select,
+.form-textarea,
+.fleetbase-console .form-input,
+.fleetbase-console .form-select,
+.fleetbase-console .form-textarea,
+.ember-power-select-trigger {
+    background-color: var(--surface-bg) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--hairline) !important;
+    border-radius: 6px !important;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    box-shadow: none !important;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--faint-text) !important;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus,
+.fleetbase-console .form-input:focus,
+.fleetbase-console .form-select:focus,
+.fleetbase-console .form-textarea:focus,
+.ember-power-select-trigger--active {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 1px var(--accent-blue) !important;
+    outline: none !important;
+}
+
+/* ==============================================================================
+ * DATA TABLES & LISTS (Vercel Grid with Geist Mono Headers)
+ * ============================================================================== */
+
+.table-wrapper,
+.next-table-wrapper {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--hairline) !important;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.table-wrapper table,
+.next-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-wrapper table thead tr th,
+.next-table-wrapper table thead tr th {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--mute-text);
+    background-color: var(--canvas-bg);
+    border-bottom: 1px solid var(--hairline);
+    padding: 0.625rem 1rem;
+}
+
+.table-wrapper table tbody tr td,
+.next-table-wrapper table tbody tr td {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    padding: 0.75rem 1rem;
+    transition: background-color 120ms ease;
+}
+
+.table-wrapper table tbody tr:hover td,
+.next-table-wrapper table tbody tr:hover td {
+    background-color: var(--surface-soft);
+}
+
+.table-wrapper table tbody tr:last-child td,
+.next-table-wrapper table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* ==============================================================================
+ * SHELL: TOPBAR, SIDEBAR & OVERLAYS
+ * ============================================================================== */
+
+.fleetbase-next-container {
+    background-color: var(--canvas-bg);
+    color: var(--ink);
+}
+
+body[data-theme='dark'] .fleetbase-next-container {
+    background-color: #000000;
+    color: #ededed;
+}
+
+/* Top View Header */
+.next-view-header {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--hairline) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+}
+
+body[data-theme='dark'] .next-view-header {
+    background: rgba(10, 10, 10, 0.88) !important;
+    border-bottom: 1px solid var(--hairline) !important;
+    box-shadow: none !important;
+}
+
+/* Navigation Sidebar */
+.next-sidebar {
+    background-color: var(--canvas-bg) !important;
+    border-right: 1px solid var(--hairline) !important;
+}
+
+body[data-theme='dark'] .next-sidebar {
+    background-color: #000000 !important;
+    border-right: 1px solid var(--hairline) !important;
+}
+
+.next-sidebar a.next-nav-item {
+    border-radius: 6px;
+    font-weight: 500;
+    color: var(--body-text);
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.next-sidebar a.next-nav-item:hover {
+    background-color: var(--surface-soft) !important;
+    color: var(--ink) !important;
+}
+
+.next-sidebar a.next-nav-item.active {
+    background-color: var(--surface-bg) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--hairline) !important;
+    box-shadow: var(--card-shadow) !important;
+    font-weight: 600;
+}
+
+/* Dropdown Menus */
+.next-dd-menu,
+.dropdown-menu-panel.ember-basic-dropdown-content {
+    background-color: var(--surface-bg) !important;
+    border: 1px solid var(--hairline) !important;
+    border-radius: 8px !important;
+    box-shadow: var(--float-shadow) !important;
+    padding: 0.375rem !important;
+}
+
+.next-dd-menu button.next-dd-item,
+.next-dd-menu a.next-dd-item {
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: var(--ink) !important;
+    transition: background-color 120ms ease;
+}
+
+.next-dd-menu button.next-dd-item:hover,
+.next-dd-menu a.next-dd-item:hover {
+    background-color: var(--surface-soft) !important;
+}
+
+.next-dd-menu-seperator {
+    border-top: 1px solid var(--hairline) !important;
+    margin: 0.375rem 0 !important;
+}
+
+/* Modals & Panels */
+.flb--modal-content {
+    background-color: var(--surface-bg) !important;
+    border: 1px solid var(--hairline) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--float-shadow) !important;
+    overflow: hidden;
+}
+
+.flb--modal-header {
+    border-bottom: 1px solid var(--hairline);
+    padding: 1rem 1.25rem;
+}
+
+.flb--modal-footer {
+    border-top: 1px solid var(--hairline);
+    background-color: var(--canvas-bg) !important;
+    padding: 0.75rem 1.25rem;
+}
+
+.content-panel {
+    background-color: var(--surface-bg) !important;
+    border: 1px solid var(--hairline) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--card-shadow) !important;
+    overflow: hidden;
+}
+
+.content-panel > .content-panel-header {
+    border-bottom: 1px solid var(--hairline);
+    background-color: var(--surface-bg);
+}
+
+/* ==============================================================================
+ * SPECIFIC CONSOLE APPLICATION RULES
+ * ============================================================================== */
+
 .two-fa-enforcement-alert svg.fa-triangle-exclamation {
     font-size: 2.25rem;
     padding-right: 0.5rem;
@@ -69,6 +504,7 @@ body.console-admin-organizations-index-index .next-table-wrapper > table {
     align-items: center;
     justify-content: center;
     text-align: center;
+    background-color: var(--canvas-bg);
 }
 
 #boot-loader > .loader-container {
@@ -82,26 +518,11 @@ body.console-admin-organizations-index-index .next-table-wrapper > table {
     margin-left: 0.5rem;
     font-weight: 600;
     font-size: 0.875rem;
+    color: var(--ink);
 }
 
 body[data-theme='dark'] #boot-loader > .loader-container > .loading-message {
     color: #fff;
-}
-
-body.fleetbase-console .snm-dropdown-search-input {
-    font-size: 1rem;
-    line-height: 1rem;
-    padding: 0.75rem 0;
-}
-
-body.fleetbase-console .snm-dropdown-card-wrap {
-    display: flex;
-    height: 100%;
-}
-
-body.fleetbase-console .snm-dropdown-card {
-    height: 100%;
-    min-height: 84px;
 }
 
 .console-dashboard-page {
@@ -111,38 +532,19 @@ body.fleetbase-console .snm-dropdown-card {
     justify-content: space-between;
     gap: 1rem;
     width: 100%;
-    padding: 0.625rem 2.5rem;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #fff;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+    padding: 0.75rem 2rem;
+    border-bottom: 1px solid var(--hairline);
+    background-color: var(--surface-bg);
+    box-shadow: var(--card-shadow);
     z-index: 700;
 }
 
-.console-dashboard-create-wrapper .leaflet-control,
-.console-dashboard-create-wrapper .leaflet-top.leaflet-left,
-.console-dashboard-create-wrapper .leaflet-top.leaflet-left > .leaflet-control-zoom {
-    z-index: 600;
-}
-
-body[data-theme='dark'] .console-dashboard-page {
-    border-bottom-color: #1f2937;
-    background-color: #111827;
-    box-shadow: 0 1px 2px rgb(2 6 23 / 30%);
-}
-
 .console-dashboard-title h1 {
-    color: #111827;
-    font-size: 1rem;
+    color: var(--ink);
+    font-size: 1.125rem;
     font-weight: 700;
-    line-height: 1.2;
-}
-
-body[data-theme='dark'] .console-dashboard-title h1 {
-    color: #f9fafb;
-}
-
-.fleetbase-invite-shell {
-    min-height: 100vh;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
 }
 
 .console-dashboard-actions {
@@ -150,7 +552,7 @@ body[data-theme='dark'] .console-dashboard-title h1 {
 }
 
 .console-dashboard-create-wrapper {
-    padding: 1rem 2.5rem;
+    padding: 1rem 2rem;
 }
 
 @media (width <= 767px) {
@@ -158,7 +560,7 @@ body[data-theme='dark'] .console-dashboard-title h1 {
         align-items: flex-start;
         flex-direction: column;
         gap: 0.75rem;
-        padding: 0.625rem 1rem;
+        padding: 0.75rem 1rem;
     }
 
     .console-dashboard-actions {
@@ -173,28 +575,15 @@ body[data-theme='dark'] .console-dashboard-title h1 {
 }
 
 /*
- * Sign-in provider buttons: each provider's logo and light-mode colours on Fleetbase's
- * own button shape, size, shadow and icon position.
- *
- *   Light  Google and Microsoft: white with Fleetbase's usual button border, the
- *          full-colour logo (Google forbids a single-colour "G"; Microsoft forbids
- *          altering its logo). Apple: black (Apple HIG). GitHub: #24292F — its mark
- *          is only ever shown in black or white.
- *   Dark   Every provider on Fleetbase's gray-900, so the page reads as one set of
- *          buttons. Apple and GitHub marks turn white with the text; the Google "G"
- *          keeps a white disc, since Google requires it on white.
- *
- * Only these providers are listed, so one added later keeps the default button.
- * `body` in each selector outranks ember-ui's `body[data-theme='dark'] .btn.btn-default`
- * rules, hover included.
+ * OAuth provider buttons: clean hairline containers with precise logos
  */
 .oauth-provider-google,
 .oauth-provider-microsoft {
     --oauth-bg: #fff;
-    --oauth-bg-hover: #f3f4f6; /* gray-100 */
-    --oauth-border: #d1d5db; /* gray-300, Fleetbase's default button border */
-    --oauth-border-hover: #9ca3af; /* gray-400 */
-    --oauth-text: #1f2937; /* gray-800 */
+    --oauth-bg-hover: #f4f4f5;
+    --oauth-border: #e4e4e7;
+    --oauth-border-hover: #d4d4d8;
+    --oauth-text: #18181b;
 }
 
 .oauth-provider-apple {
@@ -214,25 +603,22 @@ body[data-theme='dark'] .console-dashboard-title h1 {
 }
 
 body[data-theme='dark'] :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) {
-    --oauth-bg: #111827; /* gray-900 */
-    --oauth-bg-hover: #1f2937; /* gray-800 */
-    --oauth-border: #374151; /* gray-700 */
-    --oauth-border-hover: #4b5563; /* gray-600 */
-    --oauth-text: #f3f4f6; /* gray-100 */
+    --oauth-bg: #0a0a0a;
+    --oauth-bg-hover: #141414;
+    --oauth-border: #262626;
+    --oauth-border-hover: #3f3f46;
+    --oauth-text: #ededed;
 }
 
 body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default {
     background-color: var(--oauth-bg);
     border: 1px solid var(--oauth-border);
     color: var(--oauth-text);
+    border-radius: 9999px;
+    font-weight: 500;
     transition:
         background-color 150ms ease,
         border-color 150ms ease;
-}
-
-body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default:focus {
-    border-color: var(--oauth-border-hover);
-    color: var(--oauth-text);
 }
 
 body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default:hover:not(:disabled) {

@@ -1,6 +1,6 @@
-<div class="flex items-center justify-center h-screen min-h-screen px-4 py-12 bg-gray-50 dark:bg-gray-900 sm:px-6 lg:px-8 overflow-y-scroll">
-    <div class="w-full max-w-md h-screen flex flex-col items-center justify-center py-4">
-        <div class="bg-white dark:bg-gray-800 py-5 px-4 shadow rounded-lg w-full">
+<div class="relative flex items-center justify-center min-h-screen px-4 py-12 bg-mesh-halo sm:px-6 lg:px-8 overflow-y-scroll">
+    <div class="w-full max-w-md py-6">
+        <div class="border border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-black/95 p-6 sm:p-8 rounded-2xl shadow-float backdrop-blur-md w-full">
             <div class="mb-4">
                 <Image src={{@brand.logo_url}} @fallbackSrc="/images/fleetbase-logo-svg.svg" alt={{t "app.name"}} height="56" class="h-10 object-contain mx-auto" />
                 <div class="mt-2">
@@ -93,7 +93,8 @@
                         @icon="check"
                         @iconPrefix="fas"
                         @type="primary"
-                        @size="lg"
+                        @size="md"
+                        @wrapperClass="btn-pill"
                         @text={{t "onboard.index.continue-button-text"}}
                         @isLoading={{this.onboard.isRunning}}
                         @disabled={{not this.filled}}

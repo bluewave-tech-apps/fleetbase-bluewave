@@ -30,9 +30,9 @@
                             </PowerSelect>
                         </div>
                     </InputGroup>
-                    <InputGroup @name={{t "console.settings.index.organization-id"}} @value={{@model.public_id}} @disabled={{true}} />
+                    <InputGroup @name={{t "console.settings.index.organization-id"}} @value={{@model.public_id}} @disabled={{true}} @inputClass="font-mono text-xs" />
                     <div class="mt-3 flex items-center justify-end">
-                        <Button @buttonType="submit" @type="primary" @size="lg" @icon="save" @text="{{t 'common.save-changes'}}" @isLoading={{this.saveSettings.isRunning}} />
+                        <Button @buttonType="submit" @type="primary" @size="md" @wrapperClass="btn-pill" @icon="save" @text="{{t 'common.save-changes'}}" @isLoading={{this.saveSettings.isRunning}} />
                     </div>
                 </form>
             </ContentPanel>

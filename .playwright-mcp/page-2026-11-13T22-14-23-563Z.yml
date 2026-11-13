@@ -1,0 +1,37 @@
+- generic [ref=f6e55]:
+  - generic [ref=f6e95]:
+    - generic [ref=f6e96]:
+      - link [ref=f6e97]:
+        - /url: /customer-portal
+        - img "Fleetbase" [ref=f6e98]
+      - heading "Create Customer Account" [level=2] [ref=f6e99]
+      - paragraph [ref=f6e100]: Sign up for the bluewave customer portal
+    - generic [ref=f6e101]:
+      - generic [ref=f6e102]:
+        - generic [ref=f6e103]: Full Name
+        - textbox "Full Name" [ref=f6e104]:
+          - /placeholder: Jane Doe
+      - generic [ref=f6e105]:
+        - generic [ref=f6e106]: Email Address
+        - textbox "Email Address" [ref=f6e107]:
+          - /placeholder: jane@example.com
+      - generic [ref=f6e108]:
+        - generic [ref=f6e109]: Phone Number (optional)
+        - textbox "Phone Number (optional)" [ref=f6e110]:
+          - /placeholder: +1 555 010 9999
+      - generic [ref=f6e111]:
+        - generic [ref=f6e112]: Business / Company Name (optional)
+        - textbox "Business / Company Name (optional)" [ref=f6e113]:
+          - /placeholder: Acme Logistics
+      - generic [ref=f6e114]:
+        - generic [ref=f6e115]: Password
+        - textbox "Password" [ref=f6e116]:
+          - /placeholder: Minimum 8 characters
+      - generic [ref=f6e117]:
+        - generic [ref=f6e118]: Confirm Password
+        - textbox "Confirm Password" [ref=f6e119]:
+          - /placeholder: Re-enter your password
+      - generic [ref=f6e120]:
+        - button "Create Account" [ref=f6e122] [cursor=pointer]
+        - button "Already have an account? Sign in" [ref=f6e128] [cursor=pointer]
+  - button "Back to Console" [ref=f6e132] [cursor=pointer]

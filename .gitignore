@@ -40,3 +40,4 @@ builds/osx/frankenphp
 *.so
 *.dylib
 design-md/
+docker/

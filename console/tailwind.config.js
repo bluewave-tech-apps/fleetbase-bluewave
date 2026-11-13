@@ -13,6 +13,17 @@ module.exports = {
     ],
     theme: {
         extend: {
+            fontFamily: {
+                sans: ['Geist', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+            },
+            borderRadius: {
+                pill: '9999px',
+                sm: '6px',
+                md: '10px',
+                lg: '12px',
+                xl: '16px',
+            },
             gridTemplateColumns: {
                 span: ['span 1', 'span 2', 'span 3', 'span 4', 'span 5', 'span 6', 'span 7', 'span 8', 'span 9', 'span 10', 'span 11', 'span 12'],
             },
@@ -20,6 +31,41 @@ module.exports = {
                 DEFAULT: 'transparent',
             },
             colors: {
+                ink: '#171717',
+                carbon: {
+                    DEFAULT: '#000000',
+                    surface: '#0a0a0a',
+                    elevated: '#111111',
+                    border: '#262626',
+                    subtle: '#1a1a1a',
+                },
+                hairline: {
+                    DEFAULT: '#ebebeb',
+                    dark: '#262626',
+                    soft: '#f2f2f2',
+                },
+                canvas: {
+                    DEFAULT: '#fafafa',
+                    elevated: '#ffffff',
+                    dark: '#000000',
+                    'dark-soft': '#0a0a0a',
+                },
+                uber: {
+                    black: '#000000',
+                    white: '#ffffff',
+                    soft: '#efefef',
+                    softer: '#f3f3f3',
+                    pressed: '#e2e2e2',
+                    elevated: '#282828',
+                    blue: '#276EF1',
+                },
+                vercel: {
+                    blue: '#0070f3',
+                    cyan: '#50e3c2',
+                    violet: '#7928ca',
+                    pink: '#ff0080',
+                    amber: '#f5a623',
+                },
                 sky: {
                     100: '#e6f0fb',
                     200: '#bad5f5',
@@ -64,6 +110,11 @@ module.exports = {
                 },
             },
             boxShadow: {
+                whisper: '0 1px 1px rgba(0, 0, 0, 0.04)',
+                float: '0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 24px -4px rgba(0, 0, 0, 0.08)',
+                'float-dark': '0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 24px -4px rgba(0, 0, 0, 0.6)',
+                'mesh-halo': '0 0 60px -15px rgba(0, 112, 243, 0.18)',
+                'pill-float': '0 2px 8px 0 rgba(0, 0, 0, 0.16)',
                 xs: '0 0 0 1px rgba(0,0,0, 0.05)',
                 'light-xs': '0 0 0 1px rgba(212,220,236, 0.05)',
                 'light-sm': '0 1px 2px 0 rgba(212,220,236, 0.05)',
