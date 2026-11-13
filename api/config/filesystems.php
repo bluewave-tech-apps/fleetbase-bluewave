@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'default' => env('FILESYSTEM_DRIVER', 'public'),
+    'default' => env('FILESYSTEM_DRIVER', env('FILESYSTEM_DISK', 'public')),
 
     /*
     |--------------------------------------------------------------------------
@@ -48,6 +48,8 @@ return [
             'region' => env('AWS_DEFAULT_REGION', 'ap-southeast-1'),
             'bucket' => env('AWS_BUCKET'),
             'url' => env('AWS_URL'),
+            'endpoint' => env('AWS_ENDPOINT'),
+            'temporary_url' => env('AWS_TEMPORARY_URL'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
         ],
 

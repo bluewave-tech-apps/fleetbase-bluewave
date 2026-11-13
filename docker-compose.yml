@@ -1,3 +1,15 @@
+x-s3-env: &s3-env
+  FILESYSTEM_DRIVER: ${FILESYSTEM_DRIVER:-s3}
+  FILESYSTEM_DISK: ${FILESYSTEM_DISK:-s3}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-fleetbase}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY must be set}
+  AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+  AWS_BUCKET: ${AWS_BUCKET:-fleetbase}
+  AWS_ENDPOINT: ${AWS_ENDPOINT:-http://minio:9000}
+  AWS_URL: ${AWS_URL:-http://localhost:8000/fleetbase}
+  AWS_TEMPORARY_URL: ${AWS_TEMPORARY_URL:-http://localhost:8000}
+  AWS_USE_PATH_STYLE_ENDPOINT: ${AWS_USE_PATH_STYLE_ENDPOINT:-true}
+
 services:
   cache:
     image: redis:7-alpine
@@ -39,7 +51,39 @@ services:
       - "./docker/minio/data:/data"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-fleetbase}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-fleetbase_secret_key}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio-init:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-dev
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      <<: *s3-env
+    entrypoint:
+      - php
+      - -r
+      - |
+        require 'vendor/autoload.php';
+        $$c = new Aws\S3\S3Client([
+          'version' => 'latest',
+          'region' => getenv('AWS_DEFAULT_REGION') ?: 'us-east-1',
+          'endpoint' => getenv('AWS_ENDPOINT'),
+          'use_path_style_endpoint' => true,
+          'credentials' => ['key' => getenv('AWS_ACCESS_KEY_ID'), 'secret' => getenv('AWS_SECRET_ACCESS_KEY')],
+        ]);
+        $$b = getenv('AWS_BUCKET');
+        if (!$$c->doesBucketExist($$b)) { $$c->createBucket(['Bucket' => $$b]); }
+        echo "Bucket $$b ready\n";
+    restart: "no"
 
   socket:
     image: fleetbase/fleetbase-socket:latest
@@ -54,7 +98,12 @@ services:
       SOCKETCLUSTER_OPTIONS: ${SOCKETCLUSTER_OPTIONS:-'{"origins":"http://localhost:*,https://localhost:*,ws://localhost:*,wss://localhost:*"}'}
 
   scheduler:
-    image: fleetbase/fleetbase-api:latest
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: scheduler-prod
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
     command: ["go-crond", "--verbose", "root:./crontab"]
     restart: unless-stopped
     healthcheck:
@@ -66,8 +115,10 @@ services:
       - ./api/.env:/fleetbase/api/.env
       - ./api/composer.json:/fleetbase/api/composer.json
       - ./api/config/app.php:/fleetbase/api/config/app.php
+      - ./api/config/filesystems.php:/fleetbase/api/config/filesystems.php
       - ./packages:/fleetbase/packages
     environment:
+      <<: *s3-env
       DATABASE_URL: "mysql://root@database/${DB_DATABASE:-fleetbase}"
       QUEUE_CONNECTION: redis
       CACHE_DRIVER: redis
@@ -83,9 +134,16 @@ services:
         condition: service_healthy
       cache:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
 
   queue:
-    image: fleetbase/fleetbase-api:latest
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: events-prod
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
     command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
     restart: unless-stopped
     healthcheck:
@@ -97,8 +155,10 @@ services:
       - ./api/.env:/fleetbase/api/.env
       - ./api/composer.json:/fleetbase/api/composer.json
       - ./api/config/app.php:/fleetbase/api/config/app.php
+      - ./api/config/filesystems.php:/fleetbase/api/config/filesystems.php
       - ./packages:/fleetbase/packages
     environment:
+      <<: *s3-env
       DATABASE_URL: "mysql://root@database/${DB_DATABASE:-fleetbase}"
       QUEUE_CONNECTION: redis
       CACHE_DRIVER: redis
@@ -114,18 +174,27 @@ services:
         condition: service_healthy
       cache:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
 
   application:
     restart: unless-stopped
-    image: fleetbase/fleetbase-api:latest
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-prod
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
     volumes:
       - ./api/.env:/fleetbase/api/.env
       - ./api/storage/app:/fleetbase/api/storage/app
       - ./api/composer.json:/fleetbase/api/composer.json
       - ./api/config/app.php:/fleetbase/api/config/app.php
+      - ./api/config/filesystems.php:/fleetbase/api/config/filesystems.php
       - ./api/deploy.sh:/fleetbase/api/deploy.sh
       - ./packages:/fleetbase/packages
     environment:
+      <<: *s3-env
       ENVIRONMENT: ${ENVIRONMENT:-development}
       DATABASE_URL: "mysql://root@database/${DB_DATABASE:-fleetbase}"
       QUEUE_CONNECTION: redis
@@ -134,11 +203,17 @@ services:
       CACHE_URL: tcp://cache
       REDIS_URL: tcp://cache
       SESSION_DOMAIN: ${SESSION_DOMAIN:-localhost}
+      FRONTEND_HOSTS: ${FRONTEND_HOSTS:-}
       BROADCAST_DRIVER: socketcluster
       APP_NAME: ${APP_NAME:-Fleetbase}
       APP_KEY: ${APP_KEY:-}
       APP_URL: ${APP_URL:-http://localhost:8000}
       CONSOLE_HOST: ${CONSOLE_HOST:-http://localhost:4200}
+      BRANDING_LOGO_URL: ${BRANDING_LOGO_URL:-/images/fleetbase-logo-svg.svg}
+      BRANDING_ICON_URL: ${BRANDING_ICON_URL:-/images/icon.png}
+      PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
+      STRIPE_KEY: ${STRIPE_KEY:-}
+      STRIPE_SECRET: ${STRIPE_SECRET:-}
       LOG_CHANNEL: daily
       REGISTRY_HOST: https://registry.fleetbase.io
       REGISTRY_PREINSTALLED_EXTENSIONS: "true"
@@ -150,14 +225,6 @@ services:
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
       SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4200}
-      # File storage / S3 parity via MinIO
-      FILESYSTEM_DISK: ${FILESYSTEM_DISK:-s3}
-      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-fleetbase}
-      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-fleetbase_secret_key}
-      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
-      AWS_BUCKET: ${S3_BUCKET_NAME:-fleetbase}
-      AWS_ENDPOINT: ${AWS_ENDPOINT:-http://minio:9000}
-      AWS_USE_PATH_STYLE_ENDPOINT: "true"
       # Transactional Email (Brevo / SendGrid / SMTP)
       MAIL_MAILER: ${MAIL_MAILER:-smtp}
       MAIL_HOST: ${MAIL_HOST:-smtp-relay.brevo.com}
@@ -172,8 +239,8 @@ services:
         condition: service_healthy
       cache:
         condition: service_healthy
-      minio:
-        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
       queue:
         condition: service_started
 
@@ -184,8 +251,13 @@ services:
       dockerfile: docker/httpd/Dockerfile
     ports:
       - "8000:80"
+    environment:
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:-fleetbase}
     depends_on:
-      - application
+      application:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
 
   console:
     restart: unless-stopped
@@ -194,6 +266,9 @@ services:
       dockerfile: docker/console/Dockerfile
       args:
         ENVIRONMENT: ${ENVIRONMENT:-development}
+        API_HOST: ${API_HOST:-}
+        STRIPE_KEY: ${STRIPE_KEY:-}
+        DISABLE_RUNTIME_CONFIG: ${DISABLE_RUNTIME_CONFIG:-false}
     ports:
       - "4200:4200"
     volumes:

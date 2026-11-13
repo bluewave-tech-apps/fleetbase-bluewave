@@ -1,0 +1,150 @@
+- generic [ref=e93]:
+  - generic [ref=e94]:
+    - generic [ref=e99]:
+      - generic [ref=e100]: Customer account
+      - generic [ref=e101]: UI Smoke Customer
+    - generic [ref=e102]:
+      - link "Support" [ref=e103]:
+        - /url: /customer-portal/support
+      - link "Documents" [ref=e107]:
+        - /url: /customer-portal/documents
+      - button [ref=e112]
+      - button "UI Smoke Customer UI Smoke Customer ui-smoke-portal@example.com" [ref=e117]:
+        - img "UI Smoke Customer" [ref=e118]
+        - generic [ref=e119]:
+          - generic [ref=e120]: UI Smoke Customer
+          - generic [ref=e121]: ui-smoke-portal@example.com
+  - main [ref=e124]:
+    - navigation [ref=e125]:
+      - generic [ref=e126]:
+        - generic [ref=e127]: Workspace
+        - link "Dashboard" [ref=e128]:
+          - /url: javascript:;
+        - link "Orders" [ref=e133]:
+          - /url: javascript:;
+        - link "Billing" [ref=e138]:
+          - /url: javascript:;
+        - link "Support" [ref=e143]:
+          - /url: javascript:;
+        - link "Documents" [ref=e148]:
+          - /url: javascript:;
+      - generic [ref=e153]:
+        - generic [ref=e154]: Preferences
+        - link "Address Book" [ref=e155]:
+          - /url: javascript:;
+        - link "Notifications" [ref=e160]:
+          - /url: javascript:;
+    - generic [ref=e277]:
+      - generic [ref=e278]:
+        - generic [ref=e279]:
+          - generic [ref=e280]: Orders
+          - heading "Orders" [level=1] [ref=e281]
+          - paragraph [ref=e282]: Track deliveries, review route activity, and create new delivery requests.
+        - generic [ref=e283]:
+          - group "Order view" [ref=e284]:
+            - button "Map" [ref=e286]
+            - button "Table" [ref=e292]
+          - button [ref=e298]
+          - button "New Order" [ref=e303]
+      - generic [ref=e308]:
+        - generic [ref=e311]:
+          - link "Leaflet" [ref=e312]:
+            - /url: https://leafletjs.com
+          - text: "| ©"
+          - link "OpenStreetMap" [ref=e317]:
+            - /url: https://www.openstreetmap.org/copyright
+          - text: contributors
+        - complementary:
+          - generic:
+            - generic:
+              - generic: Order List
+              - heading "Recent Orders" [level=2]
+          - textbox "Search orders"
+          - generic:
+            - generic:
+              - generic: No orders yet
+              - paragraph: Create a delivery request when you are ready.
+        - generic:
+          - generic:
+            - dialog:
+              - generic [ref=e319]:
+                - generic [ref=e320]:
+                  - heading "New Order" [level=2] [ref=e324]
+                  - generic [ref=e325]:
+                    - button "Create" [disabled] [ref=e327]
+                    - button [ref=e332]
+                - generic [ref=e336]:
+                  - generic [ref=e339]:
+                    - generic [ref=e340]:
+                      - link "Details" [ref=e341]:
+                        - /url: javascript:;
+                      - link [ref=e348]:
+                        - /url: "#"
+                    - generic [ref=e353]:
+                      - generic [ref=e354]:
+                        - generic [ref=e355]: Order Type*
+                        - combobox [ref=e359]:
+                          - generic [ref=e360]: Transport
+                      - generic [ref=e363]:
+                        - generic [ref=e364]: Scheduled At
+                        - textbox [ref=e366]
+                      - generic [ref=e368]:
+                        - checkbox [ref=e369] [cursor=pointer]
+                        - generic [ref=e372]: Require proof of delivery
+                  - generic [ref=e376]:
+                    - generic [ref=e377]:
+                      - link "Route" [ref=e378]:
+                        - /url: javascript:;
+                      - generic [ref=e384]:
+                        - button "New Address" [ref=e386]
+                        - link [ref=e391]:
+                          - /url: "#"
+                    - generic [ref=e395]:
+                      - generic [ref=e397]:
+                        - checkbox [ref=e398] [cursor=pointer]
+                        - generic [ref=e401]: Multiple dropoff order
+                      - generic [ref=e403]:
+                        - generic [ref=e404]:
+                          - generic [ref=e405]: Pickup *
+                          - combobox [ref=e409]:
+                            - generic [ref=e410]: Select pickup place
+                        - generic [ref=e411]:
+                          - generic [ref=e412]: Dropoff *
+                          - combobox [ref=e416]:
+                            - generic [ref=e417]: Select dropoff place
+                        - generic [ref=e418]:
+                          - generic [ref=e419]: Return
+                          - combobox [ref=e423]:
+                            - generic [ref=e424]: Select return place
+                  - generic [ref=e427]:
+                    - generic [ref=e428]:
+                      - link "Items" [ref=e429]:
+                        - /url: javascript:;
+                      - generic [ref=e435]:
+                        - button "Add Item" [ref=e437]
+                        - link [ref=e442]:
+                          - /url: "#"
+                    - generic [ref=e448]:
+                      - generic [ref=e449]: No items added
+                      - paragraph [ref=e450]: Add items when the carrier needs package details, dimensions, or references.
+                  - generic [ref=e453]:
+                    - generic [ref=e454]:
+                      - link "Documents" [ref=e455]:
+                        - /url: javascript:;
+                      - link [ref=e462]:
+                        - /url: "#"
+                    - generic [ref=e468]:
+                      - heading "Attach order documents" [level=4] [ref=e469]
+                      - generic [ref=e472]:
+                        - paragraph [ref=e473]: Drop labels, packing slips, reference photos, or supporting documents here.
+                        - generic [ref=e474]: Select files
+                  - generic [ref=e478]:
+                    - generic [ref=e479]:
+                      - link "Notes" [ref=e480]:
+                        - /url: javascript:;
+                      - link [ref=e487]:
+                        - /url: "#"
+                    - generic [ref=e492]:
+                      - generic [ref=e493]: Notes
+                      - textbox "Anything the operations team should know." [ref=e495]
+  - contentinfo

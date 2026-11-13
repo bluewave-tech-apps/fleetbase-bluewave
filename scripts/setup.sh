@@ -56,7 +56,7 @@ fi
 
 # 6. Launch Core Services
 info "Starting Fleetbase Docker Compose containers..."
-docker compose up -d database cache minio socket application queue scheduler httpd
+docker compose up -d database cache minio minio-init socket application queue scheduler httpd
 success "Containers triggered."
 
 # 7. Wait for Database
@@ -81,7 +81,7 @@ echo "  Console UI:             http://localhost:4200"
 echo "  API / Octane:           http://localhost:8000"
 echo "  SocketCluster:          ws://localhost:38000"
 echo "  MinIO S3 API:           http://localhost:9000"
-echo "  MinIO Web Console:      http://localhost:9001 (User: fleetbase / Pass: fleetbase_secret_key)"
+echo "  MinIO Web Console:      http://localhost:9001 (Credentials: MINIO_ROOT_USER / MINIO_ROOT_PASSWORD in .env)"
 echo "  Database (MySQL 8):     localhost:3306 (DB: fleetbase)"
 echo "  Redis (Cache/Queues):   localhost:6379"
 echo ""

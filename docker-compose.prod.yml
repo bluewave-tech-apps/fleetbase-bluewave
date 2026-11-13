@@ -1,7 +1,7 @@
 # ==============================================================================
 # FLEETBASE DOCKER COMPOSE PRODUCTION OVERLAY
 # ==============================================================================
-# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 # ==============================================================================
 services:
   database:
@@ -28,18 +28,37 @@ services:
 
   application:
     restart: always
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-prod
+      args:
+        ENVIRONMENT: production
     environment:
       ENVIRONMENT: production
       APP_DEBUG: "false"
-      APP_URL: "https://api.${DOMAIN:-yourdomain.com}"
-      CONSOLE_HOST: "https://${DOMAIN:-yourdomain.com}"
-      SESSION_DOMAIN: ".${DOMAIN:-yourdomain.com}"
+      APP_URL: "${APP_URL:-https://api.${DOMAIN:-yourdomain.com}}"
+      CONSOLE_HOST: "${CONSOLE_HOST:-https://${DOMAIN:-yourdomain.com}}"
+      SESSION_DOMAIN: "${SESSION_DOMAIN:-.${DOMAIN:-yourdomain.com}}"
+      PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
 
   queue:
     restart: always
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: events-prod
+      args:
+        ENVIRONMENT: production
 
   scheduler:
     restart: always
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: scheduler-prod
+      args:
+        ENVIRONMENT: production
 
   httpd:
     restart: always
@@ -53,6 +72,8 @@ services:
       dockerfile: docker/console/Dockerfile
       args:
         ENVIRONMENT: production
+        API_HOST: "${API_HOST:-https://api.${DOMAIN:-yourdomain.com}}"
+        STRIPE_KEY: "${STRIPE_KEY:-}"
+        DISABLE_RUNTIME_CONFIG: "${DISABLE_RUNTIME_CONFIG:-false}"
     ports:
       - "4200:4200"
-

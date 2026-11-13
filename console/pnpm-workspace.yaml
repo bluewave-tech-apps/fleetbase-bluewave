@@ -1,4 +1,5 @@
 packages:
+  - "../packages/customer-portal"
   - "../packages/fleetops"
   - "../packages/ledger"
   - "../packages/pallet"

@@ -93,7 +93,7 @@ if (Test-Path "scripts/package-linker.mjs") {
 
 # 6. Launch Core Services
 Write-Step "Starting Fleetbase Docker containers..."
-docker compose up -d database cache minio socket application queue scheduler httpd
+docker compose up -d database cache minio minio-init socket application queue scheduler httpd
 Write-Success "Docker Compose services triggered."
 
 # 7. Wait for Database & Application Health
@@ -144,7 +144,7 @@ Write-Host @"
   API / Octane:           http://localhost:8000
   SocketCluster:          ws://localhost:38000
   MinIO S3 API:           http://localhost:9000
-  MinIO Web Console:      http://localhost:9001 (User: fleetbase / Pass: fleetbase_secret_key)
+  MinIO Web Console:      http://localhost:9001 (Credentials: MINIO_ROOT_USER / MINIO_ROOT_PASSWORD in .env)
   Database (MySQL 8):     localhost:3306 (DB: fleetbase)
   Redis (Cache/Queues):   localhost:6379
 
