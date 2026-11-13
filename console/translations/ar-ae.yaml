@@ -332,6 +332,20 @@ common:
   continue-without-saving: المتابعة بدون حفظ؟
   continue-without-saving-prompt: لديك تغييرات غير محفوظة على هذا {resource}. المتابعة
     ستتجاهلها. انقر متابعة للمتابعة.
+  activity: النشاط
+  authentication: المصادقة
+  changelog: سجل التغييرات
+  close-and-save: إغلاق وحفظ
+  date-of-birth: تاريخ الميلاد
+  filter-by-field: تصفية حسب {field}
+  organization: المؤسسة
+  phone: الهاتف
+  reload: إعادة تحميل
+  resource-actions: إجراءات {resource}
+  resource-location: موقع {resource}
+  timezone: المنطقة الزمنية
+  two-factor: المصادقة الثنائية
+  your-profile: ملفك الشخصي
 resource:
   alert: تنبيه
   alerts: تنبيهات
@@ -387,6 +401,7 @@ resource:
   user-devices: أجهزة المستخدم
   user: مستخدم
   users: مستخدمون
+  country: الدولة
 dropzone:
   file: ملف
   drop-to-upload: اسحب للإفلات للتحميل
@@ -432,6 +447,14 @@ dashboard-widget-panel:
   widget-name: أداة {widgetName}
   select-widgets: اختر الأدوات
   close-and-save: إغلاق وحفظ
+  add: إضافة
+  add-another: إضافة آخر
+  badge-default: افتراضي
+  filter-widgets: البحث في الأدوات…
+  no-widgets-match: لا توجد أدوات تطابق فلاتر البحث.
+  tab-added: على لوحة المعلومات
+  tab-all: الكل
+  tab-default: موصى به
 filters-picker:
   filters: الفلاتر
   filter-data: تصفية البيانات
@@ -492,6 +515,7 @@ component:
     save-dashboard: حفظ لوحة التحكم
     you-cannot-delete-this-dashboard: لا يمكنك حذف هذه اللوحة.
     are-you-sure-you-want-delete-dashboard: هل أنت متأكد من حذف {dashboardName}؟
+    create-to-customize-hint: أنشئ لوحة معلومات لتخصيص الأدوات.
   dashboard-widget-panel:
     widget-name: أداة {widgetName}
     select-widgets: اختر الأدوات
@@ -532,6 +556,17 @@ auth:
       verification-code-expired-notification: انتهت صلاحية رمز التحقق. يرجى طلب رمز
         جديد.
       verification-code-failed-notification: فشل التحقق. يرجى المحاولة مرة أخرى.
+      authenticator-subtitle: أدخل الرمز المكون من 6 أرقام المعروض في تطبيق المصادقة
+        الخاص بك لهذا الحساب.
+      authenticator-title: افتح تطبيق المصادقة الخاص بك
+      recovery-code-subtitle: استخدم أحد رموز الاسترداد التي حفظتها عند إعداد تطبيق
+        المصادقة. يعمل كل رمز لمرة واحدة فقط.
+      recovery-code-title: أدخل رمز الاسترداد
+      send-code-instead: أرسل لي رمزاً بدلاً من ذلك
+      too-many-attempts-notification: محاولات غير صحيحة كثيرة جداً. يرجى تسجيل الدخول
+        مرة أخرى.
+      use-authenticator-code: استخدم تطبيق المصادقة الخاص بك
+      use-recovery-code: استخدم رمز الاسترداد
     resend-code:
       verification-code-resent-notification: تم إرسال رمز تحقق جديد.
       verification-code-resent-error-notification: حدث خطأ أثناء إعادة إرسال رمز التحقق.
@@ -570,40 +605,44 @@ auth:
       sign-in-button: تسجيل الدخول
       create-account-button: إنشاء حساب جديد
     oauth:
-      divider: 'أو المتابعة باستخدام'
-      continue-with: 'المتابعة باستخدام {provider}'
-      signing-in: 'جارٍ تسجيل الدخول...'
-      finish-signup: 'أكمل إعداد حساب Fleetbase للمتابعة.'
-      connected-accounts: 'الحسابات المرتبطة'
-      connected-accounts-help: 'سجّل الدخول عبر مزوّد بدلاً من كلمة المرور. يمكنك ربط أكثر من مزوّد.'
-      linked-heading: 'مرتبطة'
-      available-heading: 'متاحة للربط'
-      link-button: 'ربط'
-      unlink-button: 'إلغاء الربط'
-      unlink-title: 'إلغاء ربط {provider}؟'
-      unlink-body: 'لن تتمكن بعد الآن من تسجيل الدخول عبر {provider}. يمكنك ربطه مجددًا لاحقًا.'
-      linked: 'تم ربط المزوّد بحسابك.'
-      auto-linked: 'تم ربط {provider} بحسابك. يمكنك تسجيل الدخول به من الآن فصاعدًا.'
-      existing-account: 'لديك حساب بالفعل، لذا سجّلنا دخولك.'
-      unlinked: 'تم إلغاء ربط {provider}.'
+      divider: أو المتابعة باستخدام
+      continue-with: المتابعة باستخدام {provider}
+      signing-in: جارٍ تسجيل الدخول...
+      finish-signup: أكمل إعداد حساب Fleetbase للمتابعة.
+      connected-accounts: الحسابات المرتبطة
+      connected-accounts-help: سجّل الدخول عبر مزوّد بدلاً من كلمة المرور. يمكنك ربط
+        أكثر من مزوّد.
+      linked-heading: مرتبطة
+      available-heading: متاحة للربط
+      link-button: ربط
+      unlink-button: إلغاء الربط
+      unlink-title: إلغاء ربط {provider}؟
+      unlink-body: لن تتمكن بعد الآن من تسجيل الدخول عبر {provider}. يمكنك ربطه مجددًا
+        لاحقًا.
+      linked: تم ربط المزوّد بحسابك.
+      auto-linked: تم ربط {provider} بحسابك. يمكنك تسجيل الدخول به من الآن فصاعدًا.
+      existing-account: لديك حساب بالفعل، لذا سجّلنا دخولك.
+      unlinked: تم إلغاء ربط {provider}.
       errors:
-        generic: 'تعذّر إكمال تسجيل الدخول. يرجى المحاولة مرة أخرى.'
-        access-denied: 'تم إلغاء تسجيل الدخول.'
-        provider-error: 'أبلغ مزوّد تسجيل الدخول عن مشكلة. يرجى المحاولة مرة أخرى.'
-        provider-disabled: 'طريقة تسجيل الدخول هذه غير متاحة.'
-        invalid-state: 'لم يعد رابط تسجيل الدخول هذا صالحًا. يرجى المحاولة مرة أخرى.'
-        exchange-failed: 'تعذّر الوصول إلى مزوّد تسجيل الدخول. يرجى المحاولة مرة أخرى.'
-        expired: 'انتهت صلاحية جلسة تسجيل الدخول. يرجى المحاولة مرة أخرى.'
-        hosted-domain: 'حسابك لا ينتمي إلى نطاق مسموح به.'
-        registration-disabled: 'التسجيلات الجديدة غير متاحة.'
-        link-required: 'يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول واربط هذا المزوّد من إعدادات حسابك.'
-        customer-account: 'يجب على حسابات العملاء تسجيل الدخول عبر بوابة العملاء.'
-        not-verified: 'يجب التحقق من حسابك للمتابعة.'
-        rate-limited: 'محاولات كثيرة جدًا. يرجى المحاولة بعد قليل.'
-        already-linked: 'هذا المزوّد مرتبط بحسابك بالفعل.'
-        identity-already-linked: 'هذا الحساب مرتبط بالفعل بمستخدم Fleetbase آخر.'
-        last-credential: 'عيّن كلمة مرور أو اربط مزوّدًا آخر أولاً، وإلا فلن تتمكن من تسجيل الدخول.'
-        link-failed: 'تعذّر ربط هذا المزوّد. يرجى المحاولة مرة أخرى.'
+        generic: تعذّر إكمال تسجيل الدخول. يرجى المحاولة مرة أخرى.
+        access-denied: تم إلغاء تسجيل الدخول.
+        provider-error: أبلغ مزوّد تسجيل الدخول عن مشكلة. يرجى المحاولة مرة أخرى.
+        provider-disabled: طريقة تسجيل الدخول هذه غير متاحة.
+        invalid-state: لم يعد رابط تسجيل الدخول هذا صالحًا. يرجى المحاولة مرة أخرى.
+        exchange-failed: تعذّر الوصول إلى مزوّد تسجيل الدخول. يرجى المحاولة مرة أخرى.
+        expired: انتهت صلاحية جلسة تسجيل الدخول. يرجى المحاولة مرة أخرى.
+        hosted-domain: حسابك لا ينتمي إلى نطاق مسموح به.
+        registration-disabled: التسجيلات الجديدة غير متاحة.
+        link-required: يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول واربط
+          هذا المزوّد من إعدادات حسابك.
+        customer-account: يجب على حسابات العملاء تسجيل الدخول عبر بوابة العملاء.
+        not-verified: يجب التحقق من حسابك للمتابعة.
+        rate-limited: محاولات كثيرة جدًا. يرجى المحاولة بعد قليل.
+        already-linked: هذا المزوّد مرتبط بحسابك بالفعل.
+        identity-already-linked: هذا الحساب مرتبط بالفعل بمستخدم Fleetbase آخر.
+        last-credential: عيّن كلمة مرور أو اربط مزوّدًا آخر أولاً، وإلا فلن تتمكن
+          من تسجيل الدخول.
+        link-failed: تعذّر ربط هذا المزوّد. يرجى المحاولة مرة أخرى.
     slow-connection-message: تواجه مشاكل في الاتصال.
   reset-password:
     success-message: تم إعادة تعيين كلمة المرور! قم بتسجيل الدخول للمتابعة.
@@ -626,14 +665,29 @@ auth:
     success-message: Your email address has been updated.
     invalid-verification-code: This email change link is invalid or expired.
     title: Confirm email change
-    message-text: Confirm this change to update the login email for your Fleetbase account.
+    message-text: Confirm this change to update the login email for your Fleetbase
+      account.
     form:
       code:
         label: Confirmation code
         help-text: The confirmation code from your email.
       submit-button: Confirm Email Change
       back-button: Back
-
+  verify-contact:
+    continue-button: متابعة
+    email-message: تأكيد أن عنوان البريد الإلكتروني هذا يخصك.
+    email-title: التحقق من عنوان بريدك الإلكتروني
+    email-verified: تم التحقق من عنوان بريدك الإلكتروني.
+    form:
+      back-button: رجوع
+      code:
+        help-text: رمز التحقق المرسل إلى بريدك الإلكتروني أو في رسالة نصية.
+        label: رمز التحقق
+      submit-button: تحقق
+    invalid-link: رابط التحقق هذا غير صالح أو انتهت صلاحيته.
+    phone-message: تأكيد أن رقم الهاتف هذا يخصك.
+    phone-title: التحقق من رقم هاتفك
+    phone-verified: تم التحقق من رقم هاتفك.
 console:
   create-or-join-organization:
     modal-title: إنشاء أو الانضمام إلى منظمة
@@ -662,9 +716,10 @@ console:
       filesystem: نظام الملفات
       queue: الطابور
       socket: المقبس
-      oauth: 'تسجيل الدخول عبر OAuth'
-      oauth-apps: "تطبيقات OAuth"
+      oauth: تسجيل الدخول عبر OAuth
+      oauth-apps: تطبيقات OAuth
       push-notifications: الإشعارات الفورية
+      platform-api-token: رمز API للمنصة
     schedule-monitor:
       schedule-monitor: مراقب الجدول
       task-logs-for: 'سجلات المهام لـ: '
@@ -686,7 +741,7 @@ console:
       filesystem:
         title: تكوين نظام الملفات
       oauth:
-        title: 'إعداد تسجيل الدخول عبر OAuth'
+        title: إعداد تسجيل الدخول عبر OAuth
       mail:
         title: تكوين البريد
       notification-channels:
@@ -722,6 +777,31 @@ console:
         email-column: البريد الإلكتروني
       users:
         title: المستخدمون
+    platform-api-token:
+      configured: تم الضبط
+      copied: تم نسخ رمز API للمنصة إلى الحافظة.
+      description: إدارة رمز API للمنصة المستخدم من قبل عمليات الدمج الموثوقة للوصول
+        إلى نقاط نهاية المنصة المحمية مثل دليل المؤسسة.
+      generate-token: توليد الرمز
+      generated: تم توليد رمز API للمنصة.
+      last-rotated: آخر تدوير
+      last-used: آخر استخدام
+      loading: جارٍ تحميل حالة رمز API للمنصة...
+      never: أبداً
+      not-configured: غير مضبوط
+      one-time-warning: انسخ هذا الرمز الآن. لن يتم عرضه مرة أخرى.
+      revoke-confirm-title: إلغاء رمز API للمنصة؟
+      revoke-token: إلغاء الرمز
+      revoke-warning: يؤدي الإلغاء إلى تعطيل وصول رمز المنصة إلى نقاط نهاية المنصة
+        المحمية.
+      revoked: تم إلغاء رمز API للمنصة.
+      rotate-confirm-title: تدوير رمز API للمنصة؟
+      rotate-token: تدوير الرمز
+      rotate-warning: يؤدي تدوير هذا الرمز إلى إبطال عمليات الدمج التي تستخدم الرمز
+        السابق على الفور.
+      rotated: تم تدوير رمز API للمنصة.
+      status: الحالة
+      title: رمز API للمنصة
   settings:
     index:
       title: إعدادات المؤسسة
@@ -756,42 +836,47 @@ invite:
     accept-invitation-text: قبول الدعوة
 oauth:
   authorize:
-    title: "المتابعة باستخدام Fleetbase"
-    loading: "جارٍ التحقق من الطلب..."
-    heading: "يريد {app} الوصول إلى حسابك في Fleetbase"
-    official: "من إنتاج Fleetbase"
-    signed-in-as: "تم تسجيل الدخول باسم {email}"
-    not-you: "لست أنت؟"
-    organization-label: "المؤسسة المراد مشاركتها"
-    organization-help: "لا يمكن للتطبيق رؤية وتعديل سوى هذه المؤسسة. يمكنك إزالة وصوله في أي وقت من الحساب ← المصادقة."
-    not-admin: "لا يمكن مشاركتها إلا من قبل المسؤولين"
-    no-organization: "أنت لا تدير أي مؤسسة يمكنك مشاركتها. اطلب من أحد مسؤولي مؤسستك ربط التطبيق."
-    your-organization: "مؤسستك"
-    will-be-able-to: "سيتمكن {app} من:"
-    allow: "سماح"
-    cancel: "إلغاء"
-    footnote: "أنت تشارك هذا مع {app}، وليس مع Fleetbase."
-    privacy: "سياسة الخصوصية"
-    terms: "الشروط"
-    reauthenticate: "سجّل الدخول مرة أخرى للمتابعة..."
+    title: المتابعة باستخدام Fleetbase
+    loading: جارٍ التحقق من الطلب...
+    heading: يريد {app} الوصول إلى حسابك في Fleetbase
+    official: من إنتاج Fleetbase
+    signed-in-as: تم تسجيل الدخول باسم {email}
+    not-you: لست أنت؟
+    organization-label: المؤسسة المراد مشاركتها
+    organization-help: لا يمكن للتطبيق رؤية وتعديل سوى هذه المؤسسة. يمكنك إزالة وصوله
+      في أي وقت من الحساب ← المصادقة.
+    not-admin: لا يمكن مشاركتها إلا من قبل المسؤولين
+    no-organization: أنت لا تدير أي مؤسسة يمكنك مشاركتها. اطلب من أحد مسؤولي مؤسستك
+      ربط التطبيق.
+    your-organization: مؤسستك
+    will-be-able-to: 'سيتمكن {app} من:'
+    allow: سماح
+    cancel: إلغاء
+    footnote: أنت تشارك هذا مع {app}، وليس مع Fleetbase.
+    privacy: سياسة الخصوصية
+    terms: الشروط
+    reauthenticate: سجّل الدخول مرة أخرى للمتابعة...
     errors:
-      generic: "تعذّر إكمال هذا الطلب."
-      invalid-client: "هذا التطبيق غير مسجّل في Fleetbase أو تم إيقافه."
-      invalid-request: "الرابط القادم من التطبيق غير صالح. ارجع إلى التطبيق وحاول مرة أخرى."
-      invalid-scope: "طلب التطبيق وصولاً غير مسموح له به."
-      no-organization: "اختر مؤسسة تديرها لمشاركتها مع هذا التطبيق."
-      go-back: "يمكنك إغلاق هذه الصفحة والعودة إلى التطبيق."
+      generic: تعذّر إكمال هذا الطلب.
+      invalid-client: هذا التطبيق غير مسجّل في Fleetbase أو تم إيقافه.
+      invalid-request: الرابط القادم من التطبيق غير صالح. ارجع إلى التطبيق وحاول مرة
+        أخرى.
+      invalid-scope: طلب التطبيق وصولاً غير مسموح له به.
+      no-organization: اختر مؤسسة تديرها لمشاركتها مع هذا التطبيق.
+      go-back: يمكنك إغلاق هذه الصفحة والعودة إلى التطبيق.
   connected-apps:
-    title: "التطبيقات المتصلة"
-    help: "التطبيقات التي سجّلت الدخول إليها بحسابك في Fleetbase وما يمكن لكل منها فعله. تؤدي إزالة تطبيق إلى تسجيل خروجك منه وإيقاف وصوله فورًا."
-    organization: "لديه وصول إلى {organization}"
-    sign-in-only: "تسجيل الدخول فقط"
-    last-used: "آخر استخدام {date}"
-    never-used: "لم يُستخدم بعد"
-    remove-button: "إزالة الوصول"
-    remove-title: "إزالة {app}؟"
-    remove-body: "سيتم تسجيل خروج {app} وسيفقد الوصول فورًا. لاستخدامه مرة أخرى، ستحتاج إلى السماح له من جديد."
-    removed: "لم يعد لدى {app} وصول."
+    title: التطبيقات المتصلة
+    help: التطبيقات التي سجّلت الدخول إليها بحسابك في Fleetbase وما يمكن لكل منها
+      فعله. تؤدي إزالة تطبيق إلى تسجيل خروجك منه وإيقاف وصوله فورًا.
+    organization: لديه وصول إلى {organization}
+    sign-in-only: تسجيل الدخول فقط
+    last-used: آخر استخدام {date}
+    never-used: لم يُستخدم بعد
+    remove-button: إزالة الوصول
+    remove-title: إزالة {app}؟
+    remove-body: سيتم تسجيل خروج {app} وسيفقد الوصول فورًا. لاستخدامه مرة أخرى، ستحتاج
+      إلى السماح له من جديد.
+    removed: لم يعد لدى {app} وصول.
 onboard:
   index:
     title: إنشاء حسابك
@@ -810,9 +895,17 @@ onboard:
     password-help-text: كلمة مرورك، تأكد من أنها قوية.
     confirm-password: تأكيد كلمة المرور
     confirm-password-help-text: فقط لتأكيد كلمة المرور التي أدخلتها أعلاه.
-    oauth-verified: 'تم التحقق من هويتك. لا حاجة إلى كلمة مرور — ستسجّل الدخول عبر مزوّدك.'
-    oauth-divider: 'أو سجّل باستخدام البريد الإلكتروني'
+    oauth-verified: تم التحقق من هويتك. لا حاجة إلى كلمة مرور — ستسجّل الدخول عبر
+      مزوّدك.
+    oauth-divider: أو سجّل باستخدام البريد الإلكتروني
     continue-button-text: متابعة
+    hosted-routing-help-text: 'المسافات على الطرق، وأوقات الوصول المتوقعة، ومسارات
+      الخريطة من خدمة مسارات Fleetbase، مجاناً: 500 مسار يومياً، و2,500 بمجرد تأكيد
+      البريد الإلكتروني الذي نرسله إليك. يؤدي هذا إلى تسجيل نسختك مع Fleetbase Cloud
+      باستخدام بريدك الإلكتروني وعنوان هذه النسخة، وإرسال إحداثيات المسار إلى خوادم
+      Fleetbase في سنغافورة عند حساب المسارات. لا يتم تسجيل الإحداثيات. يمكنك إيقاف
+      تشغيله أو استخدام الخادم الخاص بك لاحقاً في المسؤول ← Fleet-Ops ← التوجيه.'
+    hosted-routing-label: استخدام توجيه Fleetbase المستضاف (مجاني)
   verify-email:
     header-title: التحقق من الحساب
     title: تحقق من عنوان بريدك الإلكتروني
@@ -829,7 +922,8 @@ onboard:
       send-by-sms: الإرسال عبر الرسائل النصية
 install:
   not-configured-title: Fleetbase is not installed or configured
-  not-configured-message: Complete setup from the Fleetbase CLI or application container, then reload this page once the database, migrations, and seed data are ready.
+  not-configured-message: Complete setup from the Fleetbase CLI or application container,
+    then reload this page once the database, migrations, and seed data are ready.
   running-locally-docs: See running locally docs
   cloud-docs: See cloud deployment docs
   refreshing: Installation complete, refreshing...
@@ -844,3 +938,10 @@ layout:
         view-profile: عرض الملف الشخصي
         keyboard-shortcuts: عرض اختصارات لوحة المفاتيح
         changelog: سجل التغييرات
+modals:
+  set-password:
+    confirm-password: تأكيد كلمة المرور
+    help-text: أدخل كلمة مرور مكونة من 6 أحرف على الأقل للمتابعة.
+    message: تم إنشاء حسابك من خلال دعوة ولا يحتوي على كلمة مرور بعد. قم بتعيين واحدة
+      الآن لإكمال تأمين حسابك.
+    new-password: كلمة المرور الجديدة

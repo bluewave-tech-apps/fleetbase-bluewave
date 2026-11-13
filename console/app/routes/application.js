@@ -13,6 +13,7 @@ export default class ApplicationRoute extends Route {
     @service urlSearchParams;
     @service modalsManager;
     @service intl;
+    @service language;
     @service currentUser;
     @service router;
     @service installation;
@@ -119,7 +120,9 @@ export default class ApplicationRoute extends Route {
      * the `setLocale` method of the `intl` service with the retrieved locale.
      */
     initializeLocale() {
-        const locale = this.currentUser.getOption('locale', 'en-US');
+        const rawLocale = this.currentUser.getOption('locale', 'en-us');
+        const locale = (rawLocale || 'en-us').toLowerCase();
         this.intl.setLocale([locale]);
+        this.language.updateDocumentDirection(locale);
     }
 }
