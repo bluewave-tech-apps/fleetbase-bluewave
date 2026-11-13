@@ -41,12 +41,12 @@
         "@fleetbase/ember-core": "^0.3.26",
         "@fleetbase/ember-ui": "^0.4.6",
         "@fleetbase/fleetops-data": "^0.2.3",
-        "@fleetbase/fleetops-engine": "^0.6.75",
+        "@fleetbase/fleetops-engine": "link:../packages/fleetops",
         "@fleetbase/iam-engine": "^0.1.13",
         "@fleetbase/leaflet-routing-machine": "^3.2.17",
-        "@fleetbase/ledger-engine": "^0.0.13",
+        "@fleetbase/ledger-engine": "link:../packages/ledger",
         "@fleetbase/registry-bridge-engine": "^0.1.11",
-        "@fleetbase/storefront-engine": "^0.4.31",
+        "@fleetbase/storefront-engine": "link:../packages/storefront",
         "@fleetbase/valhalla-engine": "^0.0.5",
         "@fleetbase/vroom-engine": "^0.0.5",
         "@formatjs/intl-datetimeformat": "^6.18.2",
@@ -68,7 +68,8 @@
         "fleetbase-extensions-indexer": "^0.0.5",
         "postcss-at-rules-variables": "^0.3.0",
         "postcss-custom-properties": "^12.1.11",
-        "postcss-nth-list": "^1.0.2"
+        "postcss-nth-list": "^1.0.2",
+        "@fleetbase/pallet-engine": "link:../packages/pallet"
     },
     "devDependencies": {
         "@babel/core": "^7.25.2",

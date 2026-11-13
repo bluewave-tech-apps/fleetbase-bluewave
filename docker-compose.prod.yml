@@ -1,0 +1,58 @@
+# ==============================================================================
+# FLEETBASE DOCKER COMPOSE PRODUCTION OVERLAY
+# ==============================================================================
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# ==============================================================================
+services:
+  database:
+    # In production, do not expose internal database port to host
+    ports: []
+    restart: always
+
+  cache:
+    restart: always
+
+  minio:
+    restart: always
+    # Restrict direct access or route via reverse proxy
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+  socket:
+    restart: always
+    environment:
+      SOCKETCLUSTER_AUTH_ENABLED: "true"
+      SOCKETCLUSTER_AUTH_MODE: "enforce"
+      SOCKETCLUSTER_OPTIONS: '{"origins":"https://${DOMAIN:-yourdomain.com}:*,wss://${DOMAIN:-yourdomain.com}:*"}'
+
+  application:
+    restart: always
+    environment:
+      ENVIRONMENT: production
+      APP_DEBUG: "false"
+      APP_URL: "https://api.${DOMAIN:-yourdomain.com}"
+      CONSOLE_HOST: "https://${DOMAIN:-yourdomain.com}"
+      SESSION_DOMAIN: ".${DOMAIN:-yourdomain.com}"
+
+  queue:
+    restart: always
+
+  scheduler:
+    restart: always
+
+  httpd:
+    restart: always
+    ports:
+      - "80:80"
+
+  console:
+    restart: always
+    build:
+      context: .
+      dockerfile: docker/console/Dockerfile
+      args:
+        ENVIRONMENT: production
+    ports:
+      - "4200:4200"
+

@@ -39,3 +39,4 @@ builds/osx/frankenphp
 *.dll
 *.so
 *.dylib
+design-md/
