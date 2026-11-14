@@ -4,6 +4,7 @@ import { action } from '@ember/object';
 import isElectron from '@fleetbase/ember-core/utils/is-electron';
 import pathToRoute from '@fleetbase/ember-core/utils/path-to-route';
 import removeBootLoader from '../utils/remove-boot-loader';
+import updateDocumentDirection from '../utils/update-document-direction';
 
 export default class ApplicationRoute extends Route {
     @service('universe/hook-service') hookService;
@@ -123,6 +124,6 @@ export default class ApplicationRoute extends Route {
         const rawLocale = this.currentUser.getOption('locale', 'en-us');
         const locale = (rawLocale || 'en-us').toLowerCase();
         this.intl.setLocale([locale]);
-        this.language.updateDocumentDirection(locale);
+        updateDocumentDirection(locale);
     }
 }
