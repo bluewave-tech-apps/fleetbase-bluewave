@@ -1,0 +1,181 @@
+- generic [ref=f5e6]:
+  - generic [ref=f5e7]:
+    - generic [ref=f5e12]:
+      - generic [ref=f5e13]: حساب عميل
+      - generic [ref=f5e14]: teto lolo
+    - generic [ref=f5e15]:
+      - link "الدعم" [ref=f5e16]:
+        - /url: /customer-portal/support
+      - link "المستندات" [ref=f5e20]:
+        - /url: /customer-portal/documents
+      - button [ref=f5e25]:
+        - generic [ref=f5e26] [cursor=pointer]
+      - button "teto lolo teto lolo ahmedhassanwebai@gmail.com" [ref=f5e30]:
+        - img "teto lolo" [ref=f5e31]
+        - generic [ref=f5e32]:
+          - generic [ref=f5e33]: teto lolo
+          - generic [ref=f5e34]: ahmedhassanwebai@gmail.com
+  - main [ref=f5e37]:
+    - navigation [ref=f5e38]:
+      - generic [ref=f5e39]:
+        - generic [ref=f5e40]: مساحة العمل
+        - link "لوحة المعلومات" [ref=f5e41]:
+          - /url: javascript:;
+        - link "الطلبات" [ref=f5e46]:
+          - /url: javascript:;
+        - link "الفواتير" [ref=f5e51]:
+          - /url: javascript:;
+        - link "الدعم" [ref=f5e56]:
+          - /url: javascript:;
+        - link "المستندات" [ref=f5e61]:
+          - /url: javascript:;
+      - generic [ref=f5e66]:
+        - generic [ref=f5e67]: التفضيلات
+        - link "دفتر العناوين" [ref=f5e68]:
+          - /url: javascript:;
+        - link "الإشعارات" [ref=f5e73]:
+          - /url: javascript:;
+    - generic [ref=f5e79]:
+      - generic [ref=f5e80]:
+        - generic [ref=f5e81]:
+          - generic [ref=f5e82]: مساحة عمل العميل
+          - heading "مرحباً، teto lolo" [level=1] [ref=f5e83]
+          - paragraph [ref=f5e84]: تتبع الشحنات، والفواتير، والمستندات، وطلبات الدعم من مساحة عمل عملاء واحدة.
+        - generic [ref=f5e85]:
+          - link "طلب جديد" [ref=f5e86]:
+            - /url: /customer-portal/orders/new
+          - link "تذكرة دعم جديدة" [ref=f5e90]:
+            - /url: /customer-portal/support
+          - link "عرض الفواتير" [ref=f5e94]:
+            - /url: /customer-portal/billing
+          - link "المستندات" [ref=f5e98]:
+            - /url: /customer-portal/documents
+      - generic [ref=f5e103]:
+        - button [ref=f5e104]:
+          - button "Overview" [ref=f5e106] [cursor=pointer]
+        - button [ref=f5e111]:
+          - button [ref=f5e113] [cursor=pointer]
+      - generic [ref=f5e117]:
+        - generic:
+          - generic [ref=f5e119]:
+            - generic:
+              - generic: الطلبات النشطة
+              - generic: "1"
+          - generic [ref=f5e124]:
+            - generic:
+              - generic: الطلبات المكتملة
+              - generic: "3"
+          - generic [ref=f5e129]:
+            - generic:
+              - generic: الفواتير غير المدفوعة
+              - generic: $0.00
+          - generic [ref=f5e134]:
+            - generic:
+              - generic: التذاكر المفتوحة
+              - generic: "0"
+          - generic [ref=f5e138]:
+            - generic [ref=f5e140]:
+              - generic [ref=f5e141]: الطلبات الأخيرة
+              - generic [ref=f5e142]: أحدث الشحنات لهذا الحساب
+            - generic [ref=f5e145]:
+              - link "BLU4714061554SG Dispatched 1 الاستلام SUEZ - ALTAHRER AREA - TAHRIR STREET, SUEZ, EGYPT 2 Dropoff SUEZ - PORT TAWFIQ - SOLDIER BUILDINGS - BLOCK9 - STRRET 2, SUEZ, PORT TAWFI, EGYPT Transport Nov 16, 16:26 6.0 km" [ref=f5e146]:
+                - /url: /customer-portal/orders/order_t4xpq7hwcj
+                - generic:
+                  - generic: BLU4714061554SG
+                  - generic [ref=f5e147]: Dispatched
+                - generic:
+                  - generic:
+                    - generic [ref=f5e151]: "1"
+                    - generic:
+                      - generic: الاستلام
+                      - generic: SUEZ - ALTAHRER AREA - TAHRIR STREET, SUEZ, EGYPT
+                  - generic:
+                    - generic [ref=f5e152]: "2"
+                    - generic:
+                      - generic: Dropoff
+                      - generic: SUEZ - PORT TAWFIQ - SOLDIER BUILDINGS - BLOCK9 - STRRET 2, SUEZ, PORT TAWFI, EGYPT
+                - generic:
+                  - generic: Transport
+                  - generic: Nov 16, 16:26
+                  - generic: 6.0 km
+              - link "BLU0422816920SG Completed 1 الاستلام SUEZ - ALTAHRER AREA - TAHRIR STREET, SUEZ, EGYPT + نقاط المسار 1 محطة إضافية 3 Return SUEZ - ALTAHRER AREA - TAHRIR STREET, SUEZ, EGYPT Food Order Config1 Nov 14, 18:15 6.0 km" [ref=f5e159]:
+                - /url: /customer-portal/orders/order_ysjwx2lxvh
+                - generic:
+                  - generic: BLU0422816920SG
+                  - generic [ref=f5e160]: Completed
+                - generic:
+                  - generic:
+                    - generic [ref=f5e164]: "1"
+                    - generic:
+                      - generic: الاستلام
+                      - generic: SUEZ - ALTAHRER AREA - TAHRIR STREET, SUEZ, EGYPT
+                  - generic:
+                    - generic [ref=f5e165]: +
+                    - generic:
+                      - generic: نقاط المسار
+                      - generic: 1 محطة إضافية
+                  - generic:
+                    - generic [ref=f5e166]: "3"
+                    - generic:
+                      - generic: Return
+                      - generic: SUEZ - ALTAHRER AREA - TAHRIR STREET, SUEZ, EGYPT
+                - generic:
+                  - generic: Food Order Config1
+                  - generic: Nov 14, 18:15
+                  - generic: 6.0 km
+              - link "BLU3847066702SG Completed 1 الاستلام SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT + نقاط المسار 1 محطة إضافية 3 Return SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT Transport Nov 14, 18:00 10.0 km" [ref=f5e173]:
+                - /url: /customer-portal/orders/order_e9hbhf5ljp
+                - generic:
+                  - generic: BLU3847066702SG
+                  - generic [ref=f5e174]: Completed
+                - generic:
+                  - generic:
+                    - generic [ref=f5e178]: "1"
+                    - generic:
+                      - generic: الاستلام
+                      - generic: SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT
+                  - generic:
+                    - generic [ref=f5e179]: +
+                    - generic:
+                      - generic: نقاط المسار
+                      - generic: 1 محطة إضافية
+                  - generic:
+                    - generic [ref=f5e180]: "3"
+                    - generic:
+                      - generic: Return
+                      - generic: SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT
+                - generic:
+                  - generic: Transport
+                  - generic: Nov 14, 18:00
+                  - generic: 10.0 km
+              - link "BLU4896694437EG Completed 1 الاستلام SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT + نقاط المسار 1 محطة إضافية 3 Return SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT Food Order Config1 Nov 14, 16:15 6.0 km" [ref=f5e187]:
+                - /url: /customer-portal/orders/order_rxzqbphgue
+                - generic:
+                  - generic: BLU4896694437EG
+                  - generic [ref=f5e188]: Completed
+                - generic:
+                  - generic:
+                    - generic [ref=f5e192]: "1"
+                    - generic:
+                      - generic: الاستلام
+                      - generic: SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT
+                  - generic:
+                    - generic [ref=f5e193]: +
+                    - generic:
+                      - generic: نقاط المسار
+                      - generic: 1 محطة إضافية
+                  - generic:
+                    - generic [ref=f5e194]: "3"
+                    - generic:
+                      - generic: Return
+                      - generic: SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT
+                - generic:
+                  - generic: Food Order Config1
+                  - generic: Nov 14, 16:15
+                  - generic: 6.0 km
+          - generic [ref=f5e201]:
+            - generic [ref=f5e203]:
+              - generic [ref=f5e204]: إجراءات معلقة
+              - generic [ref=f5e205]: العناصر التي قد تتطلب الاهتمام
+            - generic [ref=f5e208]: لا يوجد شيء يتطلب الاهتمام الآن.
+  - contentinfo

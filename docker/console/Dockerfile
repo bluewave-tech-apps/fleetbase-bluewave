@@ -7,6 +7,7 @@ WORKDIR /app
 RUN mkdir -p /root/.pnpm
 ENV PNPM_HOME=/root/.pnpm
 ENV PATH=/root/.pnpm/bin:$PATH
+ENV CI=true
 
 # Set environment
 ARG ENVIRONMENT=development

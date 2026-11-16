@@ -24,7 +24,7 @@ services:
     environment:
       SOCKETCLUSTER_AUTH_ENABLED: "true"
       SOCKETCLUSTER_AUTH_MODE: "enforce"
-      SOCKETCLUSTER_OPTIONS: '{"origins":"https://${DOMAIN:-yourdomain.com}:*,wss://${DOMAIN:-yourdomain.com}:*"}'
+      SOCKETCLUSTER_OPTIONS: '{"origins":"https://${DOMAIN:-yourdomain.com}:*,wss://${DOMAIN:-yourdomain.com}:*,https://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}:*,wss://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}:*"}'
 
   application:
     restart: always
@@ -39,6 +39,7 @@ services:
       APP_DEBUG: "false"
       APP_URL: "${APP_URL:-https://api.${DOMAIN:-yourdomain.com}}"
       CONSOLE_HOST: "${CONSOLE_HOST:-https://${DOMAIN:-yourdomain.com}}"
+      FRONTEND_HOSTS: "${FRONTEND_HOSTS:-https://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}}"
       SESSION_DOMAIN: "${SESSION_DOMAIN:-.${DOMAIN:-yourdomain.com}}"
       PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
 

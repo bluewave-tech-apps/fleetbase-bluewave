@@ -1,0 +1,6 @@
+[     835ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:8000/int/v1/onboard/should-onboard' from origin 'http://localhost:4200' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:4200/:1
+[     835ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:8000/int/v1/onboard/should-onboard:1
+[     835ms] [ERROR] Error while processing route: auth.login Network request failed TypeError: Network request failed
+    at http://localhost:4200/assets/vendor.js:48091:22 @ http://localhost:4200/assets/vendor.js:25543
+[     856ms] TypeError: Network request failed
+    at http://localhost:4200/assets/vendor.js:48091:22
