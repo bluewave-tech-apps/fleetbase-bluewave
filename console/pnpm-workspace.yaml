@@ -1,3 +1,11 @@
+packages:
+  - "../packages/customer-portal"
+  - "../packages/ember-core"
+  - "../packages/ember-ui"
+  - "../packages/fleetops"
+  - "../packages/ledger"
+  - "../packages/pallet"
+  - "../packages/storefront"
 linkWorkspacePackages: deep
 preferWorkspacePackages: true
 publicHoistPattern:
@@ -6,8 +14,8 @@ publicHoistPattern:
   - "*fleetops-data*"
 overrides:
   "@fleetbase/fleetops-data": "^0.2.3"
-  "@fleetbase/ember-core": "^0.3.26"
-  "@fleetbase/ember-ui": "^0.4.6"
+  "@fleetbase/ember-core": "workspace:*"
+  "@fleetbase/ember-ui": "workspace:*"
 allowBuilds:
   "@fortawesome/fontawesome-common-types": false
   "@fortawesome/fontawesome-svg-core": false
@@ -16,14 +24,14 @@ allowBuilds:
   core-js: false
   fsevents: false
 minimumReleaseAgeExclude:
-  - '@fleetbase/ember-core@0.3.26'
-  - '@fleetbase/ember-ui@0.4.6'
-  - '@fleetbase/fleetops-data@0.2.3'
-  - '@fleetbase/fleetops-engine@0.6.75'
-  - '@fleetbase/storefront-engine@0.4.31'
-  - '@fleetbase/ledger-engine@0.0.13'
-  - '@fleetbase/customer-portal-engine@0.0.16'
-  - '@fleetbase/dev-engine@0.2.18'
-  - '@fleetbase/registry-bridge-engine@0.1.11'
-  - '@fleetbase/valhalla-engine@0.0.5'
-  - '@fleetbase/vroom-engine@0.0.5'
+  - "@fleetbase/ember-core@0.3.26"
+  - "@fleetbase/ember-ui@0.4.6"
+  - "@fleetbase/fleetops-data@0.2.3"
+  - "@fleetbase/fleetops-engine@0.6.75"
+  - "@fleetbase/storefront-engine@0.4.31"
+  - "@fleetbase/ledger-engine@0.0.13"
+  - "@fleetbase/customer-portal-engine@0.0.16"
+  - "@fleetbase/dev-engine@0.2.18"
+  - "@fleetbase/registry-bridge-engine@0.1.11"
+  - "@fleetbase/valhalla-engine@0.0.5"
+  - "@fleetbase/vroom-engine@0.0.5"

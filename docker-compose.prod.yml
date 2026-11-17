@@ -1,0 +1,80 @@
+# ==============================================================================
+# FLEETBASE DOCKER COMPOSE PRODUCTION OVERLAY
+# ==============================================================================
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# ==============================================================================
+services:
+  database:
+    # In production, do not expose internal database port to host
+    ports: []
+    restart: always
+
+  cache:
+    restart: always
+
+  minio:
+    restart: always
+    # Restrict direct access or route via reverse proxy
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+
+  socket:
+    restart: always
+    environment:
+      SOCKETCLUSTER_AUTH_ENABLED: "true"
+      SOCKETCLUSTER_AUTH_MODE: "enforce"
+      SOCKETCLUSTER_OPTIONS: '{"origins":"https://${DOMAIN:-yourdomain.com}:*,wss://${DOMAIN:-yourdomain.com}:*,https://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}:*,wss://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}:*"}'
+
+  application:
+    restart: always
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-prod
+      args:
+        ENVIRONMENT: production
+    environment:
+      ENVIRONMENT: production
+      APP_DEBUG: "false"
+      APP_URL: "${APP_URL:-https://api.${DOMAIN:-yourdomain.com}}"
+      CONSOLE_HOST: "${CONSOLE_HOST:-https://${DOMAIN:-yourdomain.com}}"
+      FRONTEND_HOSTS: "${FRONTEND_HOSTS:-https://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}}"
+      SESSION_DOMAIN: "${SESSION_DOMAIN:-.${DOMAIN:-yourdomain.com}}"
+      PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
+
+  queue:
+    restart: always
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: events-prod
+      args:
+        ENVIRONMENT: production
+
+  scheduler:
+    restart: always
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: scheduler-prod
+      args:
+        ENVIRONMENT: production
+
+  httpd:
+    restart: always
+    ports:
+      - "80:80"
+
+  console:
+    restart: always
+    build:
+      context: .
+      dockerfile: docker/console/Dockerfile
+      args:
+        ENVIRONMENT: production
+        API_HOST: "${API_HOST:-https://api.${DOMAIN:-yourdomain.com}}"
+        STRIPE_KEY: "${STRIPE_KEY:-}"
+        DISABLE_RUNTIME_CONFIG: "${DISABLE_RUNTIME_CONFIG:-false}"
+    ports:
+      - "4200:4200"

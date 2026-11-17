@@ -1,7 +1,21 @@
+x-s3-env: &s3-env
+  FILESYSTEM_DRIVER: ${FILESYSTEM_DRIVER:-s3}
+  FILESYSTEM_DISK: ${FILESYSTEM_DISK:-s3}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-fleetbase}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY must be set}
+  AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+  AWS_BUCKET: ${AWS_BUCKET:-fleetbase}
+  AWS_ENDPOINT: ${AWS_ENDPOINT:-http://minio:9000}
+  AWS_URL: ${AWS_URL:-http://localhost:8000/fleetbase}
+  AWS_TEMPORARY_URL: ${AWS_TEMPORARY_URL:-http://localhost:8000}
+  AWS_USE_PATH_STYLE_ENDPOINT: ${AWS_USE_PATH_STYLE_ENDPOINT:-true}
+
 services:
   cache:
-    image: redis:4-alpine
+    image: redis:7-alpine
     restart: unless-stopped
+    volumes:
+      - ./docker/redis/data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -11,10 +25,7 @@ services:
   database:
     image: mysql:8.0-oracle
     restart: unless-stopped
-    # Binary logging is on by default in MySQL 8 with a 30-day expiry. Nothing
-    # here replicates from or reads the binlog, and the telematics ingest made it
-    # grow past 300 GB locally, so it is switched off.
-    command: ["mysqld", "--skip-log-bin"]
+    command: ["mysqld", "--skip-log-bin", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     ports:
       - "3306:3306"
     volumes:
@@ -22,44 +33,93 @@ services:
       - "./docker/database/mysql:/var/lib/mysql"
     environment:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-      MYSQL_DATABASE: "fleetbase"
+      MYSQL_DATABASE: ${DB_DATABASE:-fleetbase}
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
       interval: 10s
       timeout: 5s
       retries: 5
 
+  minio:
+    image: alpine/minio:latest-release
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - "./docker/minio/data:/data"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-fleetbase}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio-init:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-dev
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      <<: *s3-env
+    entrypoint:
+      - php
+      - -r
+      - |
+        require 'vendor/autoload.php';
+        $$c = new Aws\S3\S3Client([
+          'version' => 'latest',
+          'region' => getenv('AWS_DEFAULT_REGION') ?: 'us-east-1',
+          'endpoint' => getenv('AWS_ENDPOINT'),
+          'use_path_style_endpoint' => true,
+          'credentials' => ['key' => getenv('AWS_ACCESS_KEY_ID'), 'secret' => getenv('AWS_SECRET_ACCESS_KEY')],
+        ]);
+        $$b = getenv('AWS_BUCKET');
+        if (!$$c->doesBucketExist($$b)) { $$c->createBucket(['Bucket' => $$b]); }
+        echo "Bucket $$b ready\n";
+    restart: "no"
+
   socket:
     image: fleetbase/fleetbase-socket:latest
-    build:
-      context: ./socket
     restart: unless-stopped
-    # Only the public websocket port is published. The internal publish/stats listener
-    # (8001) stays on the compose network, where the API reaches it as http://socket:8001.
     ports:
       - "38000:8000"
     environment:
-      # Socket auth. SOCKETCLUSTER_AUTH_ENABLED and SOCKETCLUSTER_AUTH_KEY come from the
-      # project .env file that scripts/docker-install.sh writes (or from
-      # docker-compose.override.yml) and must be the same for socket, application, queue and
-      # scheduler. Auth stays off until SOCKETCLUSTER_AUTH_ENABLED=true, so clients that
-      # connect without socket tokens keep working; see socket/README.md for the rollout.
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
-      # off | log | enforce. Empty = enforce once switched on with a key.
       SOCKETCLUSTER_AUTH_MODE: ${SOCKETCLUSTER_AUTH_MODE:-}
-      # The API's authorize endpoint, served by the application container's octane server.
       SOCKETCLUSTER_AUTHORIZE_URL: http://application:8000/int/v1/socket/authorize
-      # SOCKETCLUSTER_OPTIONS can be set via docker-compose.override.yml for specific environments
-      # For production, use: SOCKETCLUSTER_OPTIONS: '{"origins":"https://yourdomain.com:*"}'
-      # For development, use: SOCKETCLUSTER_OPTIONS: '{"origins":"http://localhost:*"}'
+      SOCKETCLUSTER_OPTIONS: ${SOCKETCLUSTER_OPTIONS:-'{"origins":"http://localhost:*,https://localhost:*,ws://localhost:*,wss://localhost:*"}'}
 
   scheduler:
-    image: fleetbase/fleetbase-api:latest
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: scheduler-prod
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
     command: ["go-crond", "--verbose", "root:./crontab"]
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pidof", "go-crond"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - ./api/.env:/fleetbase/api/.env
+      - ./api/composer.json:/fleetbase/api/composer.json
+      - ./api/config/app.php:/fleetbase/api/config/app.php
+      - ./api/config/filesystems.php:/fleetbase/api/config/filesystems.php
+      - ./packages:/fleetbase/packages
     environment:
-      DATABASE_URL: "mysql://root@database/fleetbase"
+      <<: *s3-env
+      DATABASE_URL: "mysql://root@database/${DB_DATABASE:-fleetbase}"
       QUEUE_CONNECTION: redis
       CACHE_DRIVER: redis
       CACHE_PATH: /fleetbase/api/storage/framework/cache
@@ -68,24 +128,38 @@ services:
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
-      # Origin header for the API's websocket publisher; must be allowed by the socket
-      # server's SOCKETCLUSTER_OPTIONS origins (scripts/docker-install.sh writes it to .env).
-      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-}
+      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4200}
     depends_on:
-      - database
-      - cache
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
 
   queue:
-    image: fleetbase/fleetbase-api:latest
-    command: ["php", "artisan", "queue:work"]
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: events-prod
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "php", "artisan", "queue:status"]
       interval: 30s
       timeout: 10s
       retries: 3
+    volumes:
+      - ./api/.env:/fleetbase/api/.env
+      - ./api/composer.json:/fleetbase/api/composer.json
+      - ./api/config/app.php:/fleetbase/api/config/app.php
+      - ./api/config/filesystems.php:/fleetbase/api/config/filesystems.php
+      - ./packages:/fleetbase/packages
     environment:
-      DATABASE_URL: "mysql://root@database/fleetbase"
+      <<: *s3-env
+      DATABASE_URL: "mysql://root@database/${DB_DATABASE:-fleetbase}"
       QUEUE_CONNECTION: redis
       CACHE_DRIVER: redis
       CACHE_PATH: /fleetbase/api/storage/framework/cache
@@ -94,57 +168,81 @@ services:
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
-      # Origin header for the API's websocket publisher; must be allowed by the socket
-      # server's SOCKETCLUSTER_OPTIONS origins (scripts/docker-install.sh writes it to .env).
-      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-}
+      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4200}
     depends_on:
-      - database
-      - cache
-
-  console:
-    restart: unless-stopped
-    build:
-      context: ./console
-      dockerfile: Dockerfile
-      args:
-        ENVIRONMENT: development
-    ports:
-      - "4200:4200"
-    volumes:
-      - ./console/fleetbase.config.json:/usr/share/nginx/html/fleetbase.config.json
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
 
   application:
     restart: unless-stopped
-    image: fleetbase/fleetbase-api:latest
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-prod
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
     volumes:
       - ./api/.env:/fleetbase/api/.env
       - ./api/storage/app:/fleetbase/api/storage/app
+      - ./api/composer.json:/fleetbase/api/composer.json
+      - ./api/config/app.php:/fleetbase/api/config/app.php
+      - ./api/config/filesystems.php:/fleetbase/api/config/filesystems.php
+      - ./api/deploy.sh:/fleetbase/api/deploy.sh
+      - ./packages:/fleetbase/packages
     environment:
-      ENVIRONMENT: development
-      DATABASE_URL: "mysql://root@database/fleetbase"
+      <<: *s3-env
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: "mysql://root@database/${DB_DATABASE:-fleetbase}"
       QUEUE_CONNECTION: redis
       CACHE_DRIVER: redis
       CACHE_PATH: /fleetbase/api/storage/framework/cache
       CACHE_URL: tcp://cache
       REDIS_URL: tcp://cache
-      SESSION_DOMAIN: localhost
+      SESSION_DOMAIN: ${SESSION_DOMAIN:-localhost}
+      FRONTEND_HOSTS: ${FRONTEND_HOSTS:-}
       BROADCAST_DRIVER: socketcluster
-      MAIL_FROM_NAME: Fleetbase
-      APP_NAME: Fleetbase
+      APP_NAME: ${APP_NAME:-Fleetbase}
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      CONSOLE_HOST: ${CONSOLE_HOST:-http://localhost:4200}
+      BRANDING_LOGO_URL: ${BRANDING_LOGO_URL:-/images/fleetbase-logo-svg.svg}
+      BRANDING_ICON_URL: ${BRANDING_ICON_URL:-/images/icon.png}
+      PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
+      STRIPE_KEY: ${STRIPE_KEY:-}
+      STRIPE_SECRET: ${STRIPE_SECRET:-}
       LOG_CHANNEL: daily
       REGISTRY_HOST: https://registry.fleetbase.io
       REGISTRY_PREINSTALLED_EXTENSIONS: "true"
-      OSRM_HOST: https://router.project-osrm.org
+      OSRM_HOST: ${OSRM_HOST:-https://router.project-osrm.org}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      GOOGLE_MAPS_LOCALE: ${GOOGLE_MAPS_LOCALE:-en}
+      MAPBOX_ACCESS_TOKEN: ${MAPBOX_ACCESS_TOKEN:-}
       SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
       SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
       SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
-      # Origin header for the API's websocket publisher; must be allowed by the socket
-      # server's SOCKETCLUSTER_OPTIONS origins (scripts/docker-install.sh writes it to .env).
-      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-}
+      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4200}
+      # Transactional Email (Brevo / SendGrid / SMTP)
+      MAIL_MAILER: ${MAIL_MAILER:-smtp}
+      MAIL_HOST: ${MAIL_HOST:-smtp-relay.brevo.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-tls}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-notifications@fleetbase.io}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Fleetbase}
     depends_on:
-      - database
-      - cache
-      - queue
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      queue:
+        condition: service_started
 
   httpd:
     restart: unless-stopped
@@ -153,5 +251,27 @@ services:
       dockerfile: docker/httpd/Dockerfile
     ports:
       - "8000:80"
+    environment:
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:-fleetbase}
+    depends_on:
+      application:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
+
+  console:
+    restart: unless-stopped
+    build:
+      context: .
+      dockerfile: docker/console/Dockerfile
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
+        API_HOST: ${API_HOST:-}
+        STRIPE_KEY: ${STRIPE_KEY:-}
+        DISABLE_RUNTIME_CONFIG: ${DISABLE_RUNTIME_CONFIG:-false}
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./console/fleetbase.config.json:/usr/share/nginx/html/fleetbase.config.json
     depends_on:
       - application

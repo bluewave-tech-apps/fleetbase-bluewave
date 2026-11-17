@@ -1,5 +1,10 @@
 # Ignore files not needed for docker to build microservice image
 node_modules/*
+**/node_modules
+console/dist
+console/tmp
+packages/*/dist
+packages/*/tmp
 postgres/*
 typings/*
 */.git*

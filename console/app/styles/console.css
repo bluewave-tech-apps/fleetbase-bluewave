@@ -1,3 +1,561 @@
+/* ==============================================================================
+ * FLEETBASE CONSOLE: APPLE × COMPOSIO DESIGN SYSTEM
+ * ==============================================================================
+ * Dual-Mode Polarity Synthesis:
+ *   - Light Mode (Apple HIG / Gallery):
+ *       Canvas #f5f5f7 (Parchment), Surface #fff, Pearl #fafafc, Ink #1d1d1f,
+ *       Action Blue #06c, Focus Blue #0071e3, Hairline #e0e0e0,
+ *       Frosted sub-navs (saturate(180%) blur(20px)), Pill CTAs (9999px) with
+ *       scale(0.95) press feedback, 18px utility cards, zero decorative shadows.
+ *   - Dark Mode (Composio Technical Dark):
+ *       Canvas #0f0f0f, Canvas Deep #000 (code/telemetry), Card #181818,
+ *       Elevated #222, Strong #2a2a2a, Hairlines #222/#333,
+ *       Composio Blue #0007cd, Spotlight Glow #1a26ff, JetBrains Mono eyebrows/IDs,
+ *       Compact 8px CTAs & inputs, brightness-step elevation without drop shadows.
+ * ============================================================================== */
+
+:root {
+    --font-sans: -apple-system, blinkmacsystemfont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', roboto, helvetica, arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, sfmono-regular, menlo, monaco, consolas, monospace;
+
+    /* Light Theme — Apple HIG / Museum Gallery */
+    --fb-canvas: #f5f5f7;
+    --fb-canvas-pure: #fff;
+    --fb-surface: #fff;
+    --fb-surface-elevated: #fafafc;
+    --fb-surface-muted: #f5f5f7;
+    --fb-surface-pressed: #e8e8ed;
+    --fb-frosted-bg: rgb(245 245 247 / 82%);
+    --fb-topbar-bg: rgb(255 255 255 / 86%);
+    --fb-hairline: #e0e0e0;
+    --fb-hairline-soft: #f0f0f0;
+    --fb-hairline-strong: #d2d2d7;
+    --fb-ink: #1d1d1f;
+    --fb-body: #1d1d1f;
+    --fb-body-muted: #333;
+    --fb-muted: #7a7a7a;
+    --fb-faint: #9a9aa0;
+
+    /* Interactive Accent — Apple Action Blue */
+    --fb-accent: #06c;
+    --fb-accent-hover: #0071e3;
+    --fb-accent-on-dark: #2997ff;
+    --fb-accent-glow: #0071e3;
+    --fb-accent-wash: rgb(0 102 204 / 8%);
+    --fb-cta-bg: #06c;
+    --fb-cta-hover: #0071e3;
+    --fb-cta-text: #fff;
+    --fb-cta-border: #06c;
+
+    /* Geometry & Elevation */
+    --fb-cta-radius: 9999px;
+    --fb-card-radius: 18px;
+    --fb-control-radius: 8px;
+    --fb-shadow: none;
+    --fb-float-shadow: 0 12px 32px rgb(0 0 0 / 12%), 0 2px 6px rgb(0 0 0 / 6%);
+    --fb-spotlight: radial-gradient(ellipse 70% 50% at 50% 0%, rgb(0 102 204 / 6%) 0%, transparent 70%);
+}
+
+body[data-theme='dark'] {
+    /* Dark Theme — Composio Technical Dark */
+    --fb-canvas: #0f0f0f;
+    --fb-canvas-pure: #000;
+    --fb-surface: #181818;
+    --fb-surface-elevated: #222;
+    --fb-surface-muted: #181818;
+    --fb-surface-pressed: #2a2a2a;
+    --fb-frosted-bg: rgb(15 15 15 / 86%);
+    --fb-topbar-bg: rgb(15 15 15 / 90%);
+    --fb-hairline: #222;
+    --fb-hairline-soft: #1a1a1a;
+    --fb-hairline-strong: #333;
+    --fb-ink: #fff;
+    --fb-body: #a8a8a8;
+    --fb-body-muted: #888;
+    --fb-muted: #888;
+    --fb-faint: #666;
+
+    /* Interactive Accent — Composio Electric Blue */
+    --fb-accent: #0007cd;
+    --fb-accent-hover: #0005a3;
+    --fb-accent-on-dark: #5b7bff;
+    --fb-accent-glow: #1a26ff;
+    --fb-accent-wash: rgb(26 38 255 / 16%);
+    --fb-cta-bg: #0007cd;
+    --fb-cta-hover: #0005a3;
+    --fb-cta-text: #fff;
+    --fb-cta-border: #1a26ff;
+
+    /* Geometry & Stepped Brightness Elevation */
+    --fb-cta-radius: 8px;
+    --fb-card-radius: 16px;
+    --fb-control-radius: 8px;
+    --fb-shadow: none;
+    --fb-float-shadow: 0 20px 48px rgb(0 0 0 / 75%), 0 0 0 1px var(--fb-hairline-strong);
+    --fb-spotlight: radial-gradient(ellipse 65% 45% at 50% 0%, rgb(26 38 255 / 22%) 0%, transparent 70%);
+}
+
+/* ==============================================================================
+ * BASE TYPOGRAPHY & CANVAS
+ * ============================================================================== */
+
+html,
+body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss03';
+    background-color: var(--fb-canvas);
+    color: var(--fb-ink);
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display & Section Headings */
+h1,
+h2,
+h3,
+.display-xl,
+.display-lg {
+    font-family: var(--font-sans);
+    letter-spacing: -0.024em;
+    font-weight: 600;
+    color: var(--fb-ink);
+}
+
+.console-dashboard-title h1,
+.fleetbase-dashboard-heading-title {
+    color: var(--fb-ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+body[data-theme='dark'] h1,
+body[data-theme='dark'] h2,
+body[data-theme='dark'] h3 {
+    font-weight: 500;
+    letter-spacing: -0.028em;
+}
+
+/* Technical Eyebrows, Code, Numbers, IDs */
+.font-mono,
+.mono-eyebrow,
+.portal-section-eyebrow,
+.portal-account-eyebrow,
+.portal-dashboard-eyebrow {
+    font-family: var(--font-mono) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.055em !important;
+    text-transform: uppercase !important;
+    color: var(--fb-muted) !important;
+}
+
+/* Atmospheric Backdrop (Apple Clean Light / Composio Electric Spotlight Dark) */
+.bg-mesh-halo {
+    position: relative;
+    background-color: var(--fb-canvas);
+    background-image: var(--fb-spotlight);
+}
+
+/* ==============================================================================
+ * BUTTON PRIMITIVES
+ * ============================================================================== */
+/* stylelint-disable no-descending-specificity */
+
+.btn,
+a.btn,
+.fc-button,
+.ui-full-calendar .fc-button {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        transform 120ms ease;
+    outline: none !important;
+}
+
+.btn:active:not(:disabled),
+a.btn:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.btn.btn-primary,
+a.btn.btn-primary,
+.btn.fb-button-primary,
+button.btn-primary {
+    background-color: var(--fb-cta-bg) !important;
+    color: var(--fb-cta-text) !important;
+    border: 1px solid var(--fb-cta-border) !important;
+    border-radius: var(--fb-cta-radius) !important;
+    padding-inline: 1.25rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em;
+    box-shadow: none !important;
+}
+
+.btn.btn-primary:focus-visible,
+a.btn.btn-primary:focus-visible,
+button.btn-primary:focus-visible {
+    outline: 2px solid var(--fb-accent-hover) !important;
+    outline-offset: 2px;
+}
+
+.btn.btn-primary:hover:not(:disabled),
+a.btn.btn-primary:hover:not(:disabled),
+.btn.fb-button-primary:hover:not(:disabled),
+button.btn-primary:hover:not(:disabled) {
+    background-color: var(--fb-cta-hover) !important;
+    border-color: var(--fb-cta-hover) !important;
+    color: var(--fb-cta-text) !important;
+    opacity: 1 !important;
+}
+
+.btn.btn-default,
+a.btn.btn-default,
+.btn.btn-secondary,
+button.btn-default {
+    background-color: var(--fb-surface-elevated) !important;
+    color: var(--fb-ink) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-control-radius);
+    box-shadow: none;
+}
+
+.btn.btn-default:hover:not(:disabled),
+a.btn.btn-default:hover:not(:disabled),
+button.btn-default:hover:not(:disabled) {
+    background-color: var(--fb-surface-pressed) !important;
+    border-color: var(--fb-hairline-strong) !important;
+    color: var(--fb-ink) !important;
+}
+
+.btn.btn-pill,
+a.btn.btn-pill {
+    border-radius: 9999px !important;
+}
+
+body[data-theme='dark'] .btn.btn-pill,
+body[data-theme='dark'] a.btn.btn-pill {
+    border-radius: 8px !important;
+}
+
+.btn.btn-xs,
+a.btn.btn-xs {
+    border-radius: var(--fb-control-radius);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+}
+
+.btn.btn-sm,
+a.btn.btn-sm {
+    border-radius: var(--fb-control-radius);
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+}
+
+/* ==============================================================================
+ * FORM INPUTS & SELECTS
+ * ============================================================================== */
+/* stylelint-disable selector-class-pattern */
+
+.form-input,
+.form-select,
+.form-textarea,
+.fleetbase-console .form-input,
+.fleetbase-console .form-select,
+.fleetbase-console .form-textarea,
+.ember-power-select-trigger {
+    background-color: var(--fb-surface) !important;
+    color: var(--fb-ink) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-control-radius) !important;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    box-shadow: none !important;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--fb-muted) !important;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus,
+.fleetbase-console .form-input:focus,
+.fleetbase-console .form-select:focus,
+.fleetbase-console .form-textarea:focus,
+.ember-power-select-trigger--active {
+    border-color: var(--fb-accent-hover) !important;
+    box-shadow: 0 0 0 2px var(--fb-accent-wash) !important;
+    outline: none !important;
+}
+
+/* ==============================================================================
+ * DATA TABLES & LISTS
+ * ============================================================================== */
+
+.table-wrapper,
+.next-table-wrapper {
+    background-color: var(--fb-surface);
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.table-wrapper table,
+.next-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-wrapper table thead tr th,
+.next-table-wrapper table thead tr th {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--fb-muted);
+    background-color: var(--fb-canvas);
+    border-bottom: 1px solid var(--fb-hairline);
+    padding: 0.6875rem 1rem;
+}
+
+.table-wrapper table tbody tr td,
+.next-table-wrapper table tbody tr td {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: var(--fb-ink);
+    border-bottom: 1px solid var(--fb-hairline-soft);
+    padding: 0.75rem 1rem;
+    transition: background-color 120ms ease;
+}
+
+.table-wrapper table tbody tr:last-child td,
+.next-table-wrapper table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-wrapper table tbody tr:hover td,
+.next-table-wrapper table tbody tr:hover td {
+    background-color: var(--fb-surface-muted);
+}
+
+body[data-theme='dark'] .table-wrapper table tbody tr:hover td,
+body[data-theme='dark'] .next-table-wrapper table tbody tr:hover td {
+    background-color: var(--fb-surface-elevated);
+}
+
+/* ==============================================================================
+ * SHELL: TWO-TIER FROSTED / SPOTLIGHT HEADER, SIDEBAR & OVERLAYS
+ * ============================================================================== */
+
+.fleetbase-next-container {
+    background-color: var(--fb-canvas);
+    color: var(--fb-ink);
+}
+
+/* Tier 1: Global Topbar */
+.next-view-header {
+    background: var(--fb-topbar-bg) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    border-bottom: 1px solid var(--fb-hairline) !important;
+    box-shadow: none !important;
+    z-index: 950;
+}
+
+/* Tier 2: Sticky Section Subheader */
+.next-view-section-subheader {
+    background: var(--fb-frosted-bg) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    border-bottom: 1px solid var(--fb-hairline) !important;
+}
+
+body[data-theme='dark'] .next-view-section-subheader {
+    background: radial-gradient(ellipse 55% 120% at 15% 0%, rgb(26 38 255 / 14%) 0%, transparent 70%), var(--fb-frosted-bg) !important;
+}
+
+/* Navigation Sidebar */
+.next-sidebar {
+    background-color: var(--fb-canvas) !important;
+    border-inline-end: 1px solid var(--fb-hairline) !important;
+}
+
+.next-sidebar a.next-nav-item {
+    border-radius: var(--fb-control-radius);
+    font-weight: 500;
+    color: var(--fb-body-muted);
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+body[data-theme='dark'] .next-sidebar a.next-nav-item {
+    color: var(--fb-body);
+}
+
+.next-sidebar a.next-nav-item:hover {
+    background-color: var(--fb-surface) !important;
+    color: var(--fb-ink) !important;
+}
+
+body[data-theme='dark'] .next-sidebar a.next-nav-item:hover {
+    background-color: var(--fb-surface-elevated) !important;
+    color: var(--fb-ink) !important;
+}
+
+.next-sidebar a.next-nav-item.active {
+    background-color: var(--fb-surface) !important;
+    color: var(--fb-accent) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    box-shadow: none !important;
+    font-weight: 600;
+}
+
+body[data-theme='dark'] .next-sidebar a.next-nav-item.active {
+    background-color: var(--fb-surface-elevated) !important;
+    color: #fff !important;
+    border-color: var(--fb-hairline-strong) !important;
+}
+
+/* Dropdown Menus */
+.next-dd-menu,
+.dropdown-menu-panel.ember-basic-dropdown-content {
+    background-color: var(--fb-surface) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--fb-float-shadow) !important;
+    padding: 0.375rem !important;
+}
+
+.next-dd-menu button.next-dd-item,
+.next-dd-menu a.next-dd-item {
+    border-radius: var(--fb-control-radius);
+    font-size: 0.8125rem;
+    color: var(--fb-ink) !important;
+    transition: background-color 120ms ease;
+}
+
+.next-dd-menu button.next-dd-item:hover,
+.next-dd-menu a.next-dd-item:hover {
+    background-color: var(--fb-surface-muted) !important;
+}
+
+body[data-theme='dark'] .next-dd-menu button.next-dd-item:hover,
+body[data-theme='dark'] .next-dd-menu a.next-dd-item:hover {
+    background-color: var(--fb-surface-elevated) !important;
+}
+
+.next-dd-menu-seperator {
+    border-top: 1px solid var(--fb-hairline) !important;
+    margin: 0.375rem 0 !important;
+}
+
+/* Modals & Panels */
+.flb--modal-content {
+    background-color: var(--fb-surface) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-card-radius) !important;
+    box-shadow: var(--fb-float-shadow) !important;
+    overflow: hidden;
+}
+
+.flb--modal-header {
+    border-bottom: 1px solid var(--fb-hairline);
+    padding: 1rem 1.25rem;
+}
+
+.flb--modal-title {
+    color: var(--fb-ink) !important;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.flb--modal-footer {
+    border-top: 1px solid var(--fb-hairline);
+    background-color: var(--fb-canvas) !important;
+    padding: 0.75rem 1.25rem;
+}
+
+.content-panel {
+    background-color: var(--fb-surface) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-card-radius) !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.content-panel > .content-panel-header {
+    border-bottom: 1px solid var(--fb-hairline);
+    background-color: var(--fb-surface);
+}
+
+/* ==============================================================================
+ * DASHBOARD HEADERS & AUTH CARDS
+ * ============================================================================== */
+
+.console-dashboard-page,
+.fleetbase-dashboard-grid {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    width: 100%;
+    min-height: 54px;
+    padding: 0.625rem 1.5rem;
+    border-bottom: 1px solid var(--fb-hairline);
+    background: var(--fb-frosted-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: none;
+    z-index: 40;
+}
+
+body[data-theme='dark'] .console-dashboard-page,
+body[data-theme='dark'] .fleetbase-dashboard-grid {
+    background: radial-gradient(ellipse 55% 120% at 15% 0%, rgb(26 38 255 / 14%) 0%, transparent 70%), var(--fb-frosted-bg);
+}
+
+.console-dashboard-actions {
+    justify-content: flex-end;
+}
+
+.console-dashboard-create-wrapper {
+    padding: 1.25rem 1.5rem;
+}
+
+.fb-auth-card {
+    background-color: var(--fb-surface);
+    border: 1px solid var(--fb-hairline);
+    border-radius: var(--fb-card-radius);
+    padding: 2rem 2.25rem;
+    box-shadow: none;
+}
+
+body[data-theme='dark'] .fb-auth-card {
+    background-color: var(--fb-surface);
+    border-color: var(--fb-hairline-strong);
+    box-shadow:
+        0 0 0 1px rgb(26 38 255 / 10%),
+        0 24px 64px rgb(0 0 0 / 65%);
+}
+
+/* ==============================================================================
+ * SPECIFIC CONSOLE APPLICATION RULES
+ * ============================================================================== */
+
 .two-fa-enforcement-alert svg.fa-triangle-exclamation {
     font-size: 2.25rem;
     padding-right: 0.5rem;
@@ -5,7 +563,7 @@
 }
 
 .btn.btn-warning-alert.btn-warning,
-.two-fa-enforcement-alert button#two-fa-setup-button.btn.btn-warning body[data-theme='dark'] .btn.btn-warning-alert.btn-warning,
+body[data-theme='dark'] .btn.btn-warning-alert.btn-warning,
 body[data-theme='dark'] .two-fa-enforcement-alert button#two-fa-setup-button.btn.btn-warning {
     background-color: rgb(202 138 4);
     border-color: rgb(161 98 7);
@@ -69,6 +627,7 @@ body.console-admin-organizations-index-index .next-table-wrapper > table {
     align-items: center;
     justify-content: center;
     text-align: center;
+    background-color: var(--fb-canvas);
 }
 
 #boot-loader > .loader-container {
@@ -79,86 +638,19 @@ body.console-admin-organizations-index-index .next-table-wrapper > table {
 }
 
 #boot-loader > .loader-container > .loading-message {
-    margin-left: 0.5rem;
+    margin-inline-start: 0.5rem;
     font-weight: 600;
     font-size: 0.875rem;
-}
-
-body[data-theme='dark'] #boot-loader > .loader-container > .loading-message {
-    color: #fff;
-}
-
-body.fleetbase-console .snm-dropdown-search-input {
-    font-size: 1rem;
-    line-height: 1rem;
-    padding: 0.75rem 0;
-}
-
-body.fleetbase-console .snm-dropdown-card-wrap {
-    display: flex;
-    height: 100%;
-}
-
-body.fleetbase-console .snm-dropdown-card {
-    height: 100%;
-    min-height: 84px;
-}
-
-.console-dashboard-page {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    padding: 0.625rem 2.5rem;
-    border-bottom: 1px solid #e5e7eb;
-    background-color: #fff;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
-    z-index: 700;
-}
-
-.console-dashboard-create-wrapper .leaflet-control,
-.console-dashboard-create-wrapper .leaflet-top.leaflet-left,
-.console-dashboard-create-wrapper .leaflet-top.leaflet-left > .leaflet-control-zoom {
-    z-index: 600;
-}
-
-body[data-theme='dark'] .console-dashboard-page {
-    border-bottom-color: #1f2937;
-    background-color: #111827;
-    box-shadow: 0 1px 2px rgb(2 6 23 / 30%);
-}
-
-.console-dashboard-title h1 {
-    color: #111827;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-body[data-theme='dark'] .console-dashboard-title h1 {
-    color: #f9fafb;
-}
-
-.fleetbase-invite-shell {
-    min-height: 100vh;
-}
-
-.console-dashboard-actions {
-    justify-content: flex-end;
-}
-
-.console-dashboard-create-wrapper {
-    padding: 1rem 2.5rem;
+    color: var(--fb-ink);
 }
 
 @media (width <= 767px) {
-    .console-dashboard-page {
+    .console-dashboard-page,
+    .fleetbase-dashboard-grid {
         align-items: flex-start;
         flex-direction: column;
         gap: 0.75rem;
-        padding: 0.625rem 1rem;
+        padding: 0.75rem 1rem;
     }
 
     .console-dashboard-actions {
@@ -172,36 +664,24 @@ body[data-theme='dark'] .console-dashboard-title h1 {
     }
 }
 
-/*
- * Sign-in provider buttons: each provider's logo and light-mode colours on Fleetbase's
- * own button shape, size, shadow and icon position.
- *
- *   Light  Google and Microsoft: white with Fleetbase's usual button border, the
- *          full-colour logo (Google forbids a single-colour "G"; Microsoft forbids
- *          altering its logo). Apple: black (Apple HIG). GitHub: #24292F — its mark
- *          is only ever shown in black or white.
- *   Dark   Every provider on Fleetbase's gray-900, so the page reads as one set of
- *          buttons. Apple and GitHub marks turn white with the text; the Google "G"
- *          keeps a white disc, since Google requires it on white.
- *
- * Only these providers are listed, so one added later keeps the default button.
- * `body` in each selector outranks ember-ui's `body[data-theme='dark'] .btn.btn-default`
- * rules, hover included.
- */
+/* ==============================================================================
+ * OAUTH PROVIDER BUTTONS
+ * ============================================================================== */
+
 .oauth-provider-google,
 .oauth-provider-microsoft {
-    --oauth-bg: #fff;
-    --oauth-bg-hover: #f3f4f6; /* gray-100 */
-    --oauth-border: #d1d5db; /* gray-300, Fleetbase's default button border */
-    --oauth-border-hover: #9ca3af; /* gray-400 */
-    --oauth-text: #1f2937; /* gray-800 */
+    --oauth-bg: var(--fb-surface-elevated);
+    --oauth-bg-hover: var(--fb-surface-pressed);
+    --oauth-border: var(--fb-hairline);
+    --oauth-border-hover: var(--fb-hairline-strong);
+    --oauth-text: var(--fb-ink);
 }
 
 .oauth-provider-apple {
-    --oauth-bg: #000;
-    --oauth-bg-hover: #262626;
-    --oauth-border: #000;
-    --oauth-border-hover: #262626;
+    --oauth-bg: #1d1d1f;
+    --oauth-bg-hover: #333;
+    --oauth-border: #1d1d1f;
+    --oauth-border-hover: #333;
     --oauth-text: #fff;
 }
 
@@ -214,31 +694,29 @@ body[data-theme='dark'] .console-dashboard-title h1 {
 }
 
 body[data-theme='dark'] :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) {
-    --oauth-bg: #111827; /* gray-900 */
-    --oauth-bg-hover: #1f2937; /* gray-800 */
-    --oauth-border: #374151; /* gray-700 */
-    --oauth-border-hover: #4b5563; /* gray-600 */
-    --oauth-text: #f3f4f6; /* gray-100 */
+    --oauth-bg: #181818;
+    --oauth-bg-hover: #222;
+    --oauth-border: #222;
+    --oauth-border-hover: #333;
+    --oauth-text: #fff;
 }
 
 body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default {
-    background-color: var(--oauth-bg);
-    border: 1px solid var(--oauth-border);
-    color: var(--oauth-text);
+    background-color: var(--oauth-bg) !important;
+    border: 1px solid var(--oauth-border) !important;
+    color: var(--oauth-text) !important;
+    border-radius: var(--fb-cta-radius) !important;
+    font-weight: 500;
     transition:
         background-color 150ms ease,
-        border-color 150ms ease;
-}
-
-body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default:focus {
-    border-color: var(--oauth-border-hover);
-    color: var(--oauth-text);
+        border-color 150ms ease,
+        transform 120ms ease;
 }
 
 body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default:hover:not(:disabled) {
-    background-color: var(--oauth-bg-hover);
-    border-color: var(--oauth-border-hover);
-    color: var(--oauth-text);
+    background-color: var(--oauth-bg-hover) !important;
+    border-color: var(--oauth-border-hover) !important;
+    color: var(--oauth-text) !important;
 }
 
 .oauth-provider-logo {
@@ -263,3 +741,5 @@ body[data-theme='dark'] .oauth-provider-google .oauth-provider-logo-google svg {
     width: 14px;
     height: 14px;
 }
+/* stylelint-enable selector-class-pattern */
+/* stylelint-enable no-descending-specificity */

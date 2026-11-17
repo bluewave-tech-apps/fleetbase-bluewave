@@ -1,34 +1,32 @@
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col justify-center py-12">
-    <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div class="bg-white dark:bg-gray-800 py-8 px-4 shadow sm:rounded-lg sm:px-10">
-            <div class="mb-6">
-                <Image src={{@model.logo_url}} @fallbackSrc="/images/fleetbase-logo-svg.svg" alt={{t "app.name"}} width="160" height="56" class="mx-auto mb-3" />
-                <h2 class="text-center text-base font-extrabold text-gray-900 dark:text-white truncate">
+<div class="relative min-h-screen bg-mesh-halo flex flex-col justify-center py-12 px-4 sm:px-6">
+    <div class="sm:mx-auto sm:w-full sm:max-w-md">
+        <div class="border border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-black/95 py-8 px-6 sm:px-8 shadow-float rounded-2xl backdrop-blur-md">
+            <div class="mb-6 text-center">
+                <Image src={{@model.logo_url}} @fallbackSrc="/images/fleetbase-logo-svg.svg" alt={{t "app.name"}} width="160" height="56" class="mx-auto mb-3 h-12 w-auto object-contain" />
+                <h2 class="text-center text-lg font-bold tracking-tight text-gray-900 dark:text-white truncate">
                     {{t "invite.for-users.invitation-message" companyName=@model.name}}
                 </h2>
             </div>
 
-            <div class="flex px-3 py-2 mb-6 rounded-md shadow-sm bg-blue-200">
+            <div class="flex px-3.5 py-3 mb-6 rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-900 dark:text-blue-200">
                 <div>
-                    <FaIcon @icon="info-circle" class="text-blue-900 mr-4" />
+                    <FaIcon @icon="info-circle" class="text-blue-600 dark:text-blue-400 mr-3 mt-0.5" />
                 </div>
-                <p class="flex-1 text-sm text-blue-900 dark:text-blue-900">
+                <p class="flex-1 text-xs sm:text-sm">
                     {{t "invite.for-users.invitation-sent-message" htnmlSafe=true companyName=@model.name appName=(t "app.name")}}
                 </p>
             </div>
 
-            <form class="space-y-6" {{on "submit" this.acceptInvite}}>
+            <form class="space-y-5" {{on "submit" this.acceptInvite}}>
                 <div>
-                    <label for="code" class="block text-sm font-medium text-gray-700 dark:text-gray-50">
+                    <label for="code" class="block text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1.5">
                         {{t "invite.for-users.invitation-code-sent-text"}}
                     </label>
-                    <div class="mt-2">
-                        <Input @value={{this.code}} id="code" name="code" @type="code" required class="form-input form-input-lg w-full" placeholder={{t "invite.for-users.invitation-code-sent-text"}} />
-                    </div>
+                    <Input @value={{this.code}} id="code" name="code" @type="code" required class="form-input block w-full px-3.5 py-2.5 text-sm rounded-lg font-mono text-center tracking-widest" placeholder={{t "invite.for-users.invitation-code-sent-text"}} />
                 </div>
 
-                <div>
-                    <Button @icon="check" @size="lg" @type="primary" @buttonType="submit" @text={{t "invite.for-users.accept-invitation-text"}} @onClick={{this.acceptInvite}} @isLoading={{this.isLoading}} />
+                <div class="pt-1">
+                    <Button @icon="check" @type="primary" @wrapperClass="btn-block btn-pill" @buttonType="submit" @text={{t "invite.for-users.accept-invitation-text"}} @onClick={{this.acceptInvite}} @isLoading={{this.isLoading}} />
                 </div>
             </form>
         </div>

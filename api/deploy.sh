@@ -3,11 +3,15 @@
 # Exit the script as soon as a command fails
 set -e
 
+# Ensure autoload includes linked packages (Fleet-Ops, Storefront, Pallet, Ledger)
+composer dump-autoload -o || true
+
 # Create mysql databases if none exists
 php artisan mysql:createdb
 
 # Run migrations
 php artisan migrate --force
+php artisan migrate --path=../packages/pallet/server/migrations --force || true
 
 # Run migrations for sandbox too
 php artisan sandbox:migrate --force

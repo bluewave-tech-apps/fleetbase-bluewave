@@ -1,0 +1,113 @@
+[     935ms] [WARNING] DEPRECATION: The toArray method on ember-data's PromiseManyArray is deprecated. await the promise and work with the ManyArray directly. [deprecation id: ember-data:deprecate-promise-many-array-behaviors] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[     935ms] [WARNING] DEPRECATION: The `toArray` method on the class ManyArray is deprecated. Use the native array method `slice` instead. [deprecation id: ember-data:deprecate-array-like] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[     936ms] [WARNING] DEPRECATION: The toArray method on ember-data's PromiseManyArray is deprecated. await the promise and work with the ManyArray directly. [deprecation id: ember-data:deprecate-promise-many-array-behaviors] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[     936ms] [WARNING] DEPRECATION: The `toArray` method on the class ManyArray is deprecated. Use the native array method `slice` instead. [deprecation id: ember-data:deprecate-array-like] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[     942ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8000/int/v1/socket/token:1
+[     998ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8000/int/v1/socket/token:1
+[    1000ms] [WARNING] DEPRECATION: The toArray method on ember-data's PromiseManyArray is deprecated. await the promise and work with the ManyArray directly. [deprecation id: ember-data:deprecate-promise-many-array-behaviors] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[    1000ms] [WARNING] DEPRECATION: The `toArray` method on the class ManyArray is deprecated. Use the native array method `slice` instead. [deprecation id: ember-data:deprecate-array-like] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[    1000ms] [WARNING] DEPRECATION: The toArray method on ember-data's PromiseManyArray is deprecated. await the promise and work with the ManyArray directly. [deprecation id: ember-data:deprecate-promise-many-array-behaviors] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[    1000ms] [WARNING] DEPRECATION: The `toArray` method on the class ManyArray is deprecated. Use the native array method `slice` instead. [deprecation id: ember-data:deprecate-array-like] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[    1042ms] [WARNING] You are using OSRM's demo server. Please note that it is **NOT SUITABLE FOR PRODUCTION USE**.
+Refer to the demo server's usage policy: https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy
+
+To change, set the serviceUrl option.
+
+Please do not report issues with this server to neither Leaflet Routing Machine or OSRM - it's for
+demo only, and will sometimes not be available, or work in unexpected ways.
+
+Please set up your own OSRM server, or use a paid service provider for production. @ webpack://__ember_auto_import__/./node_modules/.pnpm/@fleetbase+leaflet-routing-machine@3.2.17/node_modules/@fleetbase/leaflet-routing-machine/dist/@fleetbase/leaflet-routing-machine.min.js?:1
+[    1594ms] [WARNING] Failed to decode downloaded font: http://localhost:4200/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff2?v=3.19 @ http://localhost:4200/customer-portal:1
+[    1594ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4200/customer-portal:1
+[    1597ms] [WARNING] Failed to decode downloaded font: http://localhost:4200/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff?v=3.19 @ http://localhost:4200/customer-portal:1
+[    1597ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4200/customer-portal:1
+[    1615ms] [WARNING] DEPRECATION: The `toArray` method on the class RecordArray is deprecated. Use the native array method `slice` instead. [deprecation id: ember-data:deprecate-array-like] This will be removed in ember-data 5.0.
+        at logDeprecationStackTrace (http://localhost:4200/assets/vendor.js:15475:21)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at raiseOnDeprecation (http://localhost:4200/assets/vendor.js:15501:9)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at handleDeprecationWorkflow (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:13:287)
+        at eval (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:11:275)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9)
+        at deprecationCollector (webpack://__ember_auto_import__/./node_modules/.pnpm/ember-cli-deprecation-workflow@4.0.1_@babel+core@7.29.7/node_modules/ember-cli-deprecation-workflow/src/index.js?:14:654)
+        at HANDLERS.<computed> (http://localhost:4200/assets/vendor.js:15597:9) @ http://localhost:4200/assets/vendor.js:15491
+[    1693ms] [WARNING] Failed to decode downloaded font: http://localhost:4200/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff2?v=3.19 @ http://localhost:4200/customer-portal:1
+[    1693ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4200/customer-portal:1
+[    1693ms] [WARNING] Failed to decode downloaded font: http://localhost:4200/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff?v=3.19 @ http://localhost:4200/customer-portal:1
+[    1693ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4200/customer-portal:1
+[   29143ms] [WARNING] Failed to decode downloaded font: http://localhost:4200/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff2?v=3.19 @ http://localhost:4200/customer-portal:1
+[   29143ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4200/customer-portal:1
+[   29149ms] [WARNING] Failed to decode downloaded font: http://localhost:4200/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff?v=3.19 @ http://localhost:4200/customer-portal:1
+[   29149ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4200/customer-portal:1

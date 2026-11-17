@@ -1,0 +1,110 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e214]:
+    - link "🇺🇸 English" [ref=e216]:
+      - /url: javascript:;
+    - link "🇦🇪 العربية" [ref=e220]:
+      - /url: javascript:;
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: Customer account
+        - generic [ref=e14]: teto lolo
+      - generic [ref=e15]:
+        - link "Support" [ref=e230]:
+          - /url: /customer-portal/support
+        - link "Documents" [ref=e231]:
+          - /url: /customer-portal/documents
+        - button "🇺🇸 English 🇦🇪 العربية" [expanded] [ref=e226]
+        - button "teto lolo teto lolo ahmedhassanwebai@gmail.com" [ref=e30]:
+          - img "teto lolo" [ref=e31]
+          - generic [ref=e32]:
+            - generic [ref=e33]: teto lolo
+            - generic [ref=e34]: ahmedhassanwebai@gmail.com
+    - main [ref=e37]:
+      - navigation [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: Workspace
+          - link "Dashboard" [ref=e232]:
+            - /url: javascript:;
+          - link "Orders" [ref=e233]:
+            - /url: javascript:;
+          - link "Billing" [ref=e234]:
+            - /url: javascript:;
+          - link "Support" [ref=e235]:
+            - /url: javascript:;
+          - link "Documents" [ref=e236]:
+            - /url: javascript:;
+        - generic [ref=e66]:
+          - generic [ref=e67]: Preferences
+          - link "Address Book" [ref=e237]:
+            - /url: javascript:;
+          - link "Notifications" [ref=e238]:
+            - /url: javascript:;
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - generic [ref=e82]: Customer workspace
+            - heading "Welcome, teto lolo" [level=1] [ref=e239]
+            - paragraph [ref=e84]: Track deliveries, invoices, documents, and support activity from one customer workspace.
+          - generic [ref=e85]:
+            - link "New Order" [ref=e240]:
+              - /url: /customer-portal/orders/new
+            - link "New Support Ticket" [ref=e241]:
+              - /url: /customer-portal/support
+            - link "View Billing" [ref=e242]:
+              - /url: /customer-portal/billing
+            - link "Documents" [ref=e243]:
+              - /url: /customer-portal/documents
+        - generic [ref=e103]:
+          - button [ref=e104]:
+            - button "Overview" [ref=e106] [cursor=pointer]
+          - button [ref=e111]:
+            - button [ref=e113] [cursor=pointer]
+        - generic [ref=e118]:
+          - generic [ref=e123]:
+            - generic [ref=e124]: Active Orders
+            - generic [ref=e125]: "0"
+          - generic [ref=e133]:
+            - generic [ref=e134]: Completed Orders
+            - generic [ref=e135]: "1"
+          - generic [ref=e143]:
+            - generic [ref=e144]: Unpaid Invoices
+            - generic [ref=e145]: $0.00
+          - generic [ref=e153]:
+            - generic [ref=e154]: Open Tickets
+            - generic [ref=e155]: "0"
+          - generic [ref=e161]:
+            - generic [ref=e163]:
+              - generic [ref=e164]: Recent Orders
+              - generic [ref=e165]: Latest shipments for this account
+            - link "BLU4896694437EG Completed 1 Pickup SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT + Waypoints 1 additional stop 3 Return SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT Food Order Config1 Nov 14, 16:15 6.0 km" [ref=e244]:
+              - /url: /customer-portal/orders/order_rxzqbphgue
+              - generic [ref=e170]:
+                - generic [ref=e171]: BLU4896694437EG
+                - generic [ref=e172]: Completed
+              - generic [ref=e176]:
+                - generic [ref=e177]:
+                  - generic [ref=e178]: "1"
+                  - generic [ref=e179]:
+                    - generic [ref=e180]: Pickup
+                    - generic [ref=e181]: SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT
+                - generic [ref=e182]:
+                  - generic [ref=e183]: +
+                  - generic [ref=e184]:
+                    - generic [ref=e185]: Waypoints
+                    - generic [ref=e186]: 1 additional stop
+                - generic [ref=e187]:
+                  - generic [ref=e188]: "3"
+                  - generic [ref=e189]:
+                    - generic [ref=e190]: Return
+                    - generic [ref=e191]: SUEZ - ALMOSHY - AL MOSHY, SUEZ, ALMOSHY, EGYPT
+              - generic [ref=e192]:
+                - generic [ref=e193]: Food Order Config1
+                - generic [ref=e196]: Nov 14, 16:15
+                - generic [ref=e199]: 6.0 km
+          - generic [ref=e204]:
+            - generic [ref=e206]:
+              - generic [ref=e207]: Pending Actions
+              - generic [ref=e208]: Items that may need attention
+            - generic [ref=e211]: Nothing needs attention right now.
+    - contentinfo
