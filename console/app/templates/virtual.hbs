@@ -1,2 +1,2 @@
-{{page-title @model.title}}
+{{page-title (if @model.intl (t @model.intl) @model.title)}}
 <LazyEngineComponent @component={{@model.component}} @params={{@model.componentParams}} />

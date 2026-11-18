@@ -22,7 +22,7 @@ export default class OnboardVerifyEmailController extends AuthVerificationContro
                 this.notifications.success('Email successfully verified!');
 
                 if (token) {
-                    this.notifications.info('Welcome to Bluewave Shipping!');
+                    this.notifications.info('Welcome to Masaar!');
                     this.session.manuallyAuthenticate(token);
 
                     return this.router.transitionTo('console');

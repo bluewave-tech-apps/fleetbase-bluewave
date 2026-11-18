@@ -1,0 +1,28 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e28]:
+    - link "🇺🇸 English" [ref=f1e30]:
+      - /url: javascript:;
+    - link "🇦🇪 العربية" [active] [ref=f1e37]:
+      - /url: javascript:;
+  - generic [ref=f1e2]:
+    - banner [ref=f1e3]:
+      - button "🇺🇸 English 🇦🇪 العربية" [expanded] [ref=f1e40]:
+        - generic [ref=f1e8] [cursor=pointer]
+    - main [ref=f1e11]:
+      - generic [ref=f1e12]:
+        - generic [ref=f1e13]:
+          - heading "تتبّع شحنتك" [level=1] [ref=f1e44]
+          - paragraph [ref=f1e15]: اعرف مكان طردك وموعد وصوله.
+        - generic [ref=f1e16]:
+          - generic [ref=f1e17]: رقم التتبع
+          - textbox "رقم التتبع" [ref=f1e45]:
+            - /placeholder: "مثال: NOR4829301736US"
+          - paragraph [ref=f1e19]: تجده في رسالة التأكيد الإلكترونية أو على ملصق الطرد.
+          - alert
+          - button "تتبّع" [ref=f1e46] [cursor=pointer]
+        - generic [ref=f1e21]: أو
+        - link "سجّل الدخول لرؤية جميع طلباتك" [ref=f1e47] [cursor=pointer]:
+          - /url: /customer-portal/auth/login?redirect=%2F~%2Ftrack-order
+    - contentinfo [ref=f1e24]:
+      - generic [ref=f1e25]: Powered by Bluewave Shipping
+    - status

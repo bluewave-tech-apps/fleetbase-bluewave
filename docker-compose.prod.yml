@@ -1,31 +1,144 @@
 # ==============================================================================
-# FLEETBASE DOCKER COMPOSE PRODUCTION OVERLAY
+# MASAAR (مسار) PRODUCTION DOCKER COMPOSE CONFIGURATION
 # ==============================================================================
-# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Stack: Masaar Core (Fleetbase) + Customer Portal + Console + Database + Cache + MinIO + Sockets
+# Usage:
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Or with standard compose:
+#   docker compose -f docker-compose.prod.yml up -d
 # ==============================================================================
+
+x-s3-env: &s3-env
+  FILESYSTEM_DRIVER: ${FILESYSTEM_DRIVER:-s3}
+  FILESYSTEM_DISK: ${FILESYSTEM_DISK:-s3}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-fleetbase}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:?AWS_SECRET_ACCESS_KEY must be set}
+  AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+  AWS_BUCKET: ${AWS_BUCKET:-fleetbase}
+  AWS_ENDPOINT: ${AWS_ENDPOINT:-http://minio:9000}
+  AWS_URL: ${AWS_URL:-http://localhost:8088/fleetbase}
+  AWS_TEMPORARY_URL: ${AWS_TEMPORARY_URL:-http://localhost:8088}
+  AWS_USE_PATH_STYLE_ENDPOINT: ${AWS_USE_PATH_STYLE_ENDPOINT:-true}
+
 services:
-  database:
-    # In production, do not expose internal database port to host
-    ports: []
-    restart: always
-
+  # ----------------------------------------------------------------------------
+  # CACHE & QUEUE BACKEND (Redis 7) - Isolated Internal Network
+  # ----------------------------------------------------------------------------
   cache:
+    image: redis:7-alpine
     restart: always
+    volumes:
+      - ./docker/redis/data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - default
 
-  minio:
+  # ----------------------------------------------------------------------------
+  # DATABASE (MySQL 8) - Exposed to Host via DB_PORT
+  # ----------------------------------------------------------------------------
+  database:
+    image: mysql:8.0-oracle
     restart: always
-    # Restrict direct access or route via reverse proxy
+    command: ["mysqld", "--skip-log-bin", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     ports:
-      - "127.0.0.1:9000:9000"
-      - "127.0.0.1:9001:9001"
-
-  socket:
-    restart: always
+      - "${DB_PORT:-3307}:3306"
+    volumes:
+      - "./docker/database/:/docker-entrypoint-initdb.d/"
+      - "./docker/database/mysql:/var/lib/mysql"
     environment:
-      SOCKETCLUSTER_AUTH_ENABLED: "true"
-      SOCKETCLUSTER_AUTH_MODE: "enforce"
-      SOCKETCLUSTER_OPTIONS: '{"origins":"https://${DOMAIN:-yourdomain.com}:*,wss://${DOMAIN:-yourdomain.com}:*,https://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}:*,wss://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}:*"}'
+      MYSQL_ALLOW_EMPTY_PASSWORD: "no"
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-fleetbase_root_secret_pw}
+      MYSQL_DATABASE: ${DB_DATABASE:-fleetbase}
+      MYSQL_USER: ${DB_USERNAME:-fleetbase}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-fleetbase_secret_pw}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${DB_USERNAME:-fleetbase}", "-p${DB_PASSWORD:-fleetbase_secret_pw}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - default
 
+  # ----------------------------------------------------------------------------
+  # S3 OBJECT STORAGE (MinIO)
+  # ----------------------------------------------------------------------------
+  minio:
+    image: alpine/minio:latest-release
+    user: root
+    restart: always
+    command: server /data --console-address ":9001"
+    ports:
+      - "127.0.0.1:${MINIO_PORT:-9100}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9101}:9001"
+    volumes:
+      - "./docker/minio/data:/data"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-fleetbase}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - default
+
+  # ----------------------------------------------------------------------------
+  # MINIO BUCKET INITIALIZER
+  # ----------------------------------------------------------------------------
+  minio-init:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      target: app-prod
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      <<: *s3-env
+    entrypoint:
+      - php
+      - -r
+      - |
+        require 'vendor/autoload.php';
+        $$c = new Aws\S3\S3Client([
+          'version' => 'latest',
+          'region' => getenv('AWS_DEFAULT_REGION') ?: 'us-east-1',
+          'endpoint' => getenv('AWS_ENDPOINT'),
+          'use_path_style_endpoint' => true,
+          'credentials' => ['key' => getenv('AWS_ACCESS_KEY_ID'), 'secret' => getenv('AWS_SECRET_ACCESS_KEY')],
+        ]);
+        $$b = getenv('AWS_BUCKET');
+        if (!$$c->doesBucketExist($$b)) { $$c->createBucket(['Bucket' => $$b]); }
+        echo "Bucket $$b ready\n";
+    restart: "no"
+    networks:
+      - default
+
+  # ----------------------------------------------------------------------------
+  # WEBSOCKETS & REAL-TIME TRACKING (SocketCluster)
+  # ----------------------------------------------------------------------------
+  socket:
+    image: fleetbase/fleetbase-socket:latest
+    restart: always
+    ports:
+      - "${SOCKETCLUSTER_PORT:-38080}:8000"
+    environment:
+      SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
+      SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
+      SOCKETCLUSTER_AUTH_MODE: ${SOCKETCLUSTER_AUTH_MODE:-}
+      SOCKETCLUSTER_AUTHORIZE_URL: http://application:8000/int/v1/socket/authorize
+      SOCKETCLUSTER_OPTIONS: ${SOCKETCLUSTER_OPTIONS:-'{"origins":"http://localhost:*,https://localhost:*,ws://localhost:*,wss://localhost:*"}'}
+    networks:
+      - default
+
+  # ----------------------------------------------------------------------------
+  # CORE BACKEND APPLICATION (Laravel / Octane Production Container)
+  # ----------------------------------------------------------------------------
   application:
     restart: always
     build:
@@ -34,15 +147,65 @@ services:
       target: app-prod
       args:
         ENVIRONMENT: production
+    volumes:
+      - ./api/storage/app:/fleetbase/api/storage/app
     environment:
+      <<: *s3-env
       ENVIRONMENT: production
+      APP_ENV: production
       APP_DEBUG: "false"
-      APP_URL: "${APP_URL:-https://api.${DOMAIN:-yourdomain.com}}"
-      CONSOLE_HOST: "${CONSOLE_HOST:-https://${DOMAIN:-yourdomain.com}}"
-      FRONTEND_HOSTS: "${FRONTEND_HOSTS:-https://${PORTAL_SUBDOMAIN:-portal}.${DOMAIN:-yourdomain.com}}"
-      SESSION_DOMAIN: "${SESSION_DOMAIN:-.${DOMAIN:-yourdomain.com}}"
+      APP_NAME: ${APP_NAME:-Masaar}
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8088}
+      CONSOLE_HOST: ${CONSOLE_HOST:-http://localhost:4280}
+      DATABASE_URL: "mysql://${DB_USERNAME:-fleetbase}:${DB_PASSWORD:-fleetbase_secret_pw}@database/${DB_DATABASE:-fleetbase}"
+      QUEUE_CONNECTION: redis
+      CACHE_DRIVER: redis
+      CACHE_PATH: /fleetbase/api/storage/framework/cache
+      CACHE_URL: tcp://cache
+      REDIS_URL: tcp://cache
+      SESSION_DOMAIN: ${SESSION_DOMAIN:-localhost}
+      FRONTEND_HOSTS: ${FRONTEND_HOSTS:-http://localhost:4280,http://localhost:4380,http://localhost:8088}
+      BROADCAST_DRIVER: socketcluster
+      BRANDING_LOGO_URL: ${BRANDING_LOGO_URL:-/images/masaar-logo.png}
+      BRANDING_ICON_URL: ${BRANDING_ICON_URL:-/images/icon.png}
       PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
+      STRIPE_KEY: ${STRIPE_KEY:-}
+      STRIPE_SECRET: ${STRIPE_SECRET:-}
+      LOG_CHANNEL: daily
+      REGISTRY_HOST: https://registry.fleetbase.io
+      REGISTRY_PREINSTALLED_EXTENSIONS: "true"
+      OSRM_HOST: ${OSRM_HOST:-https://router.project-osrm.org}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      GOOGLE_MAPS_LOCALE: ${GOOGLE_MAPS_LOCALE:-ar}
+      MAPBOX_ACCESS_TOKEN: ${MAPBOX_ACCESS_TOKEN:-}
+      SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
+      SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
+      SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
+      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4280}
+      MAIL_MAILER: ${MAIL_MAILER:-smtp}
+      MAIL_HOST: ${MAIL_HOST:-smtp-relay.brevo.com}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-tls}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-notifications@masaar.app}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-Masaar}
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+      queue:
+        condition: service_started
+    networks:
+      - default
 
+  # ----------------------------------------------------------------------------
+  # QUEUE WORKER (Background Events & Jobs)
+  # ----------------------------------------------------------------------------
   queue:
     restart: always
     build:
@@ -51,7 +214,34 @@ services:
       target: events-prod
       args:
         ENVIRONMENT: production
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
+    environment:
+      <<: *s3-env
+      ENVIRONMENT: production
+      APP_ENV: production
+      DATABASE_URL: "mysql://${DB_USERNAME:-fleetbase}:${DB_PASSWORD:-fleetbase_secret_pw}@database/${DB_DATABASE:-fleetbase}"
+      QUEUE_CONNECTION: redis
+      CACHE_DRIVER: redis
+      CACHE_PATH: /fleetbase/api/storage/framework/cache
+      CACHE_URL: tcp://cache
+      REDIS_URL: tcp://cache
+      SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
+      SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
+      SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
+      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4280}
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    networks:
+      - default
 
+  # ----------------------------------------------------------------------------
+  # CRON SCHEDULER
+  # ----------------------------------------------------------------------------
   scheduler:
     restart: always
     build:
@@ -60,12 +250,54 @@ services:
       target: scheduler-prod
       args:
         ENVIRONMENT: production
+    command: ["go-crond", "--verbose", "root:./crontab"]
+    environment:
+      <<: *s3-env
+      ENVIRONMENT: production
+      APP_ENV: production
+      DATABASE_URL: "mysql://${DB_USERNAME:-fleetbase}:${DB_PASSWORD:-fleetbase_secret_pw}@database/${DB_DATABASE:-fleetbase}"
+      QUEUE_CONNECTION: redis
+      CACHE_DRIVER: redis
+      CACHE_PATH: /fleetbase/api/storage/framework/cache
+      CACHE_URL: tcp://cache
+      REDIS_URL: tcp://cache
+      SOCKETCLUSTER_AUTH_ENABLED: ${SOCKETCLUSTER_AUTH_ENABLED:-false}
+      SOCKETCLUSTER_AUTH_KEY: ${SOCKETCLUSTER_AUTH_KEY:-}
+      SOCKETCLUSTER_PUBLISH_URL: http://socket:8001
+      SOCKETCLUSTER_ORIGIN: ${SOCKETCLUSTER_ORIGIN:-http://localhost:4280}
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    networks:
+      - default
 
+  # ----------------------------------------------------------------------------
+  # API GATEWAY (Nginx HTTPD)
+  # ----------------------------------------------------------------------------
   httpd:
     restart: always
+    build:
+      context: .
+      dockerfile: docker/httpd/Dockerfile
     ports:
-      - "80:80"
+      - "${HTTPD_PORT:-8088}:80"
+    environment:
+      S3_BUCKET_NAME: ${S3_BUCKET_NAME:-fleetbase}
+    depends_on:
+      application:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
+    networks:
+      - default
 
+  # ----------------------------------------------------------------------------
+  # MASAAR ADMIN CONSOLE (Ember Web Application)
+  # ----------------------------------------------------------------------------
   console:
     restart: always
     build:
@@ -73,8 +305,66 @@ services:
       dockerfile: docker/console/Dockerfile
       args:
         ENVIRONMENT: production
-        API_HOST: "${API_HOST:-https://api.${DOMAIN:-yourdomain.com}}"
+        API_HOST: "${API_HOST:-http://localhost:8088}"
         STRIPE_KEY: "${STRIPE_KEY:-}"
         DISABLE_RUNTIME_CONFIG: "${DISABLE_RUNTIME_CONFIG:-false}"
+        DISABLE_FLEETBASE_ATTRIBUTION: "${DISABLE_FLEETBASE_ATTRIBUTION:-false}"
     ports:
-      - "4200:4200"
+      - "${CONSOLE_PORT:-4280}:4200"
+    volumes:
+      - ./console/fleetbase.config.json:/usr/share/nginx/html/fleetbase.config.json:ro
+    depends_on:
+      - application
+    networks:
+      - default
+
+  # ----------------------------------------------------------------------------
+  # MASAAR CUSTOMER PORTAL (Ember Web Application)
+  # ----------------------------------------------------------------------------
+  customer-portal:
+    restart: always
+    build:
+      context: .
+      dockerfile: customer-portal/Dockerfile
+      args:
+        ENVIRONMENT: production
+        API_HOST: "${API_HOST:-http://localhost:8088}"
+        API_NAMESPACE: "int/v1"
+        SOCKETCLUSTER_HOST: "${DOMAIN:-localhost}"
+        SOCKETCLUSTER_PORT: "${SOCKETCLUSTER_PORT:-38080}"
+        SOCKETCLUSTER_PATH: "/socketcluster/"
+        SOCKETCLUSTER_SECURE: "false"
+        OSRM_HOST: "${OSRM_HOST:-https://router.project-osrm.org}"
+        STRIPE_KEY: "${STRIPE_KEY:-}"
+        PORTAL_COMPANY_SLUG: "${PORTAL_COMPANY_SLUG:-}"
+        CONSOLE_URL: "${CONSOLE_HOST:-http://localhost:4280}"
+        DISABLE_RUNTIME_CONFIG: "${DISABLE_RUNTIME_CONFIG:-false}"
+        DISABLE_FLEETBASE_ATTRIBUTION: "${DISABLE_FLEETBASE_ATTRIBUTION:-false}"
+    environment:
+      API_HOST: "${API_HOST:-http://localhost:8088}"
+      API_NAMESPACE: "int/v1"
+      SOCKETCLUSTER_HOST: "${DOMAIN:-localhost}"
+      SOCKETCLUSTER_PORT: "${SOCKETCLUSTER_PORT:-38080}"
+      SOCKETCLUSTER_PATH: "/socketcluster/"
+      SOCKETCLUSTER_SECURE: "false"
+      OSRM_HOST: "${OSRM_HOST:-https://router.project-osrm.org}"
+      STRIPE_KEY: "${STRIPE_KEY:-}"
+      PORTAL_COMPANY_SLUG: "${PORTAL_COMPANY_SLUG:-}"
+      CONSOLE_URL: "${CONSOLE_HOST:-http://localhost:4280}"
+      DISABLE_RUNTIME_CONFIG: "${DISABLE_RUNTIME_CONFIG:-false}"
+    ports:
+      - "${PORTAL_PORT:-4380}:4300"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4300/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    depends_on:
+      - application
+    networks:
+      - default
+
+networks:
+  default:
+    name: masaar-prod-net

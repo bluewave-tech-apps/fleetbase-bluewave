@@ -1,0 +1,36 @@
+- generic [ref=f2e1]:
+  - generic [ref=f2e58]:
+    - link "🇺🇸 English" [ref=f2e60]:
+      - /url: javascript:;
+    - link "🇦🇪 العربية" [ref=f2e67]:
+      - /url: javascript:;
+  - generic [ref=f2e2]:
+    - button "🇺🇸 English 🇦🇪 العربية" [expanded] [active] [ref=f2e70]:
+      - generic [ref=f2e6] [cursor=pointer]
+    - generic [ref=f2e9]:
+      - generic [ref=f2e10]:
+        - generic [ref=f2e11]:
+          - link [ref=f2e12]:
+            - /url: /
+            - img "Fleetbase" [ref=f2e13]
+          - heading "Sign in to your account" [level=2] [ref=f2e14]
+        - generic [ref=f2e15]:
+          - generic [ref=f2e16]:
+            - generic [ref=f2e17]:
+              - generic [ref=f2e18]: Email address
+              - textbox "Email address" [ref=f2e19]
+            - generic [ref=f2e20]:
+              - generic [ref=f2e21]:
+                - generic [ref=f2e22]: Password
+                - link "Forgot your password?" [ref=f2e23]:
+                  - /url: javascript:;
+              - textbox "Password" [ref=f2e24]
+          - generic [ref=f2e26]:
+            - checkbox "Remember me" [ref=f2e27]
+            - generic [ref=f2e28] [cursor=pointer]: Remember me
+          - generic [ref=f2e29]:
+            - button "Sign in" [ref=f2e31] [cursor=pointer]
+            - button "Create a new Account" [ref=f2e37] [cursor=pointer]
+            - button "Customer Portal" [ref=f2e43] [cursor=pointer]
+            - button "Track Order" [ref=f2e49] [cursor=pointer]
+      - generic [ref=f2e54]: Bluewave Shipping

@@ -44,9 +44,10 @@ export default class LocaleSelectorTrayComponent extends Component {
         return calculatePosition(...arguments);
     }
 
-    @action changeLocale(selectedLocale) {
-        const normalized = (selectedLocale || 'en-us').toLowerCase();
+    @action changeLocale(selectedLocale, dropdown) {
+        const normalized = (selectedLocale || 'ar-ae').toLowerCase();
         this.currentLocale = normalized;
         this.language.changeLocale(normalized);
+        dropdown?.actions?.close?.();
     }
 }

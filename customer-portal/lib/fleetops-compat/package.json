@@ -1,0 +1,14 @@
+{
+    "name": "@fleetbase/fleetops-engine",
+    "version": "0.6.75",
+    "private": true,
+    "keywords": [
+        "ember-addon"
+    ],
+    "ember-addon": {
+        "main": "index.js"
+    },
+    "dependencies": {
+        "ember-cli-babel": "^8.2.0"
+    }
+}

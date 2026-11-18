@@ -35,6 +35,10 @@ module.exports = function (defaults) {
             useSessionSetupMethod: true,
         },
 
+        minifyCSS: {
+            enabled: false,
+        },
+
         babel: {
             // ember-cli-code-coverage does not instrument automatically — the app has to
             // add its babel plugin explicitly. buildBabelPlugin() returns [] unless

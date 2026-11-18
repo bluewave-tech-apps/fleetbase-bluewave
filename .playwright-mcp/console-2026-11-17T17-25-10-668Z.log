@@ -1,0 +1,9 @@
+[     686ms] [WARNING] You are using OSRM's demo server. Please note that it is **NOT SUITABLE FOR PRODUCTION USE**.
+Refer to the demo server's usage policy: https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy
+
+To change, set the serviceUrl option.
+
+Please do not report issues with this server to neither Leaflet Routing Machine or OSRM - it's for
+demo only, and will sometimes not be available, or work in unexpected ways.
+
+Please set up your own OSRM server, or use a paid service provider for production. @ webpack://__ember_auto_import__/./node_modules/.pnpm/@fleetbase+leaflet-routing-machine@3.2.17/node_modules/@fleetbase/leaflet-routing-machine/dist/@fleetbase/leaflet-routing-machine.min.js?:1

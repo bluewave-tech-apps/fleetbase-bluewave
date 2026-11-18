@@ -1,5 +1,6 @@
 app:
-  name: Bluewave Shipping
+  name: مسار
+  powered-by: 'مدعوم من {brand}'
 common:
   new: جديد
   create: إنشاء
@@ -608,7 +609,7 @@ auth:
       divider: أو المتابعة باستخدام
       continue-with: المتابعة باستخدام {provider}
       signing-in: جارٍ تسجيل الدخول...
-      finish-signup: أكمل إعداد حساب Fleetbase للمتابعة.
+      finish-signup: أكمل إعداد حساب مسار للمتابعة.
       connected-accounts: الحسابات المرتبطة
       connected-accounts-help: سجّل الدخول عبر مزوّد بدلاً من كلمة المرور. يمكنك ربط
         أكثر من مزوّد.
@@ -639,7 +640,7 @@ auth:
         not-verified: يجب التحقق من حسابك للمتابعة.
         rate-limited: محاولات كثيرة جدًا. يرجى المحاولة بعد قليل.
         already-linked: هذا المزوّد مرتبط بحسابك بالفعل.
-        identity-already-linked: هذا الحساب مرتبط بالفعل بمستخدم Fleetbase آخر.
+        identity-already-linked: هذا الحساب مرتبط بالفعل بمستخدم مسار آخر.
         last-credential: عيّن كلمة مرور أو اربط مزوّدًا آخر أولاً، وإلا فلن تتمكن
           من تسجيل الدخول.
         link-failed: تعذّر ربط هذا المزوّد. يرجى المحاولة مرة أخرى.
@@ -665,7 +666,7 @@ auth:
     success-message: Your email address has been updated.
     invalid-verification-code: This email change link is invalid or expired.
     title: Confirm email change
-    message-text: Confirm this change to update the login email for your Fleetbase
+    message-text: قم بتأكيد هذا التغيير لتحديث بريد تسجيل الدخول لحساب مسار
       account.
     form:
       code:
@@ -836,10 +837,10 @@ invite:
     accept-invitation-text: قبول الدعوة
 oauth:
   authorize:
-    title: المتابعة باستخدام Fleetbase
+    title: المتابعة باستخدام مسار
     loading: جارٍ التحقق من الطلب...
-    heading: يريد {app} الوصول إلى حسابك في Fleetbase
-    official: من إنتاج Fleetbase
+    heading: يريد {app} الوصول إلى حسابك في مسار
+    official: من إنتاج مسار
     signed-in-as: تم تسجيل الدخول باسم {email}
     not-you: لست أنت؟
     organization-label: المؤسسة المراد مشاركتها
@@ -852,13 +853,13 @@ oauth:
     will-be-able-to: 'سيتمكن {app} من:'
     allow: سماح
     cancel: إلغاء
-    footnote: أنت تشارك هذا مع {app}، وليس مع Fleetbase.
+    footnote: أنت تشارك هذا مع {app}، وليس مع مسار.
     privacy: سياسة الخصوصية
     terms: الشروط
     reauthenticate: سجّل الدخول مرة أخرى للمتابعة...
     errors:
       generic: تعذّر إكمال هذا الطلب.
-      invalid-client: هذا التطبيق غير مسجّل في Fleetbase أو تم إيقافه.
+      invalid-client: هذا التطبيق غير مسجّل في مسار أو تم إيقافه.
       invalid-request: الرابط القادم من التطبيق غير صالح. ارجع إلى التطبيق وحاول مرة
         أخرى.
       invalid-scope: طلب التطبيق وصولاً غير مسموح له به.
@@ -866,7 +867,7 @@ oauth:
       go-back: يمكنك إغلاق هذه الصفحة والعودة إلى التطبيق.
   connected-apps:
     title: التطبيقات المتصلة
-    help: التطبيقات التي سجّلت الدخول إليها بحسابك في Fleetbase وما يمكن لكل منها
+    help: التطبيقات التي سجّلت الدخول إليها بحسابك في مسار وما يمكن لكل منها
       فعله. تؤدي إزالة تطبيق إلى تسجيل خروجك منه وإيقاف وصوله فورًا.
     organization: لديه وصول إلى {organization}
     sign-in-only: تسجيل الدخول فقط
@@ -900,12 +901,12 @@ onboard:
     oauth-divider: أو سجّل باستخدام البريد الإلكتروني
     continue-button-text: متابعة
     hosted-routing-help-text: 'المسافات على الطرق، وأوقات الوصول المتوقعة، ومسارات
-      الخريطة من خدمة مسارات Fleetbase، مجاناً: 500 مسار يومياً، و2,500 بمجرد تأكيد
-      البريد الإلكتروني الذي نرسله إليك. يؤدي هذا إلى تسجيل نسختك مع Fleetbase Cloud
+      الخريطة من خدمة مسارات مسار، مجاناً: 500 مسار يومياً، و2,500 بمجرد تأكيد
+      البريد الإلكتروني الذي نرسله إليك. يؤدي هذا إلى تسجيل نسختك مع Masaar Cloud
       باستخدام بريدك الإلكتروني وعنوان هذه النسخة، وإرسال إحداثيات المسار إلى خوادم
-      Fleetbase في سنغافورة عند حساب المسارات. لا يتم تسجيل الإحداثيات. يمكنك إيقاف
+      مسار عند حساب المسارات. لا يتم تسجيل الإحداثيات. يمكنك إيقاف
       تشغيله أو استخدام الخادم الخاص بك لاحقاً في المسؤول ← Fleet-Ops ← التوجيه.'
-    hosted-routing-label: استخدام توجيه Fleetbase المستضاف (مجاني)
+    hosted-routing-label: استخدام توجيه مسار المستضاف (مجاني)
   verify-email:
     header-title: التحقق من الحساب
     title: تحقق من عنوان بريدك الإلكتروني
@@ -921,8 +922,8 @@ onboard:
       resend-email: إعادة إرسال البريد الإلكتروني
       send-by-sms: الإرسال عبر الرسائل النصية
 install:
-  not-configured-title: Fleetbase is not installed or configured
-  not-configured-message: Complete setup from the Fleetbase CLI or application container,
+  not-configured-title: مسار غير مثبت أو مهيأ
+  not-configured-message: Complete setup from the واجهة أوامر مسار أو حاوية التطبيق,
     then reload this page once the database, migrations, and seed data are ready.
   running-locally-docs: See running locally docs
   cloud-docs: See cloud deployment docs

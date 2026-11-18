@@ -17,7 +17,7 @@ services:
     volumes:
       - ./docker/redis/data:/data
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: [ "CMD", "redis-cli", "ping" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -25,7 +25,7 @@ services:
   database:
     image: mysql:8.0-oracle
     restart: unless-stopped
-    command: ["mysqld", "--skip-log-bin", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    command: [ "mysqld", "--skip-log-bin", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci" ]
     ports:
       - "3306:3306"
     volumes:
@@ -35,7 +35,7 @@ services:
       MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
       MYSQL_DATABASE: ${DB_DATABASE:-fleetbase}
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -53,7 +53,7 @@ services:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER:-fleetbase}
       MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live"]
+      test: [ "CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -104,10 +104,10 @@ services:
       target: scheduler-prod
       args:
         ENVIRONMENT: ${ENVIRONMENT:-development}
-    command: ["go-crond", "--verbose", "root:./crontab"]
+    command: [ "go-crond", "--verbose", "root:./crontab" ]
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "pidof", "go-crond"]
+      test: [ "CMD", "pidof", "go-crond" ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -144,10 +144,10 @@ services:
       target: events-prod
       args:
         ENVIRONMENT: ${ENVIRONMENT:-development}
-    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
+    command: [ "php", "artisan", "queue:work", "--tries=3", "--timeout=90" ]
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "php", "artisan", "queue:status"]
+      test: [ "CMD", "php", "artisan", "queue:status" ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -209,7 +209,7 @@ services:
       APP_KEY: ${APP_KEY:-}
       APP_URL: ${APP_URL:-http://localhost:8000}
       CONSOLE_HOST: ${CONSOLE_HOST:-http://localhost:4200}
-      BRANDING_LOGO_URL: ${BRANDING_LOGO_URL:-/images/fleetbase-logo-svg.svg}
+      BRANDING_LOGO_URL: ${BRANDING_LOGO_URL:-/images/masaar-logo.png}
       BRANDING_ICON_URL: ${BRANDING_ICON_URL:-/images/icon.png}
       PORTAL_REQUIRE_EMAIL_VERIFICATION: ${PORTAL_REQUIRE_EMAIL_VERIFICATION:-false}
       STRIPE_KEY: ${STRIPE_KEY:-}

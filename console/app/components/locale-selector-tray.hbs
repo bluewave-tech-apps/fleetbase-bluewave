@@ -21,10 +21,10 @@
                 {{else}}
                     {{#each-in this.language.availableLocales as |key country|}}
                         <div class="px-1">
-                            <a href="javascript:;" class="next-dd-item" {{on "click" (fn this.changeLocale key)}}>
-                                <div class="flex flex-row items-center justify-between w-full">
-                                    <div class="flex-1">
-                                        <span class="mr-1">{{country.emoji}}</span>
+                            <a href="javascript:;" class="next-dd-item" {{on "click" (fn this.changeLocale key dd)}}>
+                                <div class="flex flex-row items-center justify-between w-full gap-2">
+                                    <div class="flex flex-1 items-center gap-1.5">
+                                        <span>{{country.emoji}}</span>
                                         <span>{{country.language}}</span>
                                     </div>
                                     {{#if (eq this.currentLocale key)}}

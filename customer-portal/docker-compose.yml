@@ -1,0 +1,49 @@
+services:
+  customer-portal:
+    build:
+      context: ..
+      dockerfile: customer-portal/Dockerfile
+      args:
+        ENVIRONMENT: ${ENVIRONMENT:-development}
+        API_HOST: ${API_HOST:-http://localhost:8000}
+        API_NAMESPACE: ${API_NAMESPACE:-int/v1}
+        SOCKETCLUSTER_HOST: ${SOCKETCLUSTER_HOST:-localhost}
+        SOCKETCLUSTER_PORT: ${SOCKETCLUSTER_PORT:-38000}
+        SOCKETCLUSTER_PATH: ${SOCKETCLUSTER_PATH:-/socketcluster/}
+        SOCKETCLUSTER_SECURE: ${SOCKETCLUSTER_SECURE:-false}
+        OSRM_HOST: ${OSRM_HOST:-https://router.project-osrm.org}
+        STRIPE_KEY: ${STRIPE_KEY:-}
+        PORTAL_COMPANY_SLUG: ${PORTAL_COMPANY_SLUG:-}
+        CONSOLE_URL: ${CONSOLE_URL:-http://localhost:4200}
+        DISABLE_RUNTIME_CONFIG: ${DISABLE_RUNTIME_CONFIG:-false}
+        DISABLE_FLEETBASE_ATTRIBUTION: ${DISABLE_FLEETBASE_ATTRIBUTION:-false}
+    restart: unless-stopped
+    ports:
+      - "${PORTAL_BIND_ADDRESS:-0.0.0.0}:${PORTAL_PORT:-4300}:4300"
+    environment:
+      API_HOST: ${API_HOST:-http://localhost:8000}
+      API_NAMESPACE: ${API_NAMESPACE:-int/v1}
+      SOCKETCLUSTER_HOST: ${SOCKETCLUSTER_HOST:-localhost}
+      SOCKETCLUSTER_PORT: ${SOCKETCLUSTER_PORT:-38000}
+      SOCKETCLUSTER_PATH: ${SOCKETCLUSTER_PATH:-/socketcluster/}
+      SOCKETCLUSTER_SECURE: ${SOCKETCLUSTER_SECURE:-false}
+      OSRM_HOST: ${OSRM_HOST:-https://router.project-osrm.org}
+      STRIPE_KEY: ${STRIPE_KEY:-}
+      PORTAL_COMPANY_SLUG: ${PORTAL_COMPANY_SLUG:-}
+      CONSOLE_URL: ${CONSOLE_URL:-http://localhost:4200}
+      DISABLE_RUNTIME_CONFIG: ${DISABLE_RUNTIME_CONFIG:-false}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:4300/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - default
+      - fleetbase
+
+networks:
+  default:
+  fleetbase:
+    name: ${FLEETBASE_DOCKER_NETWORK:-fleetbase-app_default}
+    external: true

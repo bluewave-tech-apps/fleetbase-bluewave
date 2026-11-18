@@ -1,0 +1,36 @@
+- generic [ref=f2e1]:
+  - generic [ref=f2e58]:
+    - link "🇺🇸 English" [ref=f2e60]:
+      - /url: javascript:;
+    - link "🇦🇪 العربية" [active] [ref=f2e67]:
+      - /url: javascript:;
+  - generic [ref=f2e2]:
+    - button "🇺🇸 English 🇦🇪 العربية" [expanded] [ref=f2e70]:
+      - generic [ref=f2e6] [cursor=pointer]
+    - generic [ref=f2e9]:
+      - generic [ref=f2e10]:
+        - generic [ref=f2e11]:
+          - link [ref=f2e12]:
+            - /url: /
+            - img "Fleetbase" [ref=f2e13]
+          - heading "تسجيل الدخول إلى حسابك" [level=2] [ref=f2e74]
+        - generic [ref=f2e15]:
+          - generic [ref=f2e16]:
+            - generic [ref=f2e17]:
+              - generic [ref=f2e18]: عنوان البريد الإلكتروني
+              - textbox "عنوان البريد الإلكتروني" [ref=f2e75]
+            - generic [ref=f2e20]:
+              - generic [ref=f2e21]:
+                - generic [ref=f2e22]: كلمة المرور
+                - link "هل نسيت كلمة المرور؟" [ref=f2e76]:
+                  - /url: javascript:;
+              - textbox "كلمة المرور" [ref=f2e77]
+          - generic [ref=f2e26]:
+            - checkbox "تذكرني" [ref=f2e78]
+            - generic [ref=f2e28] [cursor=pointer]: تذكرني
+          - generic [ref=f2e29]:
+            - button "تسجيل الدخول" [ref=f2e79] [cursor=pointer]
+            - button "إنشاء حساب جديد" [ref=f2e80] [cursor=pointer]
+            - button "Customer Portal" [ref=f2e43] [cursor=pointer]
+            - button "Track Order" [ref=f2e49] [cursor=pointer]
+      - generic [ref=f2e54]: Bluewave Shipping

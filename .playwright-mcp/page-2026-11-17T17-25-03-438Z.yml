@@ -1,0 +1,28 @@
+- generic [ref=e512]:
+  - button [ref=e515]:
+    - generic [ref=e516] [cursor=pointer]
+  - generic [ref=e519]:
+    - generic [ref=e520]:
+      - generic [ref=e521]:
+        - link [ref=e522]:
+          - /url: /customer-portal
+          - img "Fleetbase" [ref=e523]
+        - heading "تسجيل الدخول إلى حسابك" [level=2] [ref=e524]
+      - generic [ref=e525]:
+        - generic [ref=e526]:
+          - generic [ref=e527]:
+            - generic [ref=e528]: عنوان البريد الإلكتروني
+            - textbox "عنوان البريد الإلكتروني" [ref=e529]
+          - generic [ref=e530]:
+            - generic [ref=e531]: كلمة المرور
+            - textbox "كلمة المرور" [ref=e532]
+        - generic [ref=e533]:
+          - generic [ref=e534]:
+            - checkbox "تذكرني" [ref=e535]
+            - generic [ref=e536]: تذكرني
+          - link "هل نسيت كلمة المرور؟" [ref=e538]:
+            - /url: javascript:;
+        - generic [ref=e539]:
+          - button "تسجيل الدخول" [ref=e541] [cursor=pointer]
+          - button "إنشاء حساب عميل" [ref=e547] [cursor=pointer]
+    - button "العودة إلى لوحة التحكم" [ref=e554] [cursor=pointer]

@@ -131,7 +131,7 @@
 
             <RegistryYield @type="menu" @registry="auth:login" as |menuItem|>
                 <Button
-                    @text={{menuItem.title}}
+                    @text={{if menuItem.intl (t menuItem.intl) menuItem.title}}
                     @icon={{menuItem.icon}}
                     @type={{menuItem.type}}
                     @wrapperClass={{menuItem.wrapperClass}}

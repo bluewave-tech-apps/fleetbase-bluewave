@@ -1,0 +1,12 @@
+{
+    "API_HOST": "http://localhost:8088",
+    "API_NAMESPACE": "int/v1",
+    "SOCKETCLUSTER_HOST": "localhost",
+    "SOCKETCLUSTER_PORT": 38080,
+    "SOCKETCLUSTER_PATH": "/socketcluster/",
+    "SOCKETCLUSTER_SECURE": false,
+    "OSRM_HOST": "https://router.project-osrm.org",
+    "STRIPE_KEY": "",
+    "PORTAL_COMPANY_SLUG": "",
+    "CONSOLE_URL": "http://localhost:4280"
+}

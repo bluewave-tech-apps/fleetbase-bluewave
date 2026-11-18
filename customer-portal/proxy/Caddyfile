@@ -1,0 +1,35 @@
+{
+	email {$ACME_EMAIL:ops@yourdomain.com}
+}
+
+# Customer Portal
+{$PORTAL_SUBDOMAIN:portal}.{$DOMAIN:yourdomain.com} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+	reverse_proxy customer-portal:4300
+}
+
+# Fleetbase API & MinIO Object Proxy
+api.{$DOMAIN:yourdomain.com} {
+	encode zstd gzip
+	request_body {
+		max_size 600MB
+	}
+	reverse_proxy httpd:80
+}
+
+# Fleetbase SocketCluster WebSockets
+socket.{$DOMAIN:yourdomain.com} {
+	reverse_proxy socket:8000
+}
+
+# Fleetbase Admin Console
+{$DOMAIN:yourdomain.com} {
+	encode zstd gzip
+	reverse_proxy console:4200
+}

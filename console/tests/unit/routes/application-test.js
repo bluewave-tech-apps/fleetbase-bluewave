@@ -186,6 +186,7 @@ module('Unit | Route | application', function (hooks) {
         const route = this.owner.lookup('route:application');
         let locales;
 
+        patch(route.language, 'getStoredLocale', () => null);
         patch(route.intl, 'setLocale', (value) => (locales = value));
         patch(route.currentUser, 'getOption', (key, fallback) => (key === 'locale' ? 'fr-fr' : fallback));
 
@@ -194,21 +195,22 @@ module('Unit | Route | application', function (hooks) {
         assert.deepEqual(locales, ['fr-fr']);
     });
 
-    test('initializeLocale falls back to en-US when the user has no locale option', function (assert) {
+    test('initializeLocale prefers stored guest locale and falls back to ar-ae', function (assert) {
         const route = this.owner.lookup('route:application');
         let locales;
-        let requestedFallback;
 
+        patch(route.language, 'getStoredLocale', () => 'en-us');
         patch(route.intl, 'setLocale', (value) => (locales = value));
-        patch(route.currentUser, 'getOption', (key, fallback) => {
-            requestedFallback = fallback;
-            return fallback;
-        });
+        patch(route.currentUser, 'getOption', () => 'ar-ae');
 
         route.initializeLocale();
+        assert.deepEqual(locales, ['en-us']);
 
-        assert.strictEqual(requestedFallback, 'en-US', 'en-US is passed as the default');
-        assert.deepEqual(locales, ['en-US']);
+        patch(route.language, 'getStoredLocale', () => null);
+        patch(route.currentUser, 'getOption', (key, fallback) => fallback);
+
+        route.initializeLocale();
+        assert.deepEqual(locales, ['ar-ae']);
     });
 
     test('beforeModel sets up the session, waits for extensions, then runs the before-model hook', async function (assert) {

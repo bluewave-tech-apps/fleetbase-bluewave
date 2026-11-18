@@ -36,7 +36,7 @@ export default class OnboardingVerifyEmailComponent extends Component {
                 this.notifications.success('Email successfully verified!');
 
                 if (token) {
-                    this.notifications.info('Welcome to Bluewave Shipping!');
+                    this.notifications.info('Welcome to Masaar!');
                     this.authSession.manuallyAuthenticate(token);
 
                     return this.router.transitionTo('console');

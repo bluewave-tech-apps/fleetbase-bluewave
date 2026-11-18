@@ -1,0 +1,7 @@
+[
+  {
+    "name": "@fleetbase/customer-portal-engine",
+    "version": "0.0.16",
+    "route": "customer-portal"
+  }
+]

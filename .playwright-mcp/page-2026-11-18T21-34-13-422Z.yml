@@ -1,0 +1,22 @@
+- generic [ref=f2e81]:
+  - banner [ref=f2e82]:
+    - button [ref=f2e86]:
+      - generic [ref=f2e87] [cursor=pointer]
+  - main [ref=f2e90]:
+    - generic [ref=f2e91]:
+      - generic [ref=f2e92]:
+        - heading "Track your delivery" [level=1] [ref=f2e93]
+        - paragraph [ref=f2e94]: See where your parcel is and when it will arrive.
+      - generic [ref=f2e95]:
+        - generic [ref=f2e96]: Tracking number
+        - textbox "Tracking number" [ref=f2e97]:
+          - /placeholder: e.g. NOR4829301736US
+        - paragraph [ref=f2e98]: Find it in your confirmation email or on the parcel label.
+        - alert
+        - button "Track" [ref=f2e99] [cursor=pointer]
+      - generic [ref=f2e100]: or
+      - link "Sign in to see all your orders" [ref=f2e102] [cursor=pointer]:
+        - /url: /customer-portal/auth/login?redirect=%2F~%2Ftrack-order
+  - contentinfo [ref=f2e103]:
+    - generic [ref=f2e104]: Powered by Bluewave Shipping
+  - status

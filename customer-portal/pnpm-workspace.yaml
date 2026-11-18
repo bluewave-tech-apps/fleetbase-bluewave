@@ -1,0 +1,19 @@
+packages:
+  - "."
+  - "../packages/customer-portal"
+  - "../packages/ember-core"
+  - "../packages/ember-ui"
+  - "../packages/fleetops-data"
+linkWorkspacePackages: deep
+preferWorkspacePackages: true
+publicHoistPattern:
+  - "*ember-core*"
+  - "*ember-ui*"
+  - "*fleetops-data*"
+allowBuilds:
+  "@fortawesome/fontawesome-common-types": false
+  "@fortawesome/fontawesome-svg-core": false
+  "@fortawesome/free-brands-svg-icons": false
+  "@fortawesome/free-solid-svg-icons": false
+  core-js: false
+  fsevents: false

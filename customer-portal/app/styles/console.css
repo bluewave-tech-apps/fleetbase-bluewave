@@ -1,0 +1,875 @@
+/* ==============================================================================
+ * FLEETBASE CONSOLE & PORTAL: RENAULT × SPACEX DESIGN SYSTEM
+ * ==============================================================================
+ * Dual-Mode Polarity Synthesis:
+ *   - Light Mode (Renault Automotive Design System):
+ *       Canvas #ffffff, Surface #f7f7f7, Soft Canvas #f0f0f2, Ink #111111, Body #222222,
+ *       Primary Action: Renault Sunlight Yellow #ffed00 (hover #e6d200) with bold black #000 text,
+ *       Crisp Hairlines #e5e5e5 / #f0f0f0, Industrial precision 8px cards, 4px inputs, 6px buttons.
+ *   - Dark Mode (SpaceX Aerospace Mission Control):
+ *       Canvas #000000 (Pure Void), Surface #0a0a0a, Elevated #121214, Ink #ffffff, Body #d8d8de,
+ *       Primary Action: SpaceX Starlight Solid White #ffffff (hover #e0e0e8) with black #000 text,
+ *       Aerospace Hairlines #26262a / #3a3a3f (1px precision), Ghost Pills, HUD Telemetry Tables,
+ *       Zero decorative shadows, brightness-stepped elevation & 1px boundary layers.
+ * ============================================================================== */
+
+:root {
+    --font-sans: 'D-DIN', -apple-system, blinkmacsystemfont, 'SF Pro Text', 'Inter', 'Segoe UI', roboto, helvetica, arial, sans-serif;
+    --font-display: 'D-DIN-Bold', 'DIN Alternate', 'Arial Narrow', -apple-system, blinkmacsystemfont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, sfmono-regular, menlo, monaco, consolas, monospace;
+
+    /* Light Theme — Renault Automotive Showroom */
+    --fb-canvas: #ffffff;
+    --fb-canvas-pure: #ffffff;
+    --fb-surface: #f7f7f7;
+    --fb-surface-elevated: #ffffff;
+    --fb-surface-muted: #f0f0f2;
+    --fb-surface-pressed: #e5e5e8;
+    --fb-frosted-bg: rgba(255, 255, 255, 0.92);
+    --fb-topbar-bg: rgba(255, 255, 255, 0.96);
+    --fb-hairline: #e5e5e5;
+    --fb-hairline-soft: #f0f0f0;
+    --fb-hairline-strong: #d0d0d5;
+    --fb-ink: #111111;
+    --fb-body: #222222;
+    --fb-body-muted: #666666;
+    --fb-muted: #888888;
+    --fb-faint: #aaaaaa;
+
+    /* Interactive Accent — Renault Sunlight Yellow */
+    --fb-accent: #ffed00;
+    --fb-accent-hover: #e6d200;
+    --fb-accent-text: #000000;
+    --fb-accent-on-dark: #ffffff;
+    --fb-accent-glow: rgba(255, 237, 0, 0.35);
+    --fb-accent-wash: rgba(255, 237, 0, 0.16);
+    --fb-cta-bg: #ffed00;
+    --fb-cta-hover: #e6d200;
+    --fb-cta-text: #000000;
+    --fb-cta-border: #ffed00;
+
+    /* Geometry & Precision */
+    --fb-cta-radius: 6px;
+    --fb-card-radius: 8px;
+    --fb-control-radius: 4px;
+    --fb-badge-radius: 4px;
+    --fb-shadow: none;
+    --fb-float-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--fb-hairline);
+    --fb-spotlight: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(255, 237, 0, 0.06) 0%, transparent 70%);
+}
+
+body[data-theme='dark'] {
+    /* Dark Theme — SpaceX Aerospace Mission Control */
+    --fb-canvas: #000000;
+    --fb-canvas-pure: #000000;
+    --fb-surface: #0a0a0a;
+    --fb-surface-elevated: #121214;
+    --fb-surface-muted: #16161a;
+    --fb-surface-pressed: #222226;
+    --fb-frosted-bg: rgba(10, 10, 10, 0.92);
+    --fb-topbar-bg: rgba(0, 0, 0, 0.96);
+    --fb-hairline: #26262a;
+    --fb-hairline-soft: #1a1a1e;
+    --fb-hairline-strong: #3a3a3f;
+    --fb-ink: #ffffff;
+    --fb-body: #d8d8de;
+    --fb-body-muted: #a0a0a8;
+    --fb-muted: #707078;
+    --fb-faint: #4e4e56;
+
+    /* Interactive Accent — SpaceX Starlight High-Contrast Solid White */
+    --fb-accent: #ffffff;
+    --fb-accent-hover: #e0e0e8;
+    --fb-accent-text: #000000;
+    --fb-accent-on-dark: #ffffff;
+    --fb-accent-glow: rgba(255, 255, 255, 0.2);
+    --fb-accent-wash: rgba(255, 255, 255, 0.1);
+    --fb-cta-bg: #ffffff;
+    --fb-cta-hover: #e0e0e8;
+    --fb-cta-text: #000000;
+    --fb-cta-border: #ffffff;
+
+    /* Geometry & Stepped Aerospace Precision */
+    --fb-cta-radius: 6px;
+    --fb-card-radius: 8px;
+    --fb-control-radius: 4px;
+    --fb-badge-radius: 9999px;
+    --fb-shadow: none;
+    --fb-float-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--fb-hairline-strong);
+    --fb-spotlight: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+}
+
+/* ==============================================================================
+ * BASE TYPOGRAPHY & CANVAS
+ * ============================================================================== */
+
+html,
+body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss03';
+    background-color: var(--fb-canvas);
+    color: var(--fb-ink);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display & Section Headings */
+h1,
+h2,
+h3,
+.display-xl,
+.display-lg {
+    font-family: var(--font-display, var(--font-sans));
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--fb-ink);
+}
+
+.console-dashboard-title h1,
+.fleetbase-dashboard-heading-title {
+    color: var(--fb-ink);
+    font-family: var(--font-display, var(--font-sans));
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+body[data-theme='dark'] h1,
+body[data-theme='dark'] h2,
+body[data-theme='dark'] h3 {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+/* Technical Eyebrows, Code, Numbers, IDs */
+.font-mono,
+.mono-eyebrow,
+.portal-section-eyebrow,
+.portal-account-eyebrow,
+.portal-dashboard-eyebrow {
+    font-family: var(--font-mono) !important;
+    font-size: 0.6875rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--fb-muted) !important;
+}
+
+/* Atmospheric Backdrop */
+.bg-mesh-halo {
+    position: relative;
+    background-color: var(--fb-canvas);
+    background-image: var(--fb-spotlight);
+}
+
+/* ==============================================================================
+ * BUTTON PRIMITIVES (Renault Sunlight Yellow / SpaceX Starlight Solid & Ghost)
+ * ============================================================================== */
+/* stylelint-disable no-descending-specificity */
+
+.btn,
+a.btn,
+.fc-button,
+.ui-full-calendar .fc-button {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease,
+        transform 120ms ease;
+    outline: none !important;
+}
+
+.btn:active:not(:disabled),
+a.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Primary Button */
+.btn.btn-primary,
+a.btn.btn-primary,
+.btn.fb-button-primary,
+button.btn-primary {
+    background-color: var(--fb-cta-bg) !important;
+    color: var(--fb-cta-text) !important;
+    border: 1px solid var(--fb-cta-border) !important;
+    border-radius: var(--fb-cta-radius) !important;
+    padding-inline: 1.25rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em;
+    box-shadow: none !important;
+}
+
+.btn.btn-primary:focus-visible,
+a.btn.btn-primary:focus-visible,
+button.btn-primary:focus-visible {
+    outline: 2px solid var(--fb-ink) !important;
+    outline-offset: 2px;
+}
+
+.btn.btn-primary:hover:not(:disabled),
+a.btn.btn-primary:hover:not(:disabled),
+.btn.fb-button-primary:hover:not(:disabled),
+button.btn-primary:hover:not(:disabled) {
+    background-color: var(--fb-cta-hover) !important;
+    border-color: var(--fb-cta-hover) !important;
+    color: var(--fb-cta-text) !important;
+    opacity: 1 !important;
+}
+
+/* Secondary & Default Buttons */
+.btn.btn-default,
+a.btn.btn-default,
+.btn.btn-secondary,
+button.btn-default {
+    background-color: var(--fb-surface-elevated) !important;
+    color: var(--fb-ink) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-control-radius);
+    box-shadow: none;
+}
+
+.btn.btn-default:hover:not(:disabled),
+a.btn.btn-default:hover:not(:disabled),
+button.btn-default:hover:not(:disabled) {
+    background-color: var(--fb-surface-pressed) !important;
+    border-color: var(--fb-hairline-strong) !important;
+    color: var(--fb-ink) !important;
+}
+
+body[data-theme='dark'] .btn.btn-default,
+body[data-theme='dark'] a.btn.btn-default,
+body[data-theme='dark'] .btn.btn-secondary,
+body[data-theme='dark'] button.btn-default {
+    background-color: var(--fb-surface) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--fb-hairline-strong) !important;
+}
+
+body[data-theme='dark'] .btn.btn-default:hover:not(:disabled),
+body[data-theme='dark'] a.btn.btn-default:hover:not(:disabled),
+body[data-theme='dark'] button.btn-default:hover:not(:disabled) {
+    background-color: var(--fb-surface-elevated) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+}
+
+/* Pill Buttons */
+.btn.btn-pill,
+a.btn.btn-pill {
+    border-radius: 9999px !important;
+}
+
+body[data-theme='dark'] .btn.btn-pill,
+body[data-theme='dark'] a.btn.btn-pill {
+    border-radius: 9999px !important;
+}
+
+.btn.btn-xs,
+a.btn.btn-xs {
+    border-radius: var(--fb-control-radius);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+}
+
+.btn.btn-sm,
+a.btn.btn-sm {
+    border-radius: var(--fb-control-radius);
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+}
+
+/* ==============================================================================
+ * FORM INPUTS & SELECTS
+ * ============================================================================== */
+/* stylelint-disable selector-class-pattern */
+
+.form-input,
+.form-select,
+.form-textarea,
+.fleetbase-console .form-input,
+.fleetbase-console .form-select,
+.fleetbase-console .form-textarea,
+.ember-power-select-trigger {
+    background-color: var(--fb-surface-elevated) !important;
+    color: var(--fb-ink) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-control-radius) !important;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    box-shadow: none !important;
+    transition:
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+body[data-theme='dark'] .form-input,
+body[data-theme='dark'] .form-select,
+body[data-theme='dark'] .form-textarea,
+body[data-theme='dark'] .fleetbase-console .form-input,
+body[data-theme='dark'] .fleetbase-console .form-select,
+body[data-theme='dark'] .fleetbase-console .form-textarea,
+body[data-theme='dark'] .ember-power-select-trigger {
+    background-color: var(--fb-surface) !important;
+    border-color: var(--fb-hairline) !important;
+    color: var(--fb-ink) !important;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: var(--fb-muted) !important;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus,
+.fleetbase-console .form-input:focus,
+.fleetbase-console .form-select:focus,
+.fleetbase-console .form-textarea:focus,
+.ember-power-select-trigger--active {
+    border-color: var(--fb-ink) !important;
+    box-shadow: 0 0 0 2px var(--fb-accent-wash) !important;
+    outline: none !important;
+}
+
+body[data-theme='dark'] .form-input:focus,
+body[data-theme='dark'] .form-select:focus,
+body[data-theme='dark'] .form-textarea:focus,
+body[data-theme='dark'] .fleetbase-console .form-input:focus,
+body[data-theme='dark'] .fleetbase-console .form-select:focus,
+body[data-theme='dark'] .fleetbase-console .form-textarea:focus {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15) !important;
+    outline: none !important;
+}
+
+/* ==============================================================================
+ * DATA TABLES & TELEMETRY LISTS
+ * ============================================================================== */
+
+.table-wrapper,
+.next-table-wrapper {
+    background-color: var(--fb-surface);
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-card-radius);
+    overflow: hidden;
+    box-shadow: none;
+}
+
+body[data-theme='dark'] .table-wrapper,
+body[data-theme='dark'] .next-table-wrapper {
+    background-color: var(--fb-surface);
+    border-color: var(--fb-hairline) !important;
+}
+
+.table-wrapper table,
+.next-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-wrapper table thead tr th,
+.next-table-wrapper table thead tr th {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fb-muted);
+    background-color: var(--fb-canvas);
+    border-bottom: 1px solid var(--fb-hairline);
+    padding: 0.6875rem 1rem;
+}
+
+body[data-theme='dark'] .table-wrapper table thead tr th,
+body[data-theme='dark'] .next-table-wrapper table thead tr th {
+    background-color: var(--fb-canvas);
+    border-bottom-color: var(--fb-hairline);
+    color: var(--fb-body-muted);
+}
+
+.table-wrapper table tbody tr td,
+.next-table-wrapper table tbody tr td {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    color: var(--fb-ink);
+    border-bottom: 1px solid var(--fb-hairline-soft);
+    padding: 0.75rem 1rem;
+    transition: background-color 120ms ease;
+}
+
+.table-wrapper table tbody tr:last-child td,
+.next-table-wrapper table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table-wrapper table tbody tr:hover td,
+.next-table-wrapper table tbody tr:hover td {
+    background-color: var(--fb-surface-muted);
+}
+
+body[data-theme='dark'] .table-wrapper table tbody tr:hover td,
+body[data-theme='dark'] .next-table-wrapper table tbody tr:hover td {
+    background-color: var(--fb-surface-elevated);
+}
+
+/* ==============================================================================
+ * SHELL: TWO-TIER HEADER, SIDEBAR & OVERLAYS
+ * ============================================================================== */
+
+.fleetbase-next-container {
+    background-color: var(--fb-canvas);
+    color: var(--fb-ink);
+}
+
+/* Tier 1: Global Topbar */
+.next-view-header {
+    background: var(--fb-topbar-bg) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    border-bottom: 1px solid var(--fb-hairline) !important;
+    box-shadow: none !important;
+    z-index: 950;
+}
+
+/* Tier 2: Sticky Section Subheader */
+.next-view-section-subheader {
+    background: var(--fb-frosted-bg) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    border-bottom: 1px solid var(--fb-hairline) !important;
+}
+
+body[data-theme='dark'] .next-view-section-subheader {
+    background-color: var(--fb-frosted-bg) !important;
+    border-bottom-color: var(--fb-hairline) !important;
+}
+
+/* Navigation Sidebar */
+.next-sidebar {
+    background-color: var(--fb-canvas) !important;
+    border-inline-end: 1px solid var(--fb-hairline) !important;
+}
+
+.next-sidebar a.next-nav-item {
+    border-radius: var(--fb-control-radius);
+    font-weight: 500;
+    color: var(--fb-body-muted);
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+body[data-theme='dark'] .next-sidebar a.next-nav-item {
+    color: var(--fb-body-muted);
+}
+
+.next-sidebar a.next-nav-item:hover {
+    background-color: var(--fb-surface) !important;
+    color: var(--fb-ink) !important;
+}
+
+body[data-theme='dark'] .next-sidebar a.next-nav-item:hover {
+    background-color: var(--fb-surface-elevated) !important;
+    color: var(--fb-ink) !important;
+}
+
+.next-sidebar a.next-nav-item.active {
+    background-color: var(--fb-surface) !important;
+    color: var(--fb-ink) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-left: 3px solid var(--fb-accent) !important;
+    box-shadow: none !important;
+    font-weight: 700;
+}
+
+body[data-theme='dark'] .next-sidebar a.next-nav-item.active {
+    background-color: var(--fb-surface-elevated) !important;
+    color: #ffffff !important;
+    border-color: var(--fb-hairline) !important;
+    border-left: 3px solid #ffffff !important;
+}
+
+/* Dropdown Menus */
+.next-dd-menu,
+.dropdown-menu-panel.ember-basic-dropdown-content {
+    background-color: var(--fb-surface-elevated) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-card-radius) !important;
+    box-shadow: var(--fb-float-shadow) !important;
+    padding: 0.375rem !important;
+}
+
+body[data-theme='dark'] .next-dd-menu,
+body[data-theme='dark'] .dropdown-menu-panel.ember-basic-dropdown-content {
+    background-color: var(--fb-surface-elevated) !important;
+    border-color: var(--fb-hairline-strong) !important;
+}
+
+.next-dd-menu button.next-dd-item,
+.next-dd-menu a.next-dd-item {
+    border-radius: var(--fb-control-radius);
+    font-size: 0.8125rem;
+    color: var(--fb-ink) !important;
+    transition: background-color 120ms ease;
+}
+
+.next-dd-menu button.next-dd-item:hover,
+.next-dd-menu a.next-dd-item:hover {
+    background-color: var(--fb-surface-muted) !important;
+}
+
+body[data-theme='dark'] .next-dd-menu button.next-dd-item:hover,
+body[data-theme='dark'] .next-dd-menu a.next-dd-item:hover {
+    background-color: var(--fb-surface-pressed) !important;
+}
+
+.next-dd-menu-seperator {
+    border-top: 1px solid var(--fb-hairline) !important;
+    margin: 0.375rem 0 !important;
+}
+
+/* Modals & Panels */
+.flb--modal-content {
+    background-color: var(--fb-surface-elevated) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-card-radius) !important;
+    box-shadow: var(--fb-float-shadow) !important;
+    overflow: hidden;
+}
+
+body[data-theme='dark'] .flb--modal-content {
+    background-color: var(--fb-surface) !important;
+    border-color: var(--fb-hairline-strong) !important;
+}
+
+.flb--modal-header {
+    border-bottom: 1px solid var(--fb-hairline);
+    padding: 1rem 1.25rem;
+}
+
+.flb--modal-title {
+    color: var(--fb-ink) !important;
+    font-family: var(--font-display, var(--font-sans));
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.flb--modal-footer {
+    border-top: 1px solid var(--fb-hairline);
+    background-color: var(--fb-canvas) !important;
+    padding: 0.75rem 1.25rem;
+}
+
+.content-panel {
+    background-color: var(--fb-surface) !important;
+    border: 1px solid var(--fb-hairline) !important;
+    border-radius: var(--fb-card-radius) !important;
+    box-shadow: none !important;
+    overflow: hidden;
+}
+
+.content-panel > .content-panel-header {
+    border-bottom: 1px solid var(--fb-hairline);
+    background-color: var(--fb-surface);
+}
+
+/* ==============================================================================
+ * DASHBOARD HEADERS & AUTH CARDS
+ * ============================================================================== */
+
+.console-dashboard-page,
+.fleetbase-dashboard-header,
+.fleetbase-dashboard-grid:not(.fleetbase-dashboard-canvas) {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    width: 100%;
+    min-height: 54px;
+    padding: 0.625rem 1.5rem;
+    border-bottom: 1px solid var(--fb-hairline);
+    background: var(--fb-frosted-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    box-shadow: none;
+    z-index: 40;
+}
+
+body[data-theme='dark'] .console-dashboard-page,
+body[data-theme='dark'] .fleetbase-dashboard-header,
+body[data-theme='dark'] .fleetbase-dashboard-grid:not(.fleetbase-dashboard-canvas) {
+    background-color: var(--fb-frosted-bg);
+    border-bottom-color: var(--fb-hairline);
+}
+
+.console-dashboard-actions {
+    justify-content: flex-end;
+}
+
+.console-dashboard-create-wrapper {
+    padding: 1.25rem 1.5rem;
+}
+
+.fb-auth-card {
+    background-color: var(--fb-surface-elevated);
+    border: 1px solid var(--fb-hairline);
+    border-radius: var(--fb-card-radius);
+    padding: 2rem 2.25rem;
+    box-shadow: var(--fb-float-shadow);
+}
+
+body[data-theme='dark'] .fb-auth-card {
+    background-color: var(--fb-surface);
+    border-color: var(--fb-hairline-strong);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.06),
+        0 24px 64px rgba(0, 0, 0, 0.95);
+}
+
+/* ==============================================================================
+ * STATUS BADGES & TELEMETRY INDICATORS
+ * ============================================================================== */
+
+.badge,
+.fb-badge {
+    border-radius: var(--fb-badge-radius) !important;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    padding: 0.25rem 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+body[data-theme='dark'] .badge,
+body[data-theme='dark'] .fb-badge {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--fb-hairline-strong) !important;
+    color: #ffffff !important;
+    border-radius: 9999px !important;
+}
+
+/* Live Telemetry Indicator Dot */
+.telemetry-dot,
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.status-dot.status-dot-active,
+.status-dot.status-dot-success {
+    background-color: #8dc572;
+    box-shadow: 0 0 8px rgba(141, 197, 114, 0.6);
+}
+
+.status-dot.status-dot-warning {
+    background-color: #ffed00;
+    box-shadow: 0 0 8px rgba(255, 237, 0, 0.6);
+}
+
+.status-dot.status-dot-danger {
+    background-color: #be6464;
+    box-shadow: 0 0 8px rgba(190, 100, 100, 0.6);
+}
+
+/* ==============================================================================
+ * SPECIFIC CONSOLE APPLICATION RULES
+ * ============================================================================== */
+
+.two-fa-enforcement-alert svg.fa-triangle-exclamation {
+    font-size: 2.25rem;
+    padding-right: 0.5rem;
+    color: rgb(202, 138, 4);
+}
+
+.btn.btn-warning-alert.btn-warning,
+body[data-theme='dark'] .btn.btn-warning-alert.btn-warning,
+body[data-theme='dark'] .two-fa-enforcement-alert button#two-fa-setup-button.btn.btn-warning {
+    background-color: rgb(202, 138, 4);
+    border-color: rgb(161, 98, 7);
+    color: rgb(254, 249, 195);
+    cursor: default;
+}
+
+.fleetbase-pagination-meta-info-wrapper.within-layout-section-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: right;
+    flex: 1;
+}
+
+.without-padding {
+    padding: 0 !important;
+}
+
+.without-padding-y {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.without-padding-x {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+body.console-admin-organizations-index-index .next-table-wrapper > table {
+    table-layout: auto;
+}
+
+.admin-organization-resource-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.admin-organization-resource-actions .admin-organization-resource-search {
+    min-width: 16rem;
+    height: 2.25rem;
+    min-height: 2.25rem;
+}
+
+@media (width >= 1024px) {
+    .admin-organization-resource-header {
+        align-items: center;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+#boot-loader {
+    position: absolute;
+    z-index: 9999999999;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: var(--fb-canvas);
+}
+
+#boot-loader > .loader-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#boot-loader > .loader-container > .loading-message {
+    margin-inline-start: 0.5rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--fb-ink);
+}
+
+@media (width <= 767px) {
+    .console-dashboard-page,
+    .fleetbase-dashboard-header,
+    .fleetbase-dashboard-grid:not(.fleetbase-dashboard-canvas) {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+    }
+
+    .console-dashboard-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .console-dashboard-create-wrapper {
+        padding: 1rem;
+    }
+}
+
+/* ==============================================================================
+ * OAUTH PROVIDER BUTTONS
+ * ============================================================================== */
+
+.oauth-provider-google,
+.oauth-provider-microsoft {
+    --oauth-bg: var(--fb-surface-elevated);
+    --oauth-bg-hover: var(--fb-surface-pressed);
+    --oauth-border: var(--fb-hairline);
+    --oauth-border-hover: var(--fb-hairline-strong);
+    --oauth-text: var(--fb-ink);
+}
+
+.oauth-provider-apple {
+    --oauth-bg: #111111;
+    --oauth-bg-hover: #222222;
+    --oauth-border: #111111;
+    --oauth-border-hover: #222222;
+    --oauth-text: #ffffff;
+}
+
+.oauth-provider-github {
+    --oauth-bg: #24292f;
+    --oauth-bg-hover: #3a4149;
+    --oauth-border: #24292f;
+    --oauth-border-hover: #3a4149;
+    --oauth-text: #ffffff;
+}
+
+body[data-theme='dark'] :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) {
+    --oauth-bg: #0a0a0a;
+    --oauth-bg-hover: #121214;
+    --oauth-border: #26262a;
+    --oauth-border-hover: #3a3a3f;
+    --oauth-text: #ffffff;
+}
+
+body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default {
+    background-color: var(--oauth-bg) !important;
+    border: 1px solid var(--oauth-border) !important;
+    color: var(--oauth-text) !important;
+    border-radius: var(--fb-cta-radius) !important;
+    font-weight: 600;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        transform 120ms ease;
+}
+
+body :is(.oauth-provider-google, .oauth-provider-microsoft, .oauth-provider-apple, .oauth-provider-github) > button.btn.btn-default:hover:not(:disabled) {
+    background-color: var(--oauth-bg-hover) !important;
+    border-color: var(--oauth-border-hover) !important;
+    color: var(--oauth-text) !important;
+}
+
+.oauth-provider-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.oauth-provider-logo svg {
+    width: 16px;
+    height: 16px;
+}
+
+body[data-theme='dark'] .oauth-provider-google .oauth-provider-logo-google {
+    background-color: #ffffff;
+    border-radius: 9999px;
+    padding: 2px;
+}
+
+body[data-theme='dark'] .oauth-provider-google .oauth-provider-logo-google svg {
+    width: 14px;
+    height: 14px;
+}
+/* stylelint-enable selector-class-pattern */
+/* stylelint-enable no-descending-specificity */

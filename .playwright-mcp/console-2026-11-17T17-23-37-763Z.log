@@ -1,0 +1,34 @@
+[     962ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4280/auth:1
+[     962ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
+[     972ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4280/auth:1
+[     972ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
+[   25908ms] [WARNING] You are using OSRM's demo server. Please note that it is **NOT SUITABLE FOR PRODUCTION USE**.
+Refer to the demo server's usage policy: https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy
+
+To change, set the serviceUrl option.
+
+Please do not report issues with this server to neither Leaflet Routing Machine or OSRM - it's for
+demo only, and will sometimes not be available, or work in unexpected ways.
+
+Please set up your own OSRM server, or use a paid service provider for production. @ webpack://__ember_auto_import__/./node_modules/.pnpm/@fleetbase+leaflet-routing-machine@3.2.17/node_modules/@fleetbase/leaflet-routing-machine/dist/@fleetbase/leaflet-routing-machine.min.js?:1
+[   47113ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   47113ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   47113ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   47113ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   47137ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   47137ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   47137ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   47137ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   55251ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:8088/int/v1/users/locale:1
+[   55267ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff2?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   55267ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   55267ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff2?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   55267ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   55267ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff2?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   55267ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   55271ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   55271ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   55271ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   55271ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1
+[   55271ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff?v=3.19 @ http://localhost:4280/customer-portal/landing:1
+[   55271ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/customer-portal/landing:1

@@ -7,7 +7,7 @@ const DEFAULT_REMOTE_LOGO_URL = 'https://flb-assets.s3.ap-southeast-1.amazonaws.
 export default class BrandSerializer extends ApplicationSerializer.extend(EmbeddedRecordsMixin) {
     /**
      * Normalize brand payload so uncustomized remote Fleetbase defaults resolve
-     * to the local console/public Bluewave Shipping assets.
+     * to the local console/public Masaar assets.
      */
     normalize(modelClass, resourceHash, prop) {
         const normalized = super.normalize(modelClass, resourceHash, prop);

@@ -1,0 +1,16 @@
+{
+    "name": "@fleetbase/console",
+    "version": "0.7.75",
+    "private": true,
+    "keywords": [
+        "ember-addon"
+    ],
+    "ember-addon": {
+        "main": "index.js"
+    },
+    "dependencies": {
+        "broccoli-funnel": "^3.0.8",
+        "broccoli-merge-trees": "^4.2.0",
+        "ember-cli-babel": "^8.2.0"
+    }
+}

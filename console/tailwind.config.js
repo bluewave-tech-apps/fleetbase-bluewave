@@ -14,17 +14,18 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-                display: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
+                sans: ['D-DIN', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                display: ['D-DIN-Bold', 'DIN Alternate', 'Arial Narrow', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'system-ui', 'sans-serif'],
                 mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
             },
             borderRadius: {
                 pill: '9999px',
-                sm: '6px',
-                md: '8px',
-                lg: '12px',
-                xl: '16px',
-                '2xl': '18px',
+                xs: '2px',
+                sm: '4px',
+                md: '6px',
+                lg: '8px',
+                xl: '12px',
+                '2xl': '16px',
             },
             gridTemplateColumns: {
                 span: ['span 1', 'span 2', 'span 3', 'span 4', 'span 5', 'span 6', 'span 7', 'span 8', 'span 9', 'span 10', 'span 11', 'span 12'],
@@ -33,7 +34,24 @@ module.exports = {
                 DEFAULT: 'transparent',
             },
             colors: {
-                ink: '#1d1d1f',
+                ink: '#111111',
+                renault: {
+                    sunlight: '#ffed00',
+                    deep: '#e6d200',
+                    ink: '#111111',
+                    charcoal: '#222222',
+                    stone: '#f7f7f7',
+                    hairline: '#e5e5e5',
+                },
+                spacex: {
+                    void: '#000000',
+                    starlight: '#ffffff',
+                    telemetry: '#0a0a0a',
+                    elevated: '#121214',
+                    hairline: '#26262a',
+                    border: '#3a3a3f',
+                    mute: '#707078',
+                },
                 apple: {
                     ink: '#1d1d1f',
                     parchment: '#f5f5f7',
@@ -65,15 +83,17 @@ module.exports = {
                     subtle: '#1a1a1a',
                 },
                 hairline: {
-                    DEFAULT: '#e0e0e0',
-                    dark: '#222222',
+                    DEFAULT: '#e5e5e5',
+                    dark: '#26262a',
                     soft: '#f0f0f0',
                 },
                 canvas: {
-                    DEFAULT: '#f5f5f7',
+                    DEFAULT: '#ffffff',
+                    surface: '#f7f7f7',
                     elevated: '#ffffff',
-                    dark: '#0f0f0f',
-                    'dark-soft': '#181818',
+                    dark: '#000000',
+                    'dark-soft': '#0a0a0a',
+                    'dark-elevated': '#121214',
                 },
                 uber: {
                     black: '#000000',

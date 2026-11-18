@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+tmp
+coverage
+design-md
+.env
+.env.local
+.env.prod

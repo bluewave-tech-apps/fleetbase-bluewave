@@ -1,0 +1,282 @@
+- generic [ref=e57]:
+  - banner [ref=e58]:
+    - generic [ref=e59]:
+      - link "Masaar مسار المنصة الذكية لإدارة التوصيل وعمليات الأساطيل" [ref=e455]:
+        - /url: javascript:;
+        - img "Masaar" [ref=e62]
+        - generic [ref=e63]:
+          - generic [ref=e64]: مسار
+          - generic [ref=e65]: المنصة الذكية لإدارة التوصيل وعمليات الأساطيل
+      - navigation [ref=e66]:
+        - link "خدمات الشحن" [ref=e456]:
+          - /url: "#services"
+        - link "الأسعار التجريبية" [ref=e457]:
+          - /url: "#calculator"
+        - link "مناطق التغطية" [ref=e458]:
+          - /url: "#coverage"
+        - link "شركاؤنا" [ref=e459]:
+          - /url: "#partners"
+        - link "آراء العملاء" [ref=e460]:
+          - /url: "#testimonials"
+      - generic [ref=e72]:
+        - button "English" [active] [ref=e461] [cursor=pointer]
+        - button "تسجيل الدخول" [ref=e462] [cursor=pointer]
+        - button "إنشاء حساب" [ref=e463] [cursor=pointer]
+  - generic [ref=e81]:
+    - generic [ref=e82]: محرك الخدمات اللوجستية والشحن الذكي في مصر وشمال إفريقيا
+    - 'heading "مسار: عمليات التوصيل والخدمات اللوجستية بدقة واحترافية" [level=1] [ref=e464]'
+    - paragraph [ref=e87]: تمكين الشركات، المطاعم، ومنصات التجارة الإلكترونية بأسطول متكامل للتوصيل الفوري وتتبع الشحنات في القاهرة الكبرى والإسكندرية وكافة المحافظات.
+    - generic [ref=e88]:
+      - button "ابدأ الشحن مع مسار" [ref=e465] [cursor=pointer]
+      - button "احسب تكلفة شحنتك فوراً" [ref=e467] [cursor=pointer]
+    - generic [ref=e97]:
+      - generic [ref=e98]:
+        - generic [ref=e102]: Pillar 01
+        - heading "أمان معتمد" [level=3] [ref=e468]
+        - paragraph [ref=e104]: شحنات مؤمنة بالكامل مع إثبات تسليم إلكتروني فوري ورمز تحقق آمن
+      - generic [ref=e105]:
+        - generic [ref=e109]: Pillar 02
+        - heading "سرعة قياسية" [level=3] [ref=e469]
+        - paragraph [ref=e111]: متوسط استلام من السائقين في 18 دقيقة مع توجيه ذكي للمسارات
+      - generic [ref=e112]:
+        - generic [ref=e116]: Pillar 03
+        - heading "جودة فائقة" [level=3] [ref=e470]
+        - paragraph [ref=e118]: التزام بسلسلة التبريد وحاويات حرارية مخصصة وعناية فائقة بالشحنات
+    - generic [ref=e119]:
+      - generic [ref=e120]:
+        - generic [ref=e121]: 99.8%
+        - generic [ref=e122]: التزام بالمواعيد
+      - generic [ref=e123]:
+        - generic [ref=e124]: +15 مليون
+        - generic [ref=e125]: شحنة مكتملة بنجاح
+      - generic [ref=e126]:
+        - generic [ref=e127]: < 18 دقيقة
+        - generic [ref=e128]: متوسط وقت الاستلام
+      - generic [ref=e129]:
+        - generic [ref=e130]: 4.9/5
+        - generic [ref=e131]: تقييم رضا العملاء
+  - generic [ref=e133]:
+    - generic [ref=e134]:
+      - text: Fleet Capabilities
+      - heading "خدمات أسطول مصممة لكل أحجام وأوزان الشحنات" [level=2] [ref=e471]
+      - paragraph [ref=e136]: من وجبة طعام واحدة إلى حمولات الباليتات والشركات، يخصص مسار المركبة الأنسب لتحقيق أقصى سرعة وأفضل تكلفة.
+    - generic [ref=e137]:
+      - generic [ref=e138]:
+        - generic [ref=e139]:
+          - generic [ref=e140]: فوري 15-35 دقيقة
+          - heading "توصيل الأطعمة والمقاضي السريعة" [level=3] [ref=e472]
+          - generic [ref=e146]: دراجات نارية وسيارات صغيرة
+          - paragraph [ref=e147]: صناديق حرارية معزولة، تتبع مباشر لدرجة الحرارة، واستجابة فورية للمطاعم، المطابخ السحابية، وسلاسل السوبرماركت.
+        - button "ابدأ الشحن مع مسار" [ref=e473] [cursor=pointer]
+      - generic [ref=e152]:
+        - generic [ref=e153]:
+          - generic [ref=e154]: نفس اليوم / اليوم التالي
+          - heading "الطرود والشحن السريع للتجارة الإلكترونية" [level=3] [ref=e475]
+          - generic [ref=e160]: سيارات سيدان وفانات خفيفة
+          - paragraph [ref=e161]: توصيل من الباب إلى الباب، تسوية فورية للدفع عند الاستلام (COD)، تأكيد التسليم برمز OTP، وإدارة المرتجعات في نفس اليوم.
+        - button "ابدأ الشحن مع مسار" [ref=e476] [cursor=pointer]
+      - generic [ref=e166]:
+        - generic [ref=e167]:
+          - generic [ref=e168]: نقل ثقيل ومجدول
+          - heading "البضائع الثقيلة والأثاث والمعدات" [level=3] [ref=e478]
+          - generic [ref=e174]: شاحنات فان مقفلة وجامبو 2.5 طن
+          - paragraph [ref=e175]: شحن الأثاث، الأجهزة الكهربائية، البضائع التجارية، والباليتات مع طواقم تحميل متخصصة ومعدات رفع هيدروليكية.
+        - button "ابدأ الشحن مع مسار" [ref=e479] [cursor=pointer]
+      - generic [ref=e180]:
+        - generic [ref=e181]:
+          - generic [ref=e182]: توزيع دوري وجدولة
+          - heading "التوصيل المجدول والموزع آلياً" [level=3] [ref=e481]
+          - generic [ref=e188]: كافة فئات المركبات
+          - paragraph [ref=e189]: أتمتة خطوط التوزيع اليومية والأسبوعية مع ترتيب نقاط التوقف وفق أذكى خوارزميات المسارات وإشعارات للعملاء.
+        - button "ابدأ الشحن مع مسار" [ref=e482] [cursor=pointer]
+  - generic [ref=e195]:
+    - generic [ref=e196]:
+      - text: Live Demo Fare Estimator
+      - heading "حاسبة تكلفة التوصيل الفورية" [level=2] [ref=e484]
+      - paragraph [ref=e198]: اختر فئة المركبة، حدد المسافة بالكيلومتر، واطلع على التكلفة التقديرية الحية بالجنيه المصري (EGP).
+    - generic [ref=e199]:
+      - generic [ref=e200]:
+        - generic [ref=e201]:
+          - generic [ref=e202]: 1. اختر نوع المركبة المناسبة
+          - generic [ref=e203]:
+            - button "دراجة نارية ≤ 15 kg" [ref=e485] [cursor=pointer]:
+              - generic [ref=e207]: دراجة نارية
+              - generic [ref=e208]: ≤ 15 kg
+            - button "سيارة سيدان ≤ 100 kg" [ref=e486] [cursor=pointer]:
+              - generic [ref=e212]: سيارة سيدان
+              - generic [ref=e213]: ≤ 100 kg
+            - button "فان بضائع ≤ 500 kg" [ref=e487] [cursor=pointer]:
+              - generic [ref=e217]: فان بضائع
+              - generic [ref=e218]: ≤ 500 kg
+            - button "شاحنة نقل ≤ 2,500 kg" [ref=e488] [cursor=pointer]:
+              - generic [ref=e222]: شاحنة نقل
+              - generic [ref=e223]: ≤ 2,500 kg
+        - generic [ref=e224]:
+          - generic [ref=e225]:
+            - generic [ref=e226]: 2. مسافة التوصيل
+            - generic [ref=e227]: 12 km
+          - slider [ref=e228] [cursor=pointer]: "12"
+          - generic [ref=e229]:
+            - generic [ref=e230]: 1 km
+            - generic [ref=e231]: 20 km
+            - generic [ref=e232]: 40 km
+            - generic [ref=e233]: 60 km
+            - generic [ref=e234]: 80 km
+        - generic [ref=e235]:
+          - generic [ref=e236]: 3. أولوية وسرعة التوصيل
+          - generic [ref=e237]:
+            - button "توصيل فوري مستعجل (أولوية قصوى) 1.0x" [ref=e489] [cursor=pointer]:
+              - generic [ref=e239]: توصيل فوري مستعجل (أولوية قصوى)
+              - generic [ref=e243]: 1.0x
+            - button "توصيل مجدول (خصم 10% ذكي) -10%" [ref=e490] [cursor=pointer]:
+              - generic [ref=e245]: توصيل مجدول (خصم 10% ذكي)
+              - generic [ref=e249]: "-10%"
+      - generic [ref=e250]:
+        - generic [ref=e252]:
+          - generic [ref=e253]: تفاصيل التسعير التقديري
+          - heading "دراجة نارية سريعة" [level=3] [ref=e491]
+        - generic [ref=e258]:
+          - generic [ref=e259]:
+            - generic [ref=e260]: أجرة البداية الأساسية
+            - generic [ref=e261]: 25 EGP
+          - generic [ref=e262]:
+            - generic [ref=e263]: تكلفة المسافة (12 km × 3.5 EGP)
+            - generic [ref=e264]: 42 EGP
+          - generic [ref=e265]:
+            - generic [ref=e266]: الوقت المقدر للوصول
+            - generic [ref=e267]: 37 دقيقة
+          - generic [ref=e271]:
+            - generic [ref=e272]: الحمولة القصوى
+            - generic [ref=e273]: 15 kg
+        - generic [ref=e274]:
+          - generic [ref=e275]: "الاستخدام الأنسب:"
+          - text: وجبات ساخنة، أدوية، مستندات عاجلة وطرود صغيرة
+        - generic [ref=e276]:
+          - generic [ref=e277]:
+            - generic [ref=e278]: إجمالي التكلفة التقديرية
+            - generic [ref=e279]: توصيل فوري قياسي
+          - generic [ref=e280]:
+            - generic [ref=e281]: "67"
+            - text: EGP
+        - button "احجز هذه الشحنة عبر بوابة العملاء" [ref=e492] [cursor=pointer]
+  - generic [ref=e287]:
+    - generic [ref=e288]:
+      - text: Operating Network
+      - heading "تغطية لوجستية واسعة في مصر وشمال إفريقيا" [level=2] [ref=e494]
+      - paragraph [ref=e290]: شبكة متطورة تربط العواصم الكبرى، المناطق الصناعية بالدلتا، وموانئ ومحاور التجارة الساحلية.
+    - generic [ref=e291]:
+      - generic [ref=e292]:
+        - heading "القاهرة الكبرى والجيزة" [level=3] [ref=e495]
+        - paragraph [ref=e297]: تغطية كاملة للقاهرة الجديدة، 6 أكتوبر، المعادي، مدينة نصر، مصر الجديدة، وسط البلد، والشيخ زايد مع مراكز تشغيل 24/7.
+      - generic [ref=e298]:
+        - heading "الإسكندرية والساحل الشمالي" [level=3] [ref=e496]
+        - paragraph [ref=e303]: خدمات شاملة لأحياء الإسكندرية مع محاور لوجستية موسمية سريعة لخدمة الساحل الشمالي وبرج العرب الصناعية.
+      - generic [ref=e304]:
+        - heading "محافظات الدلتا" [level=3] [ref=e497]
+        - paragraph [ref=e309]: طنطا، المنصورة، الزقازيق، ودمنهور لربط الأسواق التجارية وسلاسل التوريد الصناعية والزراعية بأعلى كفاءة.
+      - generic [ref=e310]:
+        - heading "إقليم قناة السويس" [level=3] [ref=e498]
+        - paragraph [ref=e315]: بورسعيد، الإسماعيلية، والسويس مع محطات شحن وتبادل سريعة لدعم حركة الموانئ والشحن الإقليمي.
+  - generic [ref=e317]:
+    - generic [ref=e318]:
+      - text: Ecosystem & Integrations
+      - heading "شريك موثوق لرواد التكنولوجيا واللوجستيات" [level=2] [ref=e499]
+      - paragraph [ref=e320]: تعتمد كبرى المنصات الرقمية، المطابخ السحابية، وشبكات الدفع الإلكتروني على بنية أسطول مسار المتطورة.
+    - generic [ref=e321]:
+      - generic [ref=e322]:
+        - generic [ref=e323]: SP
+        - generic [ref=e324]: SwiftPay
+        - generic [ref=e325]: Digital COD & Gateway
+      - generic [ref=e326]:
+        - generic [ref=e327]: CK
+        - generic [ref=e328]: CloudKitchens
+        - generic [ref=e329]: Food Brands Network
+      - generic [ref=e330]:
+        - generic [ref=e331]: DW
+        - generic [ref=e332]: Delta Warehousing
+        - generic [ref=e333]: Fulfillment Hubs
+      - generic [ref=e334]:
+        - generic [ref=e335]: NF
+        - generic [ref=e336]: Nile Freight
+        - generic [ref=e337]: Heavy Cargo Lines
+      - generic [ref=e338]:
+        - generic [ref=e339]: AX
+        - generic [ref=e340]: Apex Logistics
+        - generic [ref=e341]: Cold Chain Systems
+  - generic [ref=e343]:
+    - generic [ref=e344]:
+      - text: Partner Testimonials
+      - heading "تجارب شركائنا في النجاح" [level=2] [ref=e500]
+      - paragraph [ref=e346]: نتائج تشغيلية حقيقية حققتها الشركات بعد اعتماد منظومة مسار اللوجستية.
+    - generic [ref=e347]:
+      - generic [ref=e348]:
+        - paragraph [ref=e361]: "\"خفض مسار متوسط وقت توصيل وجباتنا من 48 دقيقة إلى أقل من 26 دقيقة عبر القاهرة، وارتفع تقييم رضا عملائنا إلى 4.9 نجوم.\""
+        - generic [ref=e362]:
+          - generic [ref=e363]: AM
+          - generic [ref=e364]:
+            - generic [ref=e365]: أحمد منصور
+            - generic [ref=e366]: مدير العمليات، كلاود كيتشنز مصر
+      - generic [ref=e367]:
+        - paragraph [ref=e380]: "\"كانت تسوية مبالغ الدفع عند الاستلام تستغرق أياماً. مع بوابة مسار والتحصيل الإلكتروني الآلي، أصبحت التسويات المالية فورية.\""
+        - generic [ref=e381]:
+          - generic [ref=e382]: NG
+          - generic [ref=e383]:
+            - generic [ref=e384]: نوران الغمري
+            - generic [ref=e385]: رئيسة اللوجستيات، شبكة تجار سويفت باي
+      - generic [ref=e386]:
+        - paragraph [ref=e399]: "\"أسطول الشاحنات الثقيلة والفانات لدى مسار ساعدنا على توصيل الأثاث والأجهزة دون تسجيل أي تقرير تلف لستة أشهر متتالية.\""
+        - generic [ref=e400]:
+          - generic [ref=e401]: KZ
+          - generic [ref=e402]:
+            - generic [ref=e403]: كريم زكي
+            - generic [ref=e404]: مدير سلاسل الإمداد، نايل فريت للأنظمة اللوجستية
+  - generic [ref=e407]:
+    - img "Masaar" [ref=e409]
+    - heading "هل أنت جاهز لتطوير عمليات التوصيل والشحن؟" [level=2] [ref=e501]
+    - paragraph [ref=e411]: انضم إلى آلاف العملاء والشركات المميزة على منصة مسار. أنشئ حسابك في أقل من دقيقتين وأرسل أول شحنة اليوم.
+    - generic [ref=e412]:
+      - button "إنشاء حساب عميل مجاناً" [ref=e502] [cursor=pointer]
+      - button "تسجيل الدخول إلى حسابك" [ref=e503] [cursor=pointer]
+  - contentinfo [ref=e415]:
+    - generic [ref=e416]:
+      - generic [ref=e417]:
+        - generic [ref=e418]:
+          - generic [ref=e419]:
+            - img "Masaar" [ref=e421]
+            - generic [ref=e422]: مسار
+          - paragraph [ref=e423]: مسار هي المنصة اللوجستية الحديثة لتمكين الشركات وأصحاب الأعمال من إدارة عمليات الشحن والتوصيل بأعلى كفاءة وذكاء.
+          - generic [ref=e424]:
+            - generic [ref=e425]: Cairo, Egypt
+            - generic [ref=e426]: •
+            - generic [ref=e427]: 19820 Hotline
+        - generic [ref=e428]:
+          - generic [ref=e429]: روابط سريعة
+          - list [ref=e430]:
+            - listitem [ref=e431]:
+              - link "خدمات الشحن" [ref=e504]:
+                - /url: "#services"
+            - listitem [ref=e433]:
+              - link "الأسعار التجريبية" [ref=e505]:
+                - /url: "#calculator"
+            - listitem [ref=e435]:
+              - link "مناطق التغطية" [ref=e506]:
+                - /url: "#coverage"
+            - listitem [ref=e437]:
+              - link "شركاؤنا" [ref=e507]:
+                - /url: "#partners"
+        - generic [ref=e439]:
+          - generic [ref=e440]: الاتصال وإدارة العمليات
+          - list [ref=e441]:
+            - listitem [ref=e442]:
+              - button "تسجيل الدخول" [ref=e508] [cursor=pointer]
+            - listitem [ref=e444]:
+              - button "إنشاء حساب" [ref=e509] [cursor=pointer]
+            - listitem [ref=e446]: operations@masaar.app
+      - generic [ref=e447]:
+        - generic [ref=e448]: © 2026 مسار. جميع الحقوق محفوظة. مشغل بواسطة محرك مسار للتوصيل.
+        - generic [ref=e449]:
+          - generic [ref=e450]: Safe
+          - generic [ref=e451]: •
+          - generic [ref=e452]: Speed
+          - generic [ref=e453]: •
+          - generic [ref=e454]: Quality

@@ -4,11 +4,14 @@ import { action } from '@ember/object';
 import { debug } from '@ember/debug';
 import { task } from 'ember-concurrency';
 
-const ALLOWED_LOCALES = ['en-us', 'ar-ae'];
+export const ALLOWED_LOCALES = ['ar-ae', 'en-us'];
+export const DEFAULT_LOCALE = 'ar-ae';
+export const LOCALE_STORAGE_KEY = 'masaar:locale';
 
 export default class LanguageService extends Service {
     @service intl;
     @service fetch;
+    @service session;
     @tracked locales = [];
     @tracked countries = [];
     @tracked currentLocale;
@@ -41,15 +44,41 @@ export default class LanguageService extends Service {
             this.locales = [...ALLOWED_LOCALES];
         }
 
-        this.currentLocale = (this.intl.primaryLocale || 'en-us').toLowerCase();
+        this.currentLocale = (this.getStoredLocale() || this.intl.primaryLocale || DEFAULT_LOCALE).toLowerCase();
         this.updateDocumentDirection(this.currentLocale);
         this.loadAvailableCountries.perform();
 
         // Check for locale change
         this.intl.onLocaleChanged(() => {
-            this.currentLocale = (this.intl.primaryLocale || 'en-us').toLowerCase();
+            this.currentLocale = (this.intl.primaryLocale || DEFAULT_LOCALE).toLowerCase();
             this.updateDocumentDirection(this.currentLocale);
         });
+    }
+
+    getStoredLocale() {
+        if (typeof window === 'undefined' || !window.localStorage) {
+            return null;
+        }
+
+        try {
+            const raw = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+            const normalized = raw ? String(raw).trim().toLowerCase() : null;
+            return normalized && ALLOWED_LOCALES.includes(normalized) ? normalized : null;
+        } catch {
+            return null;
+        }
+    }
+
+    persistLocale(locale) {
+        if (typeof window === 'undefined' || !window.localStorage || !locale) {
+            return;
+        }
+
+        try {
+            window.localStorage.setItem(LOCALE_STORAGE_KEY, String(locale).toLowerCase());
+        } catch {
+            // Ignore storage errors (private browsing / disabled storage).
+        }
     }
 
     updateDocumentDirection(locale = this.currentLocale) {
@@ -76,12 +105,20 @@ export default class LanguageService extends Service {
         }
     }
 
-    @action changeLocale(selectedLocale) {
-        const normalized = (selectedLocale || 'en-us').toLowerCase();
+    @action setPageLocale(selectedLocale) {
+        const normalized = (selectedLocale || DEFAULT_LOCALE).toLowerCase();
         this.currentLocale = normalized;
         this.intl.setLocale([normalized]);
         this.updateDocumentDirection(normalized);
-        this.saveUserLocale.perform(normalized);
+        this.persistLocale(normalized);
+    }
+
+    @action changeLocale(selectedLocale) {
+        const normalized = (selectedLocale || DEFAULT_LOCALE).toLowerCase();
+        this.setPageLocale(normalized);
+        if (!this.session || this.session.isAuthenticated === true) {
+            this.saveUserLocale.perform(normalized);
+        }
     }
 
     @task *loadAvailableCountries() {

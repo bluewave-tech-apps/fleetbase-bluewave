@@ -1,0 +1,78 @@
+# ==============================================================================
+# FLEETBASE CUSTOMER PORTAL - PRODUCTION DOCKER COMPOSE OVERLAY
+# ==============================================================================
+# Usage (behind external reverse proxy / host Nginx):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up -d --build
+# Usage (with bundled Caddy TLS reverse proxy):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --profile proxy --env-file .env.prod up -d --build
+# ==============================================================================
+services:
+  customer-portal:
+    restart: always
+    build:
+      context: ..
+      dockerfile: customer-portal/Dockerfile
+      args:
+        ENVIRONMENT: production
+        API_HOST: ${API_HOST:-https://api.${DOMAIN:-yourdomain.com}}
+        API_NAMESPACE: ${API_NAMESPACE:-int/v1}
+        SOCKETCLUSTER_HOST: ${SOCKETCLUSTER_HOST:-socket.${DOMAIN:-yourdomain.com}}
+        SOCKETCLUSTER_PORT: ${SOCKETCLUSTER_PORT:-443}
+        SOCKETCLUSTER_PATH: ${SOCKETCLUSTER_PATH:-/socketcluster/}
+        SOCKETCLUSTER_SECURE: ${SOCKETCLUSTER_SECURE:-true}
+        OSRM_HOST: ${OSRM_HOST:-https://router.project-osrm.org}
+        STRIPE_KEY: ${STRIPE_KEY:-}
+        PORTAL_COMPANY_SLUG: ${PORTAL_COMPANY_SLUG:-}
+        CONSOLE_URL: ${CONSOLE_URL:-https://${DOMAIN:-yourdomain.com}}
+        DISABLE_RUNTIME_CONFIG: ${DISABLE_RUNTIME_CONFIG:-false}
+        DISABLE_FLEETBASE_ATTRIBUTION: ${DISABLE_FLEETBASE_ATTRIBUTION:-false}
+    environment:
+      API_HOST: ${API_HOST:-https://api.${DOMAIN:-yourdomain.com}}
+      API_NAMESPACE: ${API_NAMESPACE:-int/v1}
+      SOCKETCLUSTER_HOST: ${SOCKETCLUSTER_HOST:-socket.${DOMAIN:-yourdomain.com}}
+      SOCKETCLUSTER_PORT: ${SOCKETCLUSTER_PORT:-443}
+      SOCKETCLUSTER_PATH: ${SOCKETCLUSTER_PATH:-/socketcluster/}
+      SOCKETCLUSTER_SECURE: ${SOCKETCLUSTER_SECURE:-true}
+      OSRM_HOST: ${OSRM_HOST:-https://router.project-osrm.org}
+      STRIPE_KEY: ${STRIPE_KEY:-}
+      PORTAL_COMPANY_SLUG: ${PORTAL_COMPANY_SLUG:-}
+      CONSOLE_URL: ${CONSOLE_URL:-https://${DOMAIN:-yourdomain.com}}
+      DISABLE_RUNTIME_CONFIG: ${DISABLE_RUNTIME_CONFIG:-false}
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  caddy-proxy:
+    image: caddy:2-alpine
+    profiles: ["proxy"]
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:-yourdomain.com}
+      PORTAL_SUBDOMAIN: ${PORTAL_SUBDOMAIN:-portal}
+      ACME_EMAIL: ${ACME_EMAIL:-ops@yourdomain.com}
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      customer-portal:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    networks:
+      - default
+      - fleetbase
+
+volumes:
+  caddy_data:
+  caddy_config:

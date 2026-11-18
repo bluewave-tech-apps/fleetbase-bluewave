@@ -1,0 +1,8 @@
+[     665ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff2?v=3.19 @ http://localhost:4280/auth:1
+[     665ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
+[     665ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4280/auth:1
+[     665ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
+[     669ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4280/auth:1
+[     669ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
+[     669ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff?v=3.19 @ http://localhost:4280/auth:1
+[     669ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
