@@ -14,12 +14,16 @@ export default class BrandSerializer extends ApplicationSerializer.extend(Embedd
         const attrs = normalized?.data?.attributes;
 
         if (attrs) {
-            if (!attrs.icon_uuid && (!attrs.icon_url || attrs.icon_url === DEFAULT_REMOTE_ICON_URL)) {
-                attrs.icon_url = '/images/icon.png';
+            if (!attrs.icon_uuid && (!attrs.icon_url || attrs.icon_url === DEFAULT_REMOTE_ICON_URL || attrs.icon_url.includes('icon.png'))) {
+                attrs.icon_url = '/images/fleetbase-logo-svg.svg';
             }
 
             if (!attrs.logo_uuid && (!attrs.logo_url || attrs.logo_url === DEFAULT_REMOTE_LOGO_URL)) {
                 attrs.logo_url = '/images/fleetbase-logo-svg.svg';
+            }
+
+            if (!attrs.name || attrs.name === 'Fleetbase') {
+                attrs.name = 'Masaar';
             }
         }
 

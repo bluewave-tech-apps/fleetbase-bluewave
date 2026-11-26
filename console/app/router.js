@@ -126,14 +126,19 @@ Router.map(function () {
             path: 'iam'
         });
 
-        this.mount('@fleetbase/ledger-engine', {
-            as: 'ledger',
-            path: 'ledger'
+        this.mount('@fleetbase/pallet-engine', {
+            as: 'pallet',
+            path: 'pallet'
         });
 
         this.mount('@fleetbase/registry-bridge-engine', {
             as: 'extensions',
             path: 'extensions'
+        });
+
+        this.mount('@fleetbase/ledger-engine', {
+            as: 'ledger',
+            path: 'ledger'
         });
 
         this.mount('@fleetbase/storefront-engine', {
@@ -149,11 +154,6 @@ Router.map(function () {
         this.mount('@fleetbase/vroom-engine', {
             as: 'vroom',
             path: 'vroom'
-        });
-
-        this.mount('@fleetbase/pallet-engine', {
-            as: 'pallet',
-            path: 'pallet'
         });
     });
 

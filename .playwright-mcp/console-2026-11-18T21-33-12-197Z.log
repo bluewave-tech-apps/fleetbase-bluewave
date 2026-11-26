@@ -1,11 +1,11 @@
-[     599ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4280/auth:1
-[     599ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
-[     603ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4280/auth:1
-[     603ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
-[   37414ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff2?v=3.19 @ http://localhost:4280/auth:1
-[   37414ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
-[   37421ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff?v=3.19 @ http://localhost:4280/auth:1
-[   37421ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/auth:1
+[     599ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4380/auth:1
+[     599ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/auth:1
+[     603ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4380/auth:1
+[     603ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/auth:1
+[   37414ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff2?v=3.19 @ http://localhost:4380/auth:1
+[   37414ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/auth:1
+[   37421ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-SemiBold.woff?v=3.19 @ http://localhost:4380/auth:1
+[   37421ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/auth:1
 [   37422ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:8088/int/v1/users/locale:1
 [   59997ms] [WARNING] You are using OSRM's demo server. Please note that it is **NOT SUITABLE FOR PRODUCTION USE**.
 Refer to the demo server's usage policy: https://github.com/Project-OSRM/osrm-backend/wiki/Api-usage-policy

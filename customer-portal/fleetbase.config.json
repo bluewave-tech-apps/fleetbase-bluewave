@@ -8,5 +8,5 @@
     "OSRM_HOST": "https://router.project-osrm.org",
     "STRIPE_KEY": "",
     "PORTAL_COMPANY_SLUG": "",
-    "CONSOLE_URL": "http://localhost:4280"
+    "CONSOLE_URL": "http://localhost:4380"
 }

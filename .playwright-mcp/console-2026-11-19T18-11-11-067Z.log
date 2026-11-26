@@ -1,0 +1,7 @@
+[   34687ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:4200/assets/vendor.js:1
+[   34688ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:4200/assets/chunk.app.f690a23c8223e1397e0e.js:1
+[   34688ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:4200/assets/chunk.vendors-node_modules_pnpm_fleetbase_leaflet-routing-machine_3_2_17_node_modules_fleetbase_lea-a8c5b1.15582fed7f139120b8f6.js:1
+[   34688ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:4200/assets/chunk.tmp_broccoli-45Lnx99ob0g7li_cache-1779-webpack_bundler_ember_auto_import_webpack_app_cjs-tmp_-55e575.c9d92dce40c5421cf1fe.js:1
+[   35224ms] ReferenceError: define is not defined
+    at http://localhost:4200/assets/@fleetbase/console.js:5:2
+[   47011ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://localhost:4200/favicon/site.webmanifest:1

@@ -1,5 +1,5 @@
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';
-@import 'inter-ui/inter.css';
+/* Inter font is loaded via Google Fonts CDN in index.html to avoid legacy OTS font parsing errors */
 @import 'console.css';

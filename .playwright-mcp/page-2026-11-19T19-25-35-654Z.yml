@@ -1,0 +1,28 @@
+- generic [ref=e2]:
+  - button [ref=e5]:
+    - generic [ref=e6] [cursor=pointer]
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - link [ref=e12]:
+          - /url: /
+          - img "Fleetbase" [ref=e13]
+        - heading "Sign in to your account" [level=2] [ref=e14]
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - generic [ref=e17]:
+            - generic [ref=e18]: Email address
+            - textbox "Email address" [ref=e19]
+          - generic [ref=e20]:
+            - generic [ref=e21]: Password
+            - textbox "Password" [ref=e22]
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - checkbox "Remember me" [ref=e25]
+            - generic [ref=e26]: Remember me
+          - link "Forgot your password?" [ref=e28]:
+            - /url: javascript:;
+        - generic [ref=e29]:
+          - button "Sign in" [ref=e31] [cursor=pointer]
+          - button "Create Customer Account" [ref=e37] [cursor=pointer]
+    - button "Back to Console" [ref=e44] [cursor=pointer]

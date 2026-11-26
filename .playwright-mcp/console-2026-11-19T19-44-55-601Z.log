@@ -1,0 +1,5 @@
+[     190ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[   34486ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[   84264ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[   99273ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[   99362ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1

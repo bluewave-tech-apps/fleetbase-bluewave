@@ -76,7 +76,7 @@ export default class ConsoleAdminBrandingController extends Controller {
      */
     @action unsetIcon() {
         this.unset(['icon_uuid', 'icon_url']);
-        this.model.set('icon_url', '/images/icon.png');
+        this.model.set('icon_url', '/images/fleetbase-logo-svg.svg');
     }
 
     /**
@@ -112,7 +112,7 @@ export default class ConsoleAdminBrandingController extends Controller {
 
                 // if icon url is null
                 if (this.model.icon_url === null) {
-                    this.model.set('icon_url', '/images/icon.png');
+                    this.model.set('icon_url', '/images/fleetbase-logo-svg.svg');
                 }
             })
             .finally(() => {

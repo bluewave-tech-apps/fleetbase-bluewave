@@ -1,10 +1,10 @@
-[    1372ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff2?v=3.19 @ http://localhost:4280/onboard:1
-[    1372ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/onboard:1
-[    1373ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4280/onboard:1
-[    1373ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/onboard:1
-[    1378ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff?v=3.19 @ http://localhost:4280/onboard:1
-[    1378ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/onboard:1
-[    1380ms] [WARNING] Failed to decode downloaded font: http://localhost:4280/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4280/onboard:1
-[    1380ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4280/onboard:1
-[    1413ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:4280/onboard:1
-[    1413ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:4280/onboard:1
+[    1372ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff2?v=3.19 @ http://localhost:4380/onboard:1
+[    1372ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/onboard:1
+[    1373ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19 @ http://localhost:4380/onboard:1
+[    1373ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/onboard:1
+[    1378ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Medium.woff?v=3.19 @ http://localhost:4380/onboard:1
+[    1378ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/onboard:1
+[    1380ms] [WARNING] Failed to decode downloaded font: http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19 @ http://localhost:4380/onboard:1
+[    1380ms] [WARNING] OTS parsing error: invalid sfntVersion: 1008813135 @ http://localhost:4380/onboard:1
+[    1413ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:4380/onboard:1
+[    1413ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "new-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:4380/onboard:1

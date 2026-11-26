@@ -1,0 +1,282 @@
+- generic [ref=f15e2]:
+  - banner [ref=f15e3]:
+    - generic [ref=f15e4]:
+      - link "Masaar Masaar Intelligent Delivery & Fleet Operations" [ref=f15e5]:
+        - /url: javascript:;
+        - img "Masaar" [ref=f15e7]
+        - generic [ref=f15e8]:
+          - generic [ref=f15e9]: Masaar
+          - generic [ref=f15e10]: Intelligent Delivery & Fleet Operations
+      - navigation [ref=f15e11]:
+        - link "Shipping Services" [ref=f15e12]:
+          - /url: "#services"
+        - link "Demo Pricing" [ref=f15e13]:
+          - /url: "#calculator"
+        - link "Coverage Area" [ref=f15e14]:
+          - /url: "#coverage"
+        - link "Partners" [ref=f15e15]:
+          - /url: "#partners"
+        - link "Testimonials" [ref=f15e16]:
+          - /url: "#testimonials"
+      - generic [ref=f15e17]:
+        - button "العربية" [ref=f15e18] [cursor=pointer]
+        - button "Sign In" [ref=f15e22] [cursor=pointer]
+        - button "Create Account" [ref=f15e23] [cursor=pointer]
+  - generic [ref=f15e26]:
+    - generic [ref=f15e27]: Next-Gen Logistics Engine in Egypt & North Africa
+    - 'heading "Masaar: Delivery & Logistics Engineered for Precision" [level=1] [ref=f15e30]'
+    - paragraph [ref=f15e32]: Empowering businesses, restaurants, and enterprise e-commerce with real-time dispatch, multi-vehicle routing, and live tracking across Egypt.
+    - generic [ref=f15e33]:
+      - button "Start Shipping With Masaar" [ref=f15e34] [cursor=pointer]
+      - button "Calculate Instant Fare" [ref=f15e38] [cursor=pointer]
+    - generic [ref=f15e42]:
+      - generic [ref=f15e43]:
+        - generic [ref=f15e47]: Pillar 01
+        - heading "Safe" [level=3] [ref=f15e48]
+        - paragraph [ref=f15e49]: 100% Insured deliveries with digital tamper-evident proof of delivery (POD)
+      - generic [ref=f15e50]:
+        - generic [ref=f15e54]: Pillar 02
+        - heading "Speed" [level=3] [ref=f15e55]
+        - paragraph [ref=f15e56]: Average 18-minute express driver pickup and intelligent batch routing
+      - generic [ref=f15e57]:
+        - generic [ref=f15e61]: Pillar 03
+        - heading "Quality" [level=3] [ref=f15e62]
+        - paragraph [ref=f15e63]: Cold-chain food compliance, temperature control, and white-glove handling
+    - generic [ref=f15e64]:
+      - generic [ref=f15e65]:
+        - generic [ref=f15e66]: 99.8%
+        - generic [ref=f15e67]: On-Time Fulfillment
+      - generic [ref=f15e68]:
+        - generic [ref=f15e69]: 15M+
+        - generic [ref=f15e70]: Deliveries Completed
+      - generic [ref=f15e71]:
+        - generic [ref=f15e72]: < 18m
+        - generic [ref=f15e73]: Average Express Pickup
+      - generic [ref=f15e74]:
+        - generic [ref=f15e75]: 4.9/5
+        - generic [ref=f15e76]: Customer Rating
+  - generic [ref=f15e78]:
+    - generic [ref=f15e79]:
+      - text: Fleet Capabilities
+      - heading "Tailored Fleet Services for Every Delivery Size" [level=2] [ref=f15e80]
+      - paragraph [ref=f15e81]: From single meal deliveries to multi-pallet freight, Masaar dispatches the optimal vehicle for speed and cost-efficiency.
+    - generic [ref=f15e82]:
+      - generic [ref=f15e83]:
+        - generic [ref=f15e84]:
+          - generic [ref=f15e85]: Instant 15-35 Mins
+          - heading "Food & Grocery Express" [level=3] [ref=f15e90]
+          - generic [ref=f15e91]: Motorbikes & Compact Cars
+          - paragraph [ref=f15e92]: Thermal-insulated containers, real-time temperature tracking, and lightning courier dispatch for restaurants, cloud kitchens, and supermarkets.
+        - button "Start Shipping With Masaar" [ref=f15e93] [cursor=pointer]
+      - generic [ref=f15e97]:
+        - generic [ref=f15e98]:
+          - generic [ref=f15e99]: Same-Day / Next-Day
+          - heading "Parcel & E-Commerce Courier" [level=3] [ref=f15e104]
+          - generic [ref=f15e105]: Sedans & Small Vans
+          - paragraph [ref=f15e106]: Door-to-door courier service, instant Cash-on-Delivery (COD) reconciliation, OTP delivery confirmation, and same-day returns management.
+        - button "Start Shipping With Masaar" [ref=f15e107] [cursor=pointer]
+      - generic [ref=f15e111]:
+        - generic [ref=f15e112]:
+          - generic [ref=f15e113]: Scheduled & Freight
+          - heading "Big Items & Heavy Cargo" [level=3] [ref=f15e118]
+          - generic [ref=f15e119]: Cargo Vans & 2.5T Trucks
+          - paragraph [ref=f15e120]: Furniture, commercial electronics, industrial supplies, and palletized distribution with professional two-man lift-gate crews.
+        - button "Start Shipping With Masaar" [ref=f15e121] [cursor=pointer]
+      - generic [ref=f15e125]:
+        - generic [ref=f15e126]:
+          - generic [ref=f15e127]: Recurring & Batch
+          - heading "Smart Scheduled Delivery" [level=3] [ref=f15e132]
+          - generic [ref=f15e133]: All Vehicle Categories
+          - paragraph [ref=f15e134]: Automate recurring daily or weekly routes with algorithmic multi-stop route sequencing and automated customer SMS/WhatsApp notifications.
+        - button "Start Shipping With Masaar" [ref=f15e135] [cursor=pointer]
+  - generic [ref=f15e140]:
+    - generic [ref=f15e141]:
+      - text: Live Demo Fare Estimator
+      - heading "Interactive Delivery Cost Estimator" [level=2] [ref=f15e142]
+      - paragraph [ref=f15e143]: Select a vehicle type, adjust the distance in kilometers, and see transparent live demo pricing in Egyptian Pounds (EGP).
+    - generic [ref=f15e144]:
+      - generic [ref=f15e145]:
+        - generic [ref=f15e146]:
+          - generic [ref=f15e147]: 1. Choose Vehicle Category
+          - generic [ref=f15e148]:
+            - button "Motorbike ≤ 15 kg" [ref=f15e149] [cursor=pointer]:
+              - generic [ref=f15e152]: Motorbike
+              - generic [ref=f15e153]: ≤ 15 kg
+            - button "Courier Car ≤ 100 kg" [ref=f15e154] [cursor=pointer]:
+              - generic [ref=f15e157]: Courier Car
+              - generic [ref=f15e158]: ≤ 100 kg
+            - button "Cargo Van ≤ 500 kg" [ref=f15e159] [cursor=pointer]:
+              - generic [ref=f15e162]: Cargo Van
+              - generic [ref=f15e163]: ≤ 500 kg
+            - button "Freight Truck ≤ 2,500 kg" [ref=f15e164] [cursor=pointer]:
+              - generic [ref=f15e167]: Freight Truck
+              - generic [ref=f15e168]: ≤ 2,500 kg
+        - generic [ref=f15e169]:
+          - generic [ref=f15e170]:
+            - generic [ref=f15e171]: 2. Delivery Distance
+            - generic [ref=f15e172]: 12 km
+          - slider [ref=f15e173] [cursor=pointer]: "12"
+          - generic [ref=f15e174]:
+            - generic [ref=f15e175]: 1 km
+            - generic [ref=f15e176]: 20 km
+            - generic [ref=f15e177]: 40 km
+            - generic [ref=f15e178]: 60 km
+            - generic [ref=f15e179]: 80 km
+        - generic [ref=f15e180]:
+          - generic [ref=f15e181]: 3. Dispatch Priority
+          - generic [ref=f15e182]:
+            - button "Instant Express (Priority Dispatch) 1.0x" [ref=f15e183] [cursor=pointer]:
+              - generic [ref=f15e184]: Instant Express (Priority Dispatch)
+              - generic [ref=f15e188]: 1.0x
+            - button "Scheduled Delivery (Save 10%) -10%" [ref=f15e189] [cursor=pointer]:
+              - generic [ref=f15e190]: Scheduled Delivery (Save 10%)
+              - generic [ref=f15e194]: "-10%"
+      - generic [ref=f15e195]:
+        - generic [ref=f15e197]:
+          - generic [ref=f15e198]: Fare Estimate Breakdown
+          - heading "Motorbike Express" [level=3] [ref=f15e199]
+        - generic [ref=f15e203]:
+          - generic [ref=f15e204]:
+            - generic [ref=f15e205]: Base Dispatch Fare
+            - generic [ref=f15e206]: 25 EGP
+          - generic [ref=f15e207]:
+            - generic [ref=f15e208]: Distance Charge (12 km × 3.5 EGP)
+            - generic [ref=f15e209]: 42 EGP
+          - generic [ref=f15e210]:
+            - generic [ref=f15e211]: Estimated Delivery Time
+            - generic [ref=f15e212]: 37 mins
+          - generic [ref=f15e216]:
+            - generic [ref=f15e217]: Max Payload Capacity
+            - generic [ref=f15e218]: 15 kg
+        - generic [ref=f15e219]:
+          - generic [ref=f15e220]: "Recommended Use Case:"
+          - text: Hot meals, medicines, urgent documents & small boxes
+        - generic [ref=f15e221]:
+          - generic [ref=f15e222]:
+            - generic [ref=f15e223]: Total Estimated Fare
+            - generic [ref=f15e224]: Instant Priority Direct Rate
+          - generic [ref=f15e225]:
+            - generic [ref=f15e226]: "67"
+            - text: EGP
+        - button "Book This Delivery in Customer Portal" [ref=f15e227] [cursor=pointer]
+  - generic [ref=f15e232]:
+    - generic [ref=f15e233]:
+      - text: Operating Network
+      - heading "Operating Across Egypt & North Africa" [level=2] [ref=f15e234]
+      - paragraph [ref=f15e235]: Comprehensive logistics infrastructure connecting major metropolitan centers, delta industrial zones, and coastal hubs.
+    - generic [ref=f15e236]:
+      - generic [ref=f15e237]:
+        - heading "Greater Cairo & Giza" [level=3] [ref=f15e241]
+        - paragraph [ref=f15e242]: Covering New Cairo, 6th of October, Maadi, Nasr City, Heliopolis, Downtown, and Sheikh Zayed with 24/7 dedicated dispatch centers.
+      - generic [ref=f15e243]:
+        - heading "Alexandria & North Coast" [level=3] [ref=f15e247]
+        - paragraph [ref=f15e248]: Full urban Alexandria coverage plus seasonal high-density logistics corridors serving summer North Coast resorts and Borg El-Arab.
+      - generic [ref=f15e249]:
+        - heading "Delta Governorates" [level=3] [ref=f15e253]
+        - paragraph [ref=f15e254]: Tanta, Mansoura, Zagazig, and Damanhour connecting commercial markets with express agricultural and retail supply chains.
+      - generic [ref=f15e255]:
+        - heading "Suez Canal Corridor" [level=3] [ref=f15e259]
+        - paragraph [ref=f15e260]: Port Said, Ismailia, and Suez integrated with cross-docking hubs for maritime freight and rapid regional forwarding.
+  - generic [ref=f15e262]:
+    - generic [ref=f15e263]:
+      - text: Ecosystem & Integrations
+      - heading "Trusted by Tech & Logistics Pioneers" [level=2] [ref=f15e264]
+      - paragraph [ref=f15e265]: Leading platforms, cloud kitchens, and digital payment providers rely on Masaar's mission-critical fleet infrastructure.
+    - generic [ref=f15e266]:
+      - generic [ref=f15e267]:
+        - generic [ref=f15e268]: SP
+        - generic [ref=f15e269]: SwiftPay
+        - generic [ref=f15e270]: Digital COD & Gateway
+      - generic [ref=f15e271]:
+        - generic [ref=f15e272]: CK
+        - generic [ref=f15e273]: CloudKitchens
+        - generic [ref=f15e274]: Food Brands Network
+      - generic [ref=f15e275]:
+        - generic [ref=f15e276]: DW
+        - generic [ref=f15e277]: Delta Warehousing
+        - generic [ref=f15e278]: Fulfillment Hubs
+      - generic [ref=f15e279]:
+        - generic [ref=f15e280]: NF
+        - generic [ref=f15e281]: Nile Freight
+        - generic [ref=f15e282]: Heavy Cargo Lines
+      - generic [ref=f15e283]:
+        - generic [ref=f15e284]: AX
+        - generic [ref=f15e285]: Apex Logistics
+        - generic [ref=f15e286]: Cold Chain Systems
+  - generic [ref=f15e288]:
+    - generic [ref=f15e289]:
+      - text: Partner Testimonials
+      - heading "What Our Partners Say" [level=2] [ref=f15e290]
+      - paragraph [ref=f15e291]: Real operational results from enterprise customers scaling with Masaar.
+    - generic [ref=f15e292]:
+      - generic [ref=f15e293]:
+        - paragraph [ref=f15e306]: "\"Masaar slashed our average food delivery time from 48 minutes to under 26 minutes across Cairo. Our customer satisfaction rating jumped to 4.9 stars.\""
+        - generic [ref=f15e307]:
+          - generic [ref=f15e308]: AM
+          - generic [ref=f15e309]:
+            - generic [ref=f15e310]: Ahmed Mansour
+            - generic [ref=f15e311]: Operations Director, CloudKitchens Egypt
+      - generic [ref=f15e312]:
+        - paragraph [ref=f15e325]: "\"Managing COD reconciliation used to take days. With Masaar's automated driver remittance and customer portal, our financial turnaround is instantaneous.\""
+        - generic [ref=f15e326]:
+          - generic [ref=f15e327]: NG
+          - generic [ref=f15e328]:
+            - generic [ref=f15e329]: Nouran El-Ghamry
+            - generic [ref=f15e330]: Head of Logistics, SwiftPay Merchant Network
+      - generic [ref=f15e331]:
+        - paragraph [ref=f15e344]: "\"Their cargo van and heavy truck dispatch enabled us to handle furniture and appliance deliveries with zero damage reports for six consecutive months.\""
+        - generic [ref=f15e345]:
+          - generic [ref=f15e346]: KZ
+          - generic [ref=f15e347]:
+            - generic [ref=f15e348]: Karim Zaki
+            - generic [ref=f15e349]: Supply Chain Manager, Nile Freight Systems
+  - generic [ref=f15e352]:
+    - img "Masaar" [ref=f15e354]
+    - heading "Ready to Supercharge Your Fleet & Deliveries?" [level=2] [ref=f15e355]
+    - paragraph [ref=f15e356]: Join thousands of satisfied business customers on Masaar. Create an account in under 2 minutes and launch your first order today.
+    - generic [ref=f15e357]:
+      - button "Create Free Customer Account" [ref=f15e358] [cursor=pointer]
+      - button "Sign In to Existing Account" [ref=f15e359] [cursor=pointer]
+  - contentinfo [ref=f15e360]:
+    - generic [ref=f15e361]:
+      - generic [ref=f15e362]:
+        - generic [ref=f15e363]:
+          - generic [ref=f15e364]:
+            - img "Masaar" [ref=f15e366]
+            - generic [ref=f15e367]: Masaar
+          - paragraph [ref=f15e368]: Masaar is the modern logistics and customer delivery platform empowering businesses with reliable, intelligent, and scalable fleet operations.
+          - generic [ref=f15e369]:
+            - generic [ref=f15e370]: Cairo, Egypt
+            - generic [ref=f15e371]: •
+            - generic [ref=f15e372]: 19820 Hotline
+        - generic [ref=f15e373]:
+          - generic [ref=f15e374]: Quick Navigation
+          - list [ref=f15e375]:
+            - listitem [ref=f15e376]:
+              - link "Shipping Services" [ref=f15e377]:
+                - /url: "#services"
+            - listitem [ref=f15e378]:
+              - link "Demo Pricing" [ref=f15e379]:
+                - /url: "#calculator"
+            - listitem [ref=f15e380]:
+              - link "Coverage Area" [ref=f15e381]:
+                - /url: "#coverage"
+            - listitem [ref=f15e382]:
+              - link "Partners" [ref=f15e383]:
+                - /url: "#partners"
+        - generic [ref=f15e384]:
+          - generic [ref=f15e385]: Contact & Operations
+          - list [ref=f15e386]:
+            - listitem [ref=f15e387]:
+              - button "Sign In" [ref=f15e388] [cursor=pointer]
+            - listitem [ref=f15e389]:
+              - button "Create Account" [ref=f15e390] [cursor=pointer]
+            - listitem [ref=f15e391]: operations@masaar.app
+      - generic [ref=f15e392]:
+        - generic [ref=f15e393]: © 2026 Masaar. All rights reserved. Powered by Masaar Delivery Engine.
+        - generic [ref=f15e394]:
+          - generic [ref=f15e395]: Safe
+          - generic [ref=f15e396]: •
+          - generic [ref=f15e397]: Speed
+          - generic [ref=f15e398]: •
+          - generic [ref=f15e399]: Quality

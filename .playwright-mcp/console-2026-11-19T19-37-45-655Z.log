@@ -1,0 +1,4 @@
+[     172ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[     223ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[   42361ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:8088/int/v1/users?me=true:1
+[   58572ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:8088/int/v1/users/6880414f-f42e-4e18-9eea-c02f453d77cb:1

@@ -1,0 +1,7 @@
+[  324289ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19:1
+[  324293ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19:1
+[  348841ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8088/int/v1/socket/token:1
+[  349365ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff2?v=3.19:1
+[  349369ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:4380/assets/@fleetbase/Inter%20(web)/Inter-Regular.woff?v=3.19:1
+[  445998ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:8088/customer-portal/int/v1/auth/login:1
+[  454673ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://localhost:8088/customer-portal/int/v1/auth/login:1
