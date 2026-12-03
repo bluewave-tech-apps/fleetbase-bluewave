@@ -12,10 +12,22 @@ ENV CI=true
 # Set environment
 ARG ENVIRONMENT=development
 ARG API_HOST=
+ARG API_NAMESPACE=int/v1
+ARG SOCKETCLUSTER_HOST=
+ARG SOCKETCLUSTER_PORT=443
+ARG SOCKETCLUSTER_PATH=/socketcluster/
+ARG SOCKETCLUSTER_SECURE=false
+ARG OSRM_HOST=https://router.project-osrm.org
 ARG STRIPE_KEY=
 ARG DISABLE_RUNTIME_CONFIG=
 ARG DISABLE_FLEETBASE_ATTRIBUTION=false
 ENV API_HOST=$API_HOST
+ENV API_NAMESPACE=$API_NAMESPACE
+ENV SOCKETCLUSTER_HOST=$SOCKETCLUSTER_HOST
+ENV SOCKETCLUSTER_PORT=$SOCKETCLUSTER_PORT
+ENV SOCKETCLUSTER_PATH=$SOCKETCLUSTER_PATH
+ENV SOCKETCLUSTER_SECURE=$SOCKETCLUSTER_SECURE
+ENV OSRM_HOST=$OSRM_HOST
 ENV STRIPE_KEY=$STRIPE_KEY
 ENV DISABLE_RUNTIME_CONFIG=$DISABLE_RUNTIME_CONFIG
 ENV DISABLE_FLEETBASE_ATTRIBUTION=$DISABLE_FLEETBASE_ATTRIBUTION
@@ -44,6 +56,10 @@ EXPOSE 4200
 
 # Use custom nginx.conf
 COPY console/nginx.conf /etc/nginx/conf.d/default.conf
+COPY docker/console/40-generate-runtime-config.sh /docker-entrypoint.d/40-generate-runtime-config.sh
+
+RUN sed -i 's/\r$//' /docker-entrypoint.d/40-generate-runtime-config.sh \
+    && chmod +x /docker-entrypoint.d/40-generate-runtime-config.sh
 
 # Start Nginx server
 CMD ["nginx", "-g", "daemon off;"]
